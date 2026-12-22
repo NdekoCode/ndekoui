@@ -2,7 +2,7 @@ import { ChevronDownIcon, GitForkIcon } from '@/registry/ndeko/lib/icons';
 import { Button } from '@/registry/ndeko/ui/button';
 
 const SEGMENT =
-  'rounded-none first:rounded-s-full last:rounded-e-full focus-visible:z-10';
+  'rounded-none first:rounded-s-md last:rounded-e-md focus-visible:z-10';
 
 export default function Button39() {
   return (
