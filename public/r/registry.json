@@ -1004,7 +1004,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Pill buttons in six variants and six sizes.",
+      "description": "Buttons in six variants and six sizes.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
