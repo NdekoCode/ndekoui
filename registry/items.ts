@@ -88,7 +88,7 @@ export const foundationItems: RegistryItemDefinition[] = [
 ];
 
 export const primitiveItems: RegistryItemDefinition[] = [
-  primitive('button', 'Button', 'Pill buttons in six variants and six sizes.', {
+  primitive('button', 'Button', 'Buttons in six variants and six sizes.', {
     dependencies: [BASE_UI, CVA],
   }),
   primitive('input', 'Input', 'A text field on the shared control recipe.', {
