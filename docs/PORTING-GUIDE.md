@@ -62,7 +62,7 @@ Titles are short nouns; descriptions are one plain sentence. English, no em dash
 ## How to port
 
 - Imports only from `@/registry/ndeko/ui/*`, `@/registry/ndeko/lib/*`, `@/registry/ndeko/hooks/*`, `@base-ui/react/*`, `react`, `motion/react` and the npm packages listed for the category in the progress table. No lucide, remixicon or radix.
-- Remove what fights the design system: `shadow-xs`, radius overrides on buttons (they are pills), `border` on outline buttons, raw palette colours (`bg-blue-500`), hex values, `rounded-md` cards (cards are `rounded-xl` on `hairline-ring ring-border`). Use tokens: `text-primary-ink`, `bg-success/10 text-success-foreground`, `chip-3d` with `--chip`, `keycap-3d` or `Kbd` for counts and shortcuts.
+- Remove what fights the design system: `shadow-xs`, radius overrides on buttons (their size sets it), `border` on outline buttons, raw palette colours (`bg-blue-500`), hex values, `rounded-md` cards (cards are `rounded-xl` on `hairline-ring ring-border`). Use tokens: `text-primary-ink`, `bg-success/10 text-success-foreground`, `chip-3d` with `--chip`, `keycap-3d` or `Kbd` for counts and shortcuts.
 - Lines: `hairline-*` utilities, solid for an object's outline, dashed only for an empty slot inviting an addition, none between header and body of one card.
 - Grouped controls on pills: `rounded-none first:rounded-s-full last:rounded-e-full`, a hairline between them, `focus-visible:z-10`.
 - People in previews wear a gradient drawn from their name: `<Avatar seed={person.name} />`, never initials and never a photo copied from another project. An invented company wears `CompanyMark`, a team or an agent `MeshTile`. Other images are drawn with our materials (a `gem-plate` glyph, a brand wash).
