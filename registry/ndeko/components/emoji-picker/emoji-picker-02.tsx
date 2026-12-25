@@ -104,37 +104,37 @@ export default function EmojiPicker02() {
         </div>
       </div>
       <div className={BAR}>
-        <AnimatedSize>
-          <div
-            role='group'
-            aria-label='React'
-            className='flex w-fit items-center gap-0.5 p-1'
-          >
-            {QUICK.map((quick) => (
-              <button
-                key={quick.glyph}
-                type='button'
-                aria-label={quick.word}
-                aria-pressed={chosen === quick.glyph}
-                className={CHOICE}
-                onClick={() => choose(quick.glyph)}
-              >
-                <span className={GLYPH}>{quick.glyph}</span>
-                <span aria-hidden='true' className={WORD}>
-                  {quick.word}
-                </span>
-              </button>
-            ))}
+        <div
+          role='group'
+          aria-label='React'
+          className='flex w-fit items-center gap-0.5 p-1'
+        >
+          {QUICK.map((quick) => (
             <button
+              key={quick.glyph}
               type='button'
-              aria-label='Every emoji'
-              aria-expanded={isOpen}
-              className={MORE}
-              onClick={() => setIsOpen(!isOpen)}
+              aria-label={quick.word}
+              aria-pressed={chosen === quick.glyph}
+              className={CHOICE}
+              onClick={() => choose(quick.glyph)}
             >
-              <PlusIcon />
+              <span className={GLYPH}>{quick.glyph}</span>
+              <span aria-hidden='true' className={WORD}>
+                {quick.word}
+              </span>
             </button>
-          </div>
+          ))}
+          <button
+            type='button'
+            aria-label='Every emoji'
+            aria-expanded={isOpen}
+            className={MORE}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <PlusIcon />
+          </button>
+        </div>
+        <AnimatedSize>
           {isOpen && (
             <div className='hairline-t border-border transition-opacity duration-200 starting:opacity-0'>
               <EmojiPicker memory={memory} onPick={choose} />
