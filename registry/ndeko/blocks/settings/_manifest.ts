@@ -100,4 +100,64 @@ export const manifest: BlockManifest = [
     ],
     previewHeight: 1000,
   },
+  {
+    name: 'settings-08',
+    title: 'Profile and picture',
+    description:
+      'A profile form with a drawn picture to compose and a card that shows what the team sees.',
+    files: ['index.tsx', 'choice-menu.tsx', 'model.ts', 'picture.tsx'],
+    previewHeight: 860,
+  },
+  {
+    name: 'settings-09',
+    title: 'Organization and danger zone',
+    description:
+      'Name and address, domains that join by themselves, a transfer of ownership and a deletion that asks for the name.',
+    files: [
+      'index.tsx',
+      'danger.tsx',
+      'domains.tsx',
+      'identity.tsx',
+      'model.ts',
+    ],
+    previewHeight: 960,
+  },
+  {
+    name: 'settings-10',
+    title: 'Members and invitations',
+    description:
+      'Members with their roles, a search, invitations to send again or withdraw, and an owner who cannot be the last to leave.',
+    files: [
+      'index.tsx',
+      'choice-menu.tsx',
+      'invite.tsx',
+      'member-list.tsx',
+      'model.ts',
+    ],
+    previewHeight: 900,
+  },
+  {
+    name: 'settings-11',
+    title: 'Notifications matrix',
+    description:
+      'Every event crossed with every channel, with whole columns to switch, ready made choices and a pause.',
+    files: ['index.tsx', 'grid.tsx', 'model.ts'],
+    previewHeight: 960,
+  },
+  {
+    name: 'settings-12',
+    title: 'Plan, seats and invoices',
+    description:
+      'A plan and its seats with the amount due today worked out, a refused card to try again and the invoices.',
+    files: ['index.tsx', 'invoices.tsx', 'model.ts', 'order.tsx'],
+    previewHeight: 960,
+  },
+  {
+    name: 'settings-13',
+    title: 'Integrations and connected accounts',
+    description:
+      'Connected accounts with their rights and an access to renew, and services to add after a consent step.',
+    files: ['index.tsx', 'accounts.tsx', 'dialogs.tsx', 'model.ts'],
+    previewHeight: 960,
+  },
 ];
