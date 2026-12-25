@@ -11,7 +11,58 @@ export const FAMILIES: CatalogFamily[] = [
     name: 'AI',
     description:
       'Prompts, answers, agents at work and what they ask a person to decide.',
-    slugs: ['prompt', 'answer', 'agent', 'run', 'review', 'voice'],
+    slugs: [
+      'prompt',
+      'answer',
+      'agent',
+      'run',
+      'review',
+      'voice',
+      'ai-studio',
+      'assistant',
+    ],
+  },
+  {
+    name: 'Accounts',
+    description:
+      'Signing in, the person signed in, their organisation and who may do what.',
+    slugs: ['auth-kit', 'user-menu', 'workspace-switcher'],
+  },
+  {
+    name: 'Finance',
+    description:
+      'Markets, wallets and payments, with the checks that come before money moves.',
+    slugs: ['trading', 'crypto', 'payment'],
+  },
+  {
+    name: 'Media',
+    description: 'Players for sound and video, and slides to move through.',
+    slugs: ['audio-player', 'video-player', 'carousel'],
+  },
+  {
+    name: 'Create',
+    description:
+      'Writing, drawing, signing, choosing colours and making avatars.',
+    slugs: [
+      'emoji-picker',
+      'notes',
+      'editor',
+      'color-picker',
+      'avatar-generator',
+      'signature',
+    ],
+  },
+  {
+    name: 'Planning and layout',
+    description: 'Boards, schedules, and things a person moves and resizes.',
+    slugs: [
+      'data-grid',
+      'query-builder',
+      'kanban',
+      'gantt',
+      'sortable',
+      'resizable',
+    ],
   },
   {
     name: 'Actions',
@@ -32,17 +83,43 @@ export const FAMILIES: CatalogFamily[] = [
       'calendar-date-picker',
       'file-upload',
       'image-cropper',
+      'number-field',
+      'phone-input',
+      'time-picker',
+      'cascader',
+      'questionnaire',
+      'tags-input',
+      'rating',
     ],
   },
   {
     name: 'Overlays',
     description: 'Layers that open above the page.',
-    slugs: ['dialog', 'modal', 'aside', 'popover', 'tooltip'],
+    slugs: [
+      'dialog',
+      'modal',
+      'aside',
+      'popover',
+      'tooltip',
+      'drawer',
+      'context-menu',
+    ],
   },
   {
     name: 'Navigation',
     description: 'Moving between pages, sections and steps.',
-    slugs: ['navbar', 'breadcrumb', 'pagination', 'tabs', 'stepper'],
+    slugs: [
+      'command-palette',
+      'dock',
+      'scrollspy',
+      'navbar',
+      'breadcrumb',
+      'pagination',
+      'tabs',
+      'stepper',
+      'sidebar',
+      'menubar',
+    ],
   },
   {
     name: 'Data display',
@@ -67,12 +144,12 @@ export const FAMILIES: CatalogFamily[] = [
     name: 'Collaboration',
     description:
       'The work around a task: its sub-tasks, comments, activity and team.',
-    slugs: ['subtask', 'comment', 'activity', 'teams'],
+    slugs: ['trace', 'diff-viewer', 'subtask', 'comment', 'activity', 'teams'],
   },
   {
     name: 'Feedback',
     description: 'Messages about what just happened.',
-    slugs: ['alert', 'banner', 'notification', 'loading'],
+    slugs: ['alert', 'banner', 'notification', 'loading', 'tour'],
   },
   {
     name: 'Motion and effects',
