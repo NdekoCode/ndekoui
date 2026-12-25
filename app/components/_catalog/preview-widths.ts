@@ -278,8 +278,8 @@ const ENTRY_WIDTHS: Record<string, PreviewWidth> = {
 };
 
 const WIDTH_CLASSES: Record<PreviewWidth, string> = {
-  compact: 'sm:col-span-3 xl:col-span-2',
-  wide: 'sm:col-span-6 xl:col-span-3',
+  compact: 'sm:col-span-6 xl:col-span-3',
+  wide: 'sm:col-span-6',
   full: 'sm:col-span-6',
 };
 
