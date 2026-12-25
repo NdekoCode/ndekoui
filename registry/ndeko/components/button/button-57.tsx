@@ -2,7 +2,23 @@ import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
 const LABEL = 'Start a project';
-const LETTERS = Array.from(LABEL);
+
+/**
+ * Scripts whose letters join or stack (Arabic, Indic, Thai, Mongolian and
+ * their neighbours) lose their shapes when each letter gets its own box, so
+ * a label written in one rolls as a whole.
+ */
+const JOINED_SCRIPT = /[\u0600-\u109F\u1780-\u18AF\uFB50-\uFDFF\uFE70-\uFEFF]/u;
+
+function rollingPiecesOf(label: string) {
+  const isJoined = JOINED_SCRIPT.test(label);
+  if (isJoined) {
+    return [label];
+  }
+  return Array.from(label);
+}
+
+const LETTERS = rollingPiecesOf(LABEL);
 const LETTER_STAGGER_MS = 12;
 
 const ROLL =
@@ -16,7 +32,7 @@ function letterDelayOf(index: number) {
 export default function Button57() {
   return (
     <Button variant='outline' aria-label={LABEL}>
-      <span aria-hidden='true' className='relative flex overflow-hidden'>
+      <span aria-hidden='true' dir='auto' className='relative flex overflow-hidden'>
         {LETTERS.map((letter, index) => (
           <span key={index} className='relative flex flex-col'>
             <span
