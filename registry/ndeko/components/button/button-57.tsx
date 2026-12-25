@@ -32,7 +32,11 @@ function letterDelayOf(index: number) {
 export default function Button57() {
   return (
     <Button variant='outline' aria-label={LABEL}>
-      <span aria-hidden='true' dir='auto' className='relative flex overflow-hidden'>
+      <span
+        aria-hidden='true'
+        dir='auto'
+        className='relative flex overflow-hidden'
+      >
         {LETTERS.map((letter, index) => (
           <span key={index} className='relative flex flex-col'>
             <span
