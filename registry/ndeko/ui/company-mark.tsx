@@ -273,7 +273,7 @@ export function CompanyMark({
         fill='currentColor'
         focusable='false'
         aria-hidden='true'
-        className='size-[62%]'
+        className='size-[62%] text-current'
       >
         {shape}
       </svg>
