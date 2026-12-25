@@ -399,7 +399,7 @@ export function UsageByModel({
     <section
       aria-labelledby={titleId}
       className={cn(
-        'bg-card hairline-ring ring-border flex flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]',
+        'bg-card hairline-ring ring-border flex flex-col gap-4 overflow-x-clip rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]',
         className
       )}
     >
