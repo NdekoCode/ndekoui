@@ -1,4 +1,5 @@
 import { aiFoundationItems, aiItems } from './ai-items';
+import { appItems } from './app-items';
 import { chatItems } from './chat-items';
 
 import {
@@ -417,4 +418,5 @@ export const registryItems: RegistryItemDefinition[] = [
   ...primitiveItems,
   ...chatItems,
   ...aiItems,
+  ...appItems,
 ];
