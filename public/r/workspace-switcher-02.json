@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher-02",
+  "title": "Search among many",
+  "description": "Type a few letters to find a workspace in a long list.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/command.json",
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/workspace-switcher/workspace-switcher-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { CheckIcon, ChevronsUpDownIcon } from '@/registry/ndeko/lib/icons';\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from '@/registry/ndeko/ui/command';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\n\nimport {\n  SWITCH_CHEVRON,\n  SWITCH_TRIGGER,\n  WorkspaceFace,\n} from './_parts/workspace';\n\ntype Workspace = {\n  name: string;\n  plan: string;\n};\n\nconst WORKSPACES: Workspace[] = [\n  { name: 'Halden', plan: 'Business' },\n  { name: 'Harbor Freight Co', plan: 'Team' },\n  { name: 'Kestrel Studio', plan: 'Team' },\n  { name: 'Pine and Oak', plan: 'Free' },\n  { name: 'Lumen Books', plan: 'Free' },\n  { name: 'Northlight Dental', plan: 'Team' },\n  { name: 'Alder Bakery', plan: 'Free' },\n  { name: 'Birchfield School', plan: 'Business' },\n  { name: 'Copper Lane Cafe', plan: 'Free' },\n  { name: 'Drift Surf Club', plan: 'Free' },\n  { name: 'Elmhurst Clinic', plan: 'Business' },\n  { name: 'Fable Toys', plan: 'Team' },\n  { name: 'Granite Works', plan: 'Business' },\n  { name: 'Hollow Tree Press', plan: 'Free' },\n  { name: 'Ivory Piano Rooms', plan: 'Free' },\n  { name: 'Juniper Garden Care', plan: 'Team' },\n  { name: 'Larkspur Hotel', plan: 'Business' },\n  { name: 'Marlow Cycles', plan: 'Team' },\n  { name: 'Nettle Tea House', plan: 'Free' },\n  { name: 'Orchard Street Dance', plan: 'Free' },\n  { name: 'Quarry Climbing', plan: 'Team' },\n  { name: 'Redwood Movers', plan: 'Business' },\n  { name: 'Saltmarsh Gallery', plan: 'Free' },\n  { name: 'Tidewater Boats', plan: 'Team' },\n];\n\nfunction hintOf(name: string) {\n  const found = WORKSPACES.find((workspace) => workspace.name === name);\n  const { plan } = found ?? WORKSPACES[0];\n  return `${plan} plan`;\n}\n\ntype WorkspaceRowProps = {\n  workspace: Workspace;\n  isOpenNow: boolean;\n  onChoose: () => void;\n};\n\nfunction WorkspaceRow({ workspace, isOpenNow, onChoose }: WorkspaceRowProps) {\n  return (\n    <CommandItem value={workspace.name} onSelect={onChoose}>\n      <CompanyMark seed={workspace.name} className='size-5 rounded-sm' />\n      <span className='min-w-0 flex-1 truncate'>{workspace.name}</span>\n      {isOpenNow && (\n        <>\n          <CheckIcon className='size-4' />\n          <span className='sr-only'>Open now</span>\n        </>\n      )}\n      {!isOpenNow && (\n        <span className='text-muted-foreground text-xs'>{workspace.plan}</span>\n      )}\n    </CommandItem>\n  );\n}\n\nexport default function WorkspaceSwitcher02() {\n  const [chosen, setChosen] = useState('Marlow Cycles');\n  const [isOpen, setIsOpen] = useState(false);\n\n  function choose(name: string) {\n    setChosen(name);\n    setIsOpen(false);\n  }\n\n  return (\n    <div className='w-full max-w-72'>\n      <Popover open={isOpen} onOpenChange={(next) => setIsOpen(next)}>\n        <PopoverTrigger className={SWITCH_TRIGGER}>\n          <WorkspaceFace name={chosen} hint={hintOf(chosen)} />\n          <ChevronsUpDownIcon className={SWITCH_CHEVRON} />\n        </PopoverTrigger>\n        <PopoverContent align='start' className='w-72 p-0'>\n          <Command label='Workspaces'>\n            <CommandInput\n              placeholder='Search 24 workspaces'\n              aria-label='Search workspaces'\n            />\n            <CommandList className='max-h-64'>\n              <CommandEmpty>No workspace has that name</CommandEmpty>\n              <CommandGroup heading='Workspaces'>\n                {WORKSPACES.map((workspace) => (\n                  <WorkspaceRow\n                    key={workspace.name}\n                    workspace={workspace}\n                    isOpenNow={chosen === workspace.name}\n                    onChoose={() => choose(workspace.name)}\n                  />\n                ))}\n              </CommandGroup>\n            </CommandList>\n          </Command>\n        </PopoverContent>\n      </Popover>\n      <LiveRegion message={`${chosen} is open`} />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/workspace-switcher-02.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/workspace-switcher/_parts/workspace.tsx",
+      "content": "import { CompanyMark } from '@/registry/ndeko/ui/company-mark';\n\nexport const SWITCH_TRIGGER =\n  'bg-card hairline-ring ring-border hover:bg-foreground/[0.02] data-popup-open:bg-foreground/[0.03] focus-visible:ring-ring flex h-12 w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2';\n\nexport const SWITCH_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function countText(count: number, one: string, many: string) {\n  if (count === 1) {\n    return `1 ${one}`;\n  }\n  return `${count} ${many}`;\n}\n\ntype WorkspaceFaceProps = {\n  name: string;\n  hint: string;\n};\n\nexport function WorkspaceFace({ name, hint }: WorkspaceFaceProps) {\n  return (\n    <>\n      <CompanyMark seed={name} className='size-7 rounded-md' />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/_parts/workspace.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "workspace-switcher"
+  ],
+  "type": "registry:component"
+}

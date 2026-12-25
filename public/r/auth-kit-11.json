@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-11",
+  "title": "Forgot password",
+  "description": "Sends a reset link and gives the same answer for every address.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-11.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { toast } from 'sonner';\n\nimport { KeyIcon, MailIcon } from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthHead,\n  AuthMark,\n  StepSwap,\n  SubmitButton,\n} from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { emailProblemOf } from './_parts/email';\nimport { EmailField } from './_parts/email-field';\nimport { ResendAction } from './_parts/resend-action';\nimport { StepAction } from './_parts/step-action';\nimport { useAfter } from './_parts/timing';\n\nconst WORK_MS = 1000;\n\nconst CHECKS = [\n  'Look in the spam folder',\n  'Try the address on your last invoice',\n  'Ask your administrator if you use single sign-on',\n];\n\nexport default function AuthKit11() {\n  const [step, setStep] = useState<'form' | 'sent'>('form');\n  const [isSending, setIsSending] = useState(false);\n  const [hasMoved, setHasMoved] = useState(false);\n  const [email, setEmail] = useState('');\n  const [error, setError] = useState<string | null>(null);\n\n  useAfter(isSending, WORK_MS, () => {\n    setIsSending(false);\n    setStep('sent');\n  });\n\n  function changeEmail(text: string) {\n    setEmail(text);\n    setError(null);\n  }\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (isSending) {\n      return;\n    }\n    const problem = emailProblemOf(email);\n    setError(problem);\n    setIsSending(problem === null);\n  }\n\n  function changeAddress() {\n    setHasMoved(true);\n    setStep('form');\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={step}>\n        {step === 'sent' && (\n          <>\n            <div role='status'>\n              <AuthHead\n                mark={<StatusOrb tone='info' glyph={<MailIcon />} />}\n                title='Check your inbox'\n              >\n                If an account uses{' '}\n                <span className='text-foreground [overflow-wrap:anywhere]'>\n                  {email}\n                </span>\n                , a reset link is on its way. We say the same thing for every\n                address, so nobody can test who has an account.\n              </AuthHead>\n            </div>\n            <div className='bg-foreground/[0.03] rounded-lg p-4 text-[13px]'>\n              <h3 className='font-medium'>Nothing after a few minutes</h3>\n              <ul className='text-muted-foreground mt-2 flex list-disc flex-col gap-1 ps-4'>\n                {CHECKS.map((check) => (\n                  <li key={check}>{check}</li>\n                ))}\n              </ul>\n            </div>\n            <div className='flex flex-col gap-2'>\n              <ResendAction\n                label='Send it again'\n                onResend={() =>\n                  toast.success('Another email would be on its way')\n                }\n              />\n              <StepAction isQuiet onAction={changeAddress}>\n                Use another email\n              </StepAction>\n            </div>\n          </>\n        )}\n        {step === 'form' && (\n          <>\n            <AuthHead\n              mark={\n                <AuthMark>\n                  <KeyIcon />\n                </AuthMark>\n              }\n              title='Forgot your password'\n            >\n              Tell us your email and we send a link to choose a new one.\n            </AuthHead>\n            <form noValidate onSubmit={submit} className='flex flex-col gap-4'>\n              <EmailField\n                label='Email'\n                value={email}\n                error={error}\n                readOnly={isSending}\n                autoFocus={hasMoved}\n                onValueChange={changeEmail}\n              />\n              <SubmitButton\n                label='Send reset link'\n                workingLabel='Sending link'\n                isWorking={isSending}\n              />\n              <StepAction\n                isQuiet\n                onAction={() => toast('The sign in screen would open here')}\n              >\n                Back to sign in\n              </StepAction>\n            </form>\n          </>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-11.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/email-field.tsx",
+      "content": "'use client';\n\nimport { ErrorPresence } from '@/registry/ndeko/ui/auth-card';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\n\ntype EmailFieldProps = {\n  label: string;\n  value: string;\n  error: string | null;\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  onValueChange: (value: string) => void;\n};\n\nexport function EmailField({\n  label,\n  value,\n  error,\n  readOnly = false,\n  autoFocus = false,\n  onValueChange,\n}: EmailFieldProps) {\n  const hasError = error !== null;\n\n  return (\n    <Field invalid={hasError} className='gap-0'>\n      <FieldLabel className='mb-1.5'>{label}</FieldLabel>\n      <Input\n        type='email'\n        inputMode='email'\n        autoComplete='email'\n        placeholder='name@company.com'\n        readOnly={readOnly}\n        autoFocus={autoFocus}\n        value={value}\n        onValueChange={(text) => onValueChange(text)}\n      />\n      <ErrorPresence error={error} />\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/email-field.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/email.ts",
+      "content": "function hasInnerDot(domain: string) {\n  const dot = domain.lastIndexOf('.');\n  const hasName = dot > 0;\n  const hasEnding = dot < domain.length - 1;\n  return hasName && hasEnding;\n}\n\nfunction isEmailLike(text: string) {\n  if (/\\s/.test(text)) {\n    return false;\n  }\n  const parts = text.split('@');\n  if (parts.length !== 2) {\n    return false;\n  }\n  const [local, domain] = parts;\n  if (local === '') {\n    return false;\n  }\n  return hasInnerDot(domain);\n}\n\nexport function emailProblemOf(email: string) {\n  const trimmed = email.trim();\n  if (trimmed === '') {\n    return 'Enter your email';\n  }\n  if (!isEmailLike(trimmed)) {\n    return 'Enter an email like name@company.com';\n  }\n  return null;\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/email.ts"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/resend-action.tsx",
+      "content": "'use client';\n\nimport { clockOf, useCountdown } from '@/registry/ndeko/ui/auth-card';\n\nimport { StepAction } from './step-action';\n\nconst WAIT_SECONDS = 30;\n\nfunction resendLabelOf(label: string, seconds: number) {\n  if (seconds === 0) {\n    return label;\n  }\n  return `${label} in ${clockOf(seconds)}`;\n}\n\ntype ResendActionProps = {\n  label: string;\n  onResend: () => void;\n};\n\nexport function ResendAction({ label, onResend }: ResendActionProps) {\n  const [seconds, setSeconds] = useCountdown(WAIT_SECONDS);\n\n  function resend() {\n    setSeconds(WAIT_SECONDS);\n    onResend();\n  }\n\n  return (\n    <StepAction disabled={seconds > 0} onAction={resend}>\n      <span className='tabular-nums'>{resendLabelOf(label, seconds)}</span>\n    </StepAction>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/resend-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

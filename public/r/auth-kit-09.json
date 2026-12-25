@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-09",
+  "title": "Single sign-on by domain",
+  "description": "The work email finds the organization, and the button takes its name.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/chat-motion.json",
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/selected-mark.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-09.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { Building2Icon } from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthHead,\n  AuthMark,\n  StepSwap,\n  SubmitButton,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Fold } from '@/registry/ndeko/ui/chat-motion';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport { SelectedMark } from '@/registry/ndeko/ui/selected-mark';\n\nimport { DoneStep } from './_parts/done-step';\nimport { emailProblemOf } from './_parts/email';\nimport { EmailField } from './_parts/email-field';\nimport { PreviewNote } from './_parts/preview-note';\nimport { StepAction } from './_parts/step-action';\nimport { useAfter } from './_parts/timing';\n\nconst REDIRECT_MS = 1600;\n\ntype Organization = {\n  name: string;\n  domain?: string;\n  provider: string;\n};\n\nconst ORGANIZATIONS: Organization[] = [\n  {\n    name: 'Fernhollow',\n    domain: 'fernhollow.example',\n    provider: 'Fernhollow staff portal',\n  },\n  {\n    name: 'Tarn and Ash',\n    domain: 'tarnandash.example',\n    provider: 'Studio directory',\n  },\n];\n\nconst NO_ORGANIZATION: Organization = {\n  name: 'your organization',\n  provider: 'its sign in page',\n};\n\ntype Step = 'email' | 'redirecting' | 'done';\n\nfunction stepKeyOf(isDone: boolean) {\n  if (isDone) {\n    return 'done';\n  }\n  return 'email';\n}\n\nfunction organizationOf(email: string) {\n  const trimmed = email.trim();\n  const at = trimmed.indexOf('@');\n  if (at === -1) {\n    return undefined;\n  }\n  const domain = trimmed.slice(at + 1).toLowerCase();\n  return ORGANIZATIONS.find((organization) => organization.domain === domain);\n}\n\nfunction actionLabelOf(organization: Organization | undefined) {\n  if (!organization) {\n    return 'Continue';\n  }\n  return `Continue with ${organization.name}`;\n}\n\nfunction ssoProblemOf(email: string) {\n  const problem = emailProblemOf(email);\n  if (problem !== null) {\n    return problem;\n  }\n  if (!organizationOf(email)) {\n    return 'No organization has set up single sign-on for this domain';\n  }\n  return null;\n}\n\nexport default function AuthKit09() {\n  const [step, setStep] = useState<Step>('email');\n  const [email, setEmail] = useState('');\n  const [error, setError] = useState<string | null>(null);\n  const [shown, setShown] = useState(NO_ORGANIZATION);\n  const found = organizationOf(email);\n  const isRedirecting = step === 'redirecting';\n  const isDone = step === 'done';\n\n  useAfter(isRedirecting, REDIRECT_MS, () => setStep('done'));\n\n  function changeEmail(text: string) {\n    const nextFound = organizationOf(text);\n    if (nextFound) {\n      setShown(nextFound);\n    }\n    setEmail(text);\n    setError(null);\n  }\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (isRedirecting) {\n      return;\n    }\n    const problem = ssoProblemOf(email);\n    setError(problem);\n    if (problem === null) {\n      setStep('redirecting');\n    }\n  }\n\n  function startOver() {\n    setEmail('');\n    setStep('email');\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={stepKeyOf(isDone)}>\n        {isDone && (\n          <DoneStep\n            title={`Signed in through ${shown.name}`}\n            action='Try another address'\n            onAction={startOver}\n          >\n            Your access follows your work account. When it closes, so does this\n            one.\n          </DoneStep>\n        )}\n        {!isDone && (\n          <>\n            <AuthHead\n              mark={\n                <AuthMark>\n                  <Building2Icon />\n                </AuthMark>\n              }\n              title='Single sign-on'\n            >\n              Your work email tells us which organization to ask.\n            </AuthHead>\n            <form noValidate onSubmit={submit} className='flex flex-col'>\n              <EmailField\n                label='Work email'\n                value={email}\n                error={error}\n                readOnly={isRedirecting}\n                onValueChange={changeEmail}\n              />\n              <Fold open={found !== undefined}>\n                <div role='status' className='pt-3'>\n                  <div className='bg-foreground/[0.03] flex items-center gap-3 rounded-lg p-3'>\n                    <CompanyMark seed={shown.name} />\n                    <span className='flex min-w-0 flex-1 flex-col'>\n                      <span className='truncate text-[13px] font-medium'>\n                        {shown.name}\n                      </span>\n                      <span className='text-muted-foreground truncate text-xs'>\n                        Signs in with {shown.provider}\n                      </span>\n                    </span>\n                    <SelectedMark label='Organization found' />\n                  </div>\n                </div>\n              </Fold>\n              <SubmitButton\n                label={actionLabelOf(found)}\n                workingLabel={`Opening ${shown.provider}`}\n                isWorking={isRedirecting}\n                className='mt-4'\n              />\n            </form>\n            {isRedirecting && (\n              <StepAction isQuiet onAction={() => setStep('email')}>\n                Cancel\n              </StepAction>\n            )}\n            <PreviewNote text='Domains this preview knows: fernhollow.example and tarnandash.example' />\n          </>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-09.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/email-field.tsx",
+      "content": "'use client';\n\nimport { ErrorPresence } from '@/registry/ndeko/ui/auth-card';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\n\ntype EmailFieldProps = {\n  label: string;\n  value: string;\n  error: string | null;\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  onValueChange: (value: string) => void;\n};\n\nexport function EmailField({\n  label,\n  value,\n  error,\n  readOnly = false,\n  autoFocus = false,\n  onValueChange,\n}: EmailFieldProps) {\n  const hasError = error !== null;\n\n  return (\n    <Field invalid={hasError} className='gap-0'>\n      <FieldLabel className='mb-1.5'>{label}</FieldLabel>\n      <Input\n        type='email'\n        inputMode='email'\n        autoComplete='email'\n        placeholder='name@company.com'\n        readOnly={readOnly}\n        autoFocus={autoFocus}\n        value={value}\n        onValueChange={(text) => onValueChange(text)}\n      />\n      <ErrorPresence error={error} />\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/email-field.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/email.ts",
+      "content": "function hasInnerDot(domain: string) {\n  const dot = domain.lastIndexOf('.');\n  const hasName = dot > 0;\n  const hasEnding = dot < domain.length - 1;\n  return hasName && hasEnding;\n}\n\nfunction isEmailLike(text: string) {\n  if (/\\s/.test(text)) {\n    return false;\n  }\n  const parts = text.split('@');\n  if (parts.length !== 2) {\n    return false;\n  }\n  const [local, domain] = parts;\n  if (local === '') {\n    return false;\n  }\n  return hasInnerDot(domain);\n}\n\nexport function emailProblemOf(email: string) {\n  const trimmed = email.trim();\n  if (trimmed === '') {\n    return 'Enter your email';\n  }\n  if (!isEmailLike(trimmed)) {\n    return 'Enter an email like name@company.com';\n  }\n  return null;\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/email.ts"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/preview-note.tsx",
+      "content": "const NOTE =\n  'bg-foreground/[0.03] text-muted-foreground rounded-lg px-3 py-2 text-xs text-pretty';\n\ntype PreviewNoteProps = {\n  text: string;\n  secret?: string;\n};\n\nexport function PreviewNote({ text, secret }: PreviewNoteProps) {\n  return (\n    <p className={NOTE}>\n      {text}\n      {secret && (\n        <>\n          {' '}\n          <span className='text-foreground font-medium whitespace-nowrap tabular-nums'>\n            {secret}\n          </span>\n        </>\n      )}\n    </p>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/preview-note.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

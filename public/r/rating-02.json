@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-02",
+  "title": "Delivery rating",
+  "description": "A low mark asks for a reason, a high one offers a word of thanks.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/animated-size.json",
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/rating.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/rating/rating-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { AnimatedSize } from '@/registry/ndeko/ui/animated-size';\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\nimport { Rating } from '@/registry/ndeko/ui/rating';\n\nconst CARD =\n  'bg-card hairline-ring ring-border flex w-full min-w-0 max-w-sm flex-col items-center rounded-xl p-5 text-center shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst REASON =\n  'hairline-ring ring-border hover:bg-foreground/5 focus-visible:ring-ring/25 h-8 cursor-pointer rounded-full px-3 text-[13px] transition-colors duration-150 outline-none focus-visible:ring-[3px]';\n\nconst REASON_ON = 'bg-primary/10 text-primary-ink ring-primary/40';\n\nconst LOW_REASONS = ['Late', 'Cold food', 'Wrong door', 'Item missing'];\n\nconst HIGH_REASONS = ['On time', 'Careful', 'Friendly', 'Followed the note'];\n\nconst LOW_LIMIT = 3;\n\nfunction questionOf(score: number) {\n  if (score === 0) {\n    return 'How was the delivery?';\n  }\n  if (score <= LOW_LIMIT) {\n    return 'What should have gone better?';\n  }\n  return 'What did Kofi do well?';\n}\n\nfunction reasonsOf(score: number) {\n  if (score <= LOW_LIMIT) {\n    return LOW_REASONS;\n  }\n  return HIGH_REASONS;\n}\n\nfunction toggled(picked: string[], reason: string) {\n  if (picked.includes(reason)) {\n    return picked.filter((listed) => listed !== reason);\n  }\n  return [...picked, reason];\n}\n\nfunction messageOf(isSent: boolean, score: number) {\n  if (!isSent) {\n    return '';\n  }\n  if (score <= LOW_LIMIT) {\n    return 'Sorry about that. The kitchen sees this today.';\n  }\n  return 'Thank you. Kofi will see it after the shift.';\n}\n\nexport default function Rating02() {\n  const [score, setScore] = useState(0);\n  const [picked, setPicked] = useState<string[]>([]);\n  const [isSent, setIsSent] = useState(false);\n  const asksReasons = score > 0 && !isSent;\n  const message = messageOf(isSent, score);\n\n  function rate(next: number) {\n    const wasLow = score <= LOW_LIMIT;\n    const isLow = next <= LOW_LIMIT;\n    if (wasLow !== isLow) {\n      setPicked([]);\n    }\n    setScore(next);\n  }\n\n  return (\n    <section aria-label='Rate the delivery' className={CARD}>\n      <Avatar seed='Kofi Barend' className='size-14' />\n      <p className='text-muted-foreground mt-2 text-xs'>\n        Kofi Barend, order 2291\n      </p>\n      <h3 className='mt-3 mb-3 text-sm font-medium text-balance'>\n        {questionOf(score)}\n      </h3>\n      <Rating\n        label='Delivery'\n        size='lg'\n        value={score}\n        disabled={isSent}\n        onValueChange={rate}\n      />\n      <AnimatedSize className='w-full'>\n        {isSent && (\n          <div className='flex flex-col items-center gap-3 pt-4 transition-opacity duration-200 starting:opacity-0'>\n            <p className='text-[13px] text-pretty'>{message}</p>\n            <Button onClick={() => setIsSent(false)}>Change my answer</Button>\n          </div>\n        )}\n        {asksReasons && (\n          <div className='flex flex-col items-center gap-4 pt-4 transition-opacity duration-200 starting:opacity-0'>\n            <div\n              role='group'\n              aria-label='Reasons'\n              className='flex flex-wrap justify-center gap-2'\n            >\n              {reasonsOf(score).map((reason) => {\n                const isOn = picked.includes(reason);\n                return (\n                  <button\n                    key={reason}\n                    type='button'\n                    aria-pressed={isOn}\n                    className={cn(REASON, isOn && REASON_ON)}\n                    onClick={() => setPicked(toggled(picked, reason))}\n                  >\n                    {reason}\n                  </button>\n                );\n              })}\n            </div>\n            <Button onClick={() => setIsSent(true)}>Send my rating</Button>\n          </div>\n        )}\n      </AnimatedSize>\n      <LiveRegion message={message} />\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "rating"
+  ],
+  "type": "registry:component"
+}

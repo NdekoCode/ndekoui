@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-12",
+  "title": "Presence and focus",
+  "description": "Choose how others see you and start a timed focus.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/segments.json",
+    "https://ui.ndekocode.dev/r/switch.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-12.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ChevronsUpDownIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { clockOf, useCountdown } from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\nimport { Segments, type Segment } from '@/registry/ndeko/ui/segments';\nimport { Switch } from '@/registry/ndeko/ui/switch';\n\nimport { FACE_CHEVRON, FACE_TRIGGER, Face, FaceStage } from './_parts/face';\n\ntype Presence = 'online' | 'away' | 'hidden';\n\nconst PRESENCE_LABEL: Record<Presence, string> = {\n  online: 'Online',\n  away: 'Away',\n  hidden: 'Shown as offline',\n};\n\nconst PRESENCE_DOT: Record<Presence, string> = {\n  online: 'bg-success',\n  away: 'bg-warning',\n  hidden: 'bg-muted-foreground/60',\n};\n\nconst PRESENCES: Segment<Presence>[] = [\n  { value: 'online', label: 'Online' },\n  { value: 'away', label: 'Away' },\n  { value: 'hidden', label: 'Hidden' },\n];\n\ntype FocusLength = '25' | '50' | '90';\n\nconst LENGTHS: Segment<FocusLength>[] = [\n  { value: '25', label: '25 min' },\n  { value: '50', label: '50 min' },\n  { value: '90', label: '90 min' },\n];\n\nfunction hintOf(presence: Presence, secondsLeft: number) {\n  if (secondsLeft > 0) {\n    return `Focusing, ${clockOf(secondsLeft)} left`;\n  }\n  return PRESENCE_LABEL[presence];\n}\n\nfunction dotOf(presence: Presence, isFocusing: boolean) {\n  if (isFocusing) {\n    return 'bg-info';\n  }\n  return PRESENCE_DOT[presence];\n}\n\nconst FACE_DOT =\n  'ring-card absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 transition-colors duration-150';\n\nconst SECTION = 'flex flex-col gap-2';\n\nconst HEADING = 'text-muted-foreground text-xs font-medium';\n\nexport default function UserMenu12() {\n  const [presence, setPresence] = useState<Presence>('online');\n  const [length, setLength] = useState<FocusLength>('25');\n  const [isMuted, setIsMuted] = useState(true);\n  const [secondsLeft, setSecondsLeft] = useCountdown();\n  const isFocusing = secondsLeft > 0;\n\n  function startFocus() {\n    const minutes = Number(length);\n    setSecondsLeft(minutes * 60);\n  }\n\n  return (\n    <FaceStage>\n      <Popover>\n        <PopoverTrigger className={FACE_TRIGGER}>\n          <Face name='Tove Amsel' hint={hintOf(presence, secondsLeft)}>\n            <span className={cn(FACE_DOT, dotOf(presence, isFocusing))} />\n          </Face>\n          <ChevronsUpDownIcon className={FACE_CHEVRON} />\n        </PopoverTrigger>\n        <PopoverContent align='start' className='flex w-72 flex-col gap-4 p-3'>\n          <div className={SECTION}>\n            <p className={HEADING}>Presence</p>\n            <Segments\n              label='Presence'\n              value={presence}\n              segments={PRESENCES}\n              onValueChange={setPresence}\n              className='w-full'\n              itemClassName='flex-1'\n            />\n          </div>\n          <div className={SECTION}>\n            <p className={HEADING}>Focus</p>\n            {isFocusing && (\n              <div className='bg-info/10 flex items-center justify-between gap-3 rounded-lg p-3'>\n                <span className='text-info-foreground text-lg font-semibold tabular-nums'>\n                  {clockOf(secondsLeft)}\n                </span>\n                <Button variant='outline' onClick={() => setSecondsLeft(0)}>\n                  End focus\n                </Button>\n              </div>\n            )}\n            {!isFocusing && (\n              <>\n                <Segments\n                  label='Length of the focus'\n                  value={length}\n                  segments={LENGTHS}\n                  onValueChange={setLength}\n                  className='w-full'\n                  itemClassName='flex-1'\n                />\n                <Button className='w-full' onClick={startFocus}>\n                  Start focus\n                </Button>\n              </>\n            )}\n          </div>\n          <label className='flex items-center justify-between gap-3 text-[13px]'>\n            Hold notifications while I focus\n            <Switch\n              checked={isMuted}\n              onCheckedChange={(next) => setIsMuted(next)}\n            />\n          </label>\n        </PopoverContent>\n      </Popover>\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-12.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

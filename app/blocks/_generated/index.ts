@@ -442,6 +442,54 @@ export const groups: BundleGroup[] = [
     ],
   },
   {
+    slug: 'ai-studio',
+    name: 'AI studio',
+    entries: [
+      {
+        name: 'ai-studio-block-01',
+        title: 'Playground page',
+        description:
+          'Saved prompts, an editor, the settings and every run you can go back to.',
+        files: ['index.tsx', 'controls.tsx', 'data.ts', 'panel.tsx'],
+        previewHeight: 900,
+        group: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-block-02',
+        title: 'Evaluation dashboard',
+        description:
+          'Cases passed run after run, what each change fixed or broke, and the failures to read.',
+        files: ['index.tsx', 'data.ts', 'panel.tsx', 'trend.tsx'],
+        previewHeight: 1080,
+        group: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-block-03',
+        title: 'Image studio',
+        description:
+          'Describe a picture, draw four, keep the good ones and vary the best.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'detail.tsx',
+          'panel.tsx',
+          'picture.tsx',
+        ],
+        previewHeight: 980,
+        group: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-block-04',
+        title: 'Knowledge base manager',
+        description:
+          'Sources to add, read again and switch off, beside a question that tests them.',
+        files: ['index.tsx', 'data.ts', 'panel.tsx', 'search-test.tsx'],
+        previewHeight: 900,
+        group: 'ai-studio',
+      },
+    ],
+  },
+  {
     slug: 'app-shells',
     name: 'App shells',
     entries: [
@@ -507,6 +555,102 @@ export const groups: BundleGroup[] = [
         previewHeight: 760,
         group: 'app-shells',
       },
+      {
+        name: 'app-shells-04',
+        title: 'Rail with a second panel',
+        description:
+          'An icon rail picks the area and a second panel lists its views, with questions that move from one view to the next.',
+        files: [
+          'index.tsx',
+          'area-rail.tsx',
+          'data.ts',
+          'glyphs.ts',
+          'model.ts',
+          'records.tsx',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
+      {
+        name: 'app-shells-05',
+        title: 'Inset page with command search',
+        description:
+          'A page set inside the sidebar tone, with a breadcrumb, back and forward, pinned pages and a command search.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'glyphs.ts',
+          'model.ts',
+          'navigation.tsx',
+          'search.tsx',
+          'shortcut.ts',
+          'top-bar.tsx',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
+      {
+        name: 'app-shells-06',
+        title: 'Two sidebars with an inspector',
+        description:
+          'Screens and layers on the left, a live preview in the middle and an inspector on the right that edits the selected layer.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'inspector.tsx',
+          'layers.tsx',
+          'model.ts',
+          'stage.tsx',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
+      {
+        name: 'app-shells-07',
+        title: 'Floating sidebar over a map',
+        description:
+          'A sidebar floats over a city map that pans and zooms, with a filter, a selected place and a bike to hold.',
+        files: [
+          'index.tsx',
+          'city-map.tsx',
+          'data.ts',
+          'docks.tsx',
+          'model.ts',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
+      {
+        name: 'app-shells-08',
+        title: 'Top bar and workspace switcher',
+        description:
+          'A top bar with a workspace switcher and page tabs that become a bottom bar on a phone.',
+        files: [
+          'index.tsx',
+          'bottom-bar.tsx',
+          'data.ts',
+          'glyphs.ts',
+          'model.ts',
+          'top-bar.tsx',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
+      {
+        name: 'app-shells-09',
+        title: 'Guide with sections',
+        description:
+          'A guide with its pages in sections, a filter, reading progress, an outline of the page and links to its neighbors.',
+        files: [
+          'index.tsx',
+          'article-page.tsx',
+          'contents.tsx',
+          'data.ts',
+          'model.ts',
+        ],
+        previewHeight: 860,
+        group: 'app-shells',
+      },
     ],
   },
   {
@@ -553,6 +697,177 @@ export const groups: BundleGroup[] = [
           'data.ts',
         ],
         previewHeight: 720,
+        group: 'auth',
+      },
+      {
+        name: 'auth-05',
+        title: 'Sign in beside a preview',
+        description:
+          'A sign in form on one side and a tilted board from the product on the other, drawn in code.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'parts.tsx',
+          'password-field.tsx',
+          'preview.tsx',
+          'rules.ts',
+          'session.ts',
+        ],
+        previewHeight: 820,
+        group: 'auth',
+      },
+      {
+        name: 'auth-06',
+        title: 'Sign up with live workspace',
+        description:
+          'A sign up form whose side panel draws the workspace as its name, team and colour are typed.',
+        files: [
+          'index.tsx',
+          'choices.tsx',
+          'data.ts',
+          'parts.tsx',
+          'rules.ts',
+          'workspace-view.tsx',
+        ],
+        previewHeight: 860,
+        group: 'auth',
+      },
+      {
+        name: 'auth-07',
+        title: 'Email first card',
+        description:
+          'A centred card that asks for the email, then shows the right next step, with a footer that changes with it.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'parts.tsx',
+          'password-field.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 760,
+        group: 'auth',
+      },
+      {
+        name: 'auth-08',
+        title: 'Role choice sign up',
+        description:
+          'Three role cards lead to a form made for the role that was picked.',
+        files: ['index.tsx', 'choices.tsx', 'data.ts', 'parts.tsx', 'rules.ts'],
+        previewHeight: 820,
+        group: 'auth',
+      },
+      {
+        name: 'auth-09',
+        title: 'Four-step sign up',
+        description:
+          'Account, profile, topics and a review, with progress and a profile card that fills in along the way.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'parts.tsx',
+          'password-field.tsx',
+          'profile-card.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 880,
+        group: 'auth',
+      },
+      {
+        name: 'auth-10',
+        title: 'Password reset journey',
+        description:
+          'Ask for a link, open the drawn email, choose a new password and finish, with every step marked.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'inbox.tsx',
+          'parts.tsx',
+          'password-field.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 860,
+        group: 'auth',
+      },
+      {
+        name: 'auth-11',
+        title: 'Organisation details',
+        description:
+          'Logo, name, web address, size and colour, with a check that says if the address is free.',
+        files: [
+          'index.tsx',
+          'choice-select.tsx',
+          'choices.tsx',
+          'data.ts',
+          'logo-field.tsx',
+          'parts.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 940,
+        group: 'auth',
+      },
+      {
+        name: 'auth-12',
+        title: 'Waitlist page',
+        description:
+          'Join a waitlist, see your place in the line and invite friends to move up.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'parts.tsx',
+          'place-card.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 800,
+        group: 'auth',
+      },
+      {
+        name: 'auth-13',
+        title: 'Single sign-on by domain',
+        description:
+          'A work email finds the company sign in page, or explains why it cannot.',
+        files: ['index.tsx', 'data.ts', 'parts.tsx', 'rules.ts'],
+        previewHeight: 760,
+        group: 'auth',
+      },
+      {
+        name: 'auth-14',
+        title: 'Two-step sign-in setup',
+        description:
+          'A security page with a dialog that shows a QR code, checks a code and hands over recovery codes.',
+        files: [
+          'index.tsx',
+          'code-field.tsx',
+          'code-sheet.ts',
+          'data.ts',
+          'parts.tsx',
+          'setup-dialog.tsx',
+        ],
+        previewHeight: 860,
+        group: 'auth',
+      },
+      {
+        name: 'auth-15',
+        title: 'Sign in on three phones',
+        description:
+          'Welcome, account and code screens on three phones, which become one phone on a small screen.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'keypad.tsx',
+          'parts.tsx',
+          'phone.tsx',
+          'rules.ts',
+        ],
+        previewHeight: 900,
+        group: 'auth',
+      },
+      {
+        name: 'auth-16',
+        title: 'Television sign in',
+        description:
+          'A television shows a code and a phone page approves it, with expiry and refusal.',
+        files: ['index.tsx', 'data.ts', 'parts.tsx', 'television.tsx'],
+        previewHeight: 860,
         group: 'auth',
       },
     ],
@@ -813,6 +1128,56 @@ export const groups: BundleGroup[] = [
         files: ['index.tsx', 'contact-form.tsx', 'validation.ts', 'data.ts'],
         previewHeight: 820,
         group: 'contact',
+      },
+    ],
+  },
+  {
+    slug: 'crypto',
+    name: 'Crypto',
+    entries: [
+      {
+        name: 'crypto-block-01',
+        title: 'Wallet home',
+        description:
+          'A wallet page with its balance, its tokens, its recent activity and a dialog to receive.',
+        files: [
+          'index.tsx',
+          'activity.tsx',
+          'balance.tsx',
+          'chart.tsx',
+          'data.ts',
+          'lists.tsx',
+          'panel.tsx',
+          'wallet.ts',
+        ],
+        previewHeight: 1080,
+        group: 'crypto',
+      },
+      {
+        name: 'crypto-block-02',
+        title: 'Swap page',
+        description:
+          'A swap form beside the pools it uses and the answers to the questions people ask first.',
+        files: [
+          'index.tsx',
+          'data.ts',
+          'panel.tsx',
+          'swap-card.tsx',
+          'swap-quote.ts',
+          'token-field.tsx',
+          'wallet.ts',
+        ],
+        previewHeight: 860,
+        group: 'crypto',
+      },
+      {
+        name: 'crypto-block-03',
+        title: 'Transaction detail',
+        description:
+          'One transaction with its confirmations, both parties, its fee and its raw data.',
+        files: ['index.tsx', 'data.ts', 'panel.tsx', 'wallet.ts'],
+        previewHeight: 1180,
+        group: 'crypto',
       },
     ],
   },
@@ -1956,6 +2321,72 @@ export const groups: BundleGroup[] = [
         previewHeight: 1000,
         group: 'settings',
       },
+      {
+        name: 'settings-08',
+        title: 'Profile and picture',
+        description:
+          'A profile form with a drawn picture to compose and a card that shows what the team sees.',
+        files: ['index.tsx', 'choice-menu.tsx', 'model.ts', 'picture.tsx'],
+        previewHeight: 860,
+        group: 'settings',
+      },
+      {
+        name: 'settings-09',
+        title: 'Organization and danger zone',
+        description:
+          'Name and address, domains that join by themselves, a transfer of ownership and a deletion that asks for the name.',
+        files: [
+          'index.tsx',
+          'danger.tsx',
+          'domains.tsx',
+          'identity.tsx',
+          'model.ts',
+        ],
+        previewHeight: 960,
+        group: 'settings',
+      },
+      {
+        name: 'settings-10',
+        title: 'Members and invitations',
+        description:
+          'Members with their roles, a search, invitations to send again or withdraw, and an owner who cannot be the last to leave.',
+        files: [
+          'index.tsx',
+          'choice-menu.tsx',
+          'invite.tsx',
+          'member-list.tsx',
+          'model.ts',
+        ],
+        previewHeight: 900,
+        group: 'settings',
+      },
+      {
+        name: 'settings-11',
+        title: 'Notifications matrix',
+        description:
+          'Every event crossed with every channel, with whole columns to switch, ready made choices and a pause.',
+        files: ['index.tsx', 'grid.tsx', 'model.ts'],
+        previewHeight: 960,
+        group: 'settings',
+      },
+      {
+        name: 'settings-12',
+        title: 'Plan, seats and invoices',
+        description:
+          'A plan and its seats with the amount due today worked out, a refused card to try again and the invoices.',
+        files: ['index.tsx', 'invoices.tsx', 'model.ts', 'order.tsx'],
+        previewHeight: 960,
+        group: 'settings',
+      },
+      {
+        name: 'settings-13',
+        title: 'Integrations and connected accounts',
+        description:
+          'Connected accounts with their rights and an access to renew, and services to add after a consent step.',
+        files: ['index.tsx', 'accounts.tsx', 'dialogs.tsx', 'model.ts'],
+        previewHeight: 960,
+        group: 'settings',
+      },
     ],
   },
   {
@@ -2313,6 +2744,82 @@ export const groups: BundleGroup[] = [
         files: ['index.tsx', 'featured-result.tsx', 'wall-card.tsx', 'data.ts'],
         previewHeight: 980,
         group: 'testimonials',
+      },
+    ],
+  },
+  {
+    slug: 'trading',
+    name: 'Trading',
+    entries: [
+      {
+        name: 'trading-block-01',
+        title: 'Trading desk',
+        description:
+          'A desk with a watchlist, a chart, an order area and positions, each one resizable, where orders fill as prices move.',
+        files: [
+          'index.tsx',
+          'desk.ts',
+          'lists.tsx',
+          'live.ts',
+          'market.ts',
+          'panel.tsx',
+          'split.tsx',
+          'ticket.tsx',
+        ],
+        previewHeight: 980,
+        group: 'trading',
+      },
+      {
+        name: 'trading-block-02',
+        title: 'Portfolio overview',
+        description:
+          'A portfolio with its performance, what moved it today, holdings by sector and a margin meter.',
+        files: [
+          'index.tsx',
+          'holdings.tsx',
+          'impact.tsx',
+          'live.ts',
+          'margin.tsx',
+          'market.ts',
+          'panel.tsx',
+          'performance.tsx',
+          'plot.tsx',
+        ],
+        previewHeight: 1120,
+        group: 'trading',
+      },
+      {
+        name: 'trading-block-03',
+        title: 'Symbol page',
+        description:
+          'A page for one company with its chart, key figures, your position and a ticket to trade it.',
+        files: [
+          'index.tsx',
+          'facts.tsx',
+          'live.ts',
+          'market.ts',
+          'panel.tsx',
+          'ticket.tsx',
+        ],
+        previewHeight: 1240,
+        group: 'trading',
+      },
+      {
+        name: 'trading-block-04',
+        title: 'Mobile order flow',
+        description:
+          'An order placed on a phone in four screens, from the list to a button you hold.',
+        files: [
+          'index.tsx',
+          'hold-button.tsx',
+          'keypad.tsx',
+          'live.ts',
+          'market.ts',
+          'panel.tsx',
+          'ticket.ts',
+        ],
+        previewHeight: 760,
+        group: 'trading',
       },
     ],
   },

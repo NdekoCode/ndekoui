@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-02",
+  "title": "Emergency contacts",
+  "description": "Who to call on a hike, with a limit and a check on every number.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/empty-state.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/phone-input.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/phone-input/phone-input-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ContactIcon, XIcon } from '@/registry/ndeko/lib/icons';\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { EmptyState } from '@/registry/ndeko/ui/empty-state';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\nimport {\n  countryOf,\n  internationalOf,\n  isPhoneComplete,\n  isPhoneEmpty,\n  PhoneInput,\n  type PhoneNumber,\n} from '@/registry/ndeko/ui/phone-input';\n\ntype Contact = {\n  name: string;\n  phone: PhoneNumber;\n};\n\nconst CARD =\n  'bg-background hairline-ring ring-border flex w-full min-w-0 max-w-md flex-col rounded-2xl p-1';\n\nconst FORM =\n  'bg-card hairline-ring ring-border flex flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst MOST = 4;\n\nconst FIRST_CONTACTS: Contact[] = [\n  { name: 'Mireille Tabor', phone: { iso: 'FR', digits: '555019842' } },\n  { name: 'Jonas Eklind', phone: { iso: 'SE', digits: '555012377' } },\n];\n\nfunction isSamePhone(first: PhoneNumber, second: PhoneNumber) {\n  return first.iso === second.iso && first.digits === second.digits;\n}\n\nfunction problemOf(contacts: Contact[], phone: PhoneNumber) {\n  const known = contacts.find((contact) => isSamePhone(contact.phone, phone));\n  if (known) {\n    return `${known.name} already has this number.`;\n  }\n  const isShort = !isPhoneEmpty(phone) && !isPhoneComplete(phone);\n  if (isShort) {\n    return 'Keep going, a few digits are missing.';\n  }\n  return undefined;\n}\n\nfunction roomTextOf(count: number) {\n  const left = MOST - count;\n  if (left <= 0) {\n    return 'The list is full. Remove a person to add another.';\n  }\n  if (left === 1) {\n    return 'Room for 1 more person.';\n  }\n  return `Room for ${left} more people.`;\n}\n\nexport default function PhoneInput02() {\n  const [contacts, setContacts] = useState(FIRST_CONTACTS);\n  const [name, setName] = useState('');\n  const [phone, setPhone] = useState<PhoneNumber>({ iso: 'FR', digits: '' });\n  const problem = problemOf(contacts, phone);\n  const isFull = contacts.length >= MOST;\n  const isEmpty = contacts.length === 0;\n  const trimmedName = name.trim();\n  const isReady = trimmedName !== '' && isPhoneComplete(phone);\n  const hasProblem = problem !== undefined;\n  const isBlocked = !isReady || isFull || hasProblem;\n\n  const add = (event: React.FormEvent) => {\n    event.preventDefault();\n    if (isBlocked) {\n      return;\n    }\n    setContacts([...contacts, { name: trimmedName, phone }]);\n    setName('');\n    setPhone({ iso: phone.iso, digits: '' });\n  };\n\n  const remove = (removed: Contact) => {\n    setContacts(contacts.filter((contact) => contact !== removed));\n  };\n\n  return (\n    <section aria-label='Emergency contacts' className={CARD}>\n      <form className={FORM} onSubmit={add}>\n        <h3 className='text-sm font-medium'>Who to call in an emergency</h3>\n        <Field>\n          <FieldLabel>Name</FieldLabel>\n          <Input disabled={isFull} value={name} onValueChange={setName} />\n        </Field>\n        <PhoneInput\n          label='Phone number'\n          value={phone}\n          error={problem}\n          disabled={isFull}\n          onValueChange={setPhone}\n        />\n        <Button type='submit' disabled={isBlocked}>\n          Add this person\n        </Button>\n      </form>\n      {isEmpty && (\n        <EmptyState\n          title='Nobody to call yet'\n          description='Add at least one person before the hike.'\n          icon={<ContactIcon />}\n        />\n      )}\n      <ul className='flex flex-col px-3 pt-2'>\n        {contacts.map((contact, index) => (\n          <li\n            key={internationalOf(contact.phone)}\n            className='flex h-12 items-center gap-3 transition-opacity duration-200 starting:opacity-0'\n          >\n            <span className='text-muted-foreground w-3 text-xs tabular-nums'>\n              {index + 1}\n            </span>\n            <Avatar seed={contact.name} className='size-7 shrink-0' />\n            <div className='min-w-0 flex-1'>\n              <p className='truncate text-[13px] font-medium'>{contact.name}</p>\n              <p className='text-muted-foreground truncate text-xs tabular-nums'>\n                {`${internationalOf(contact.phone)}, ${countryOf(contact.phone.iso).name}`}\n              </p>\n            </div>\n            <Button\n              variant='ghost'\n              size='icon-sm'\n              aria-label={`Remove ${contact.name}`}\n              onClick={() => remove(contact)}\n            >\n              <XIcon />\n            </Button>\n          </li>\n        ))}\n      </ul>\n      <p aria-live='polite' className='text-muted-foreground px-3 py-2 text-xs'>\n        {roomTextOf(contacts.length)}\n      </p>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "phone-input"
+  ],
+  "type": "registry:component"
+}

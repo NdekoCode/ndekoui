@@ -8,6 +8,12 @@ import Settings04 from '@/registry/ndeko/blocks/settings/settings-04/index';
 import Settings05 from '@/registry/ndeko/blocks/settings/settings-05/index';
 import Settings06 from '@/registry/ndeko/blocks/settings/settings-06/index';
 import Settings07 from '@/registry/ndeko/blocks/settings/settings-07/index';
+import Settings08 from '@/registry/ndeko/blocks/settings/settings-08/index';
+import Settings09 from '@/registry/ndeko/blocks/settings/settings-09/index';
+import Settings10 from '@/registry/ndeko/blocks/settings/settings-10/index';
+import Settings11 from '@/registry/ndeko/blocks/settings/settings-11/index';
+import Settings12 from '@/registry/ndeko/blocks/settings/settings-12/index';
+import Settings13 from '@/registry/ndeko/blocks/settings/settings-13/index';
 
 export const previews: Record<string, ComponentType> = {
   'settings-01': Settings01,
@@ -17,4 +23,10 @@ export const previews: Record<string, ComponentType> = {
   'settings-05': Settings05,
   'settings-06': Settings06,
   'settings-07': Settings07,
+  'settings-08': Settings08,
+  'settings-09': Settings09,
+  'settings-10': Settings10,
+  'settings-11': Settings11,
+  'settings-12': Settings12,
+  'settings-13': Settings13,
 };

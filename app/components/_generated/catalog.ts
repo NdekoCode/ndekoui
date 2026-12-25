@@ -338,6 +338,156 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'ai-studio',
+    name: 'AI studio',
+    entries: [
+      {
+        name: 'ai-studio-01',
+        source: 'ndeko',
+        title: 'Prompt playground',
+        description:
+          'Two models answer the same prompt side by side, with a temperature and a longest reply to set.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-02',
+        source: 'ndeko',
+        title: 'Compare models',
+        description:
+          'Set your monthly traffic and read what each model would cost and which ones fit.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-03',
+        source: 'ndeko',
+        title: 'Prompt versions',
+        description:
+          'Every saved version of a prompt, with the words that changed and a way to restore one.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-04',
+        source: 'ndeko',
+        title: 'Label the examples',
+        description:
+          'Sort examples one by one with the keyboard, undo a mistake and filter by label.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-05',
+        source: 'ndeko',
+        title: 'Evaluation run',
+        description:
+          'Cases pass or fail one after the other, and each failure opens on what was expected.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-06',
+        source: 'ndeko',
+        title: 'Fine-tune job',
+        description:
+          'A training job with its loss curve, a pause and the checkpoints you can keep.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-07',
+        source: 'ndeko',
+        title: 'Picture variations',
+        description:
+          'A grid of pictures drawn from a seed, where you lock the good ones and vary the rest.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-08',
+        source: 'ndeko',
+        title: 'Repaint a picture',
+        description:
+          'Paint over a part of the picture, describe the change and compare before and after.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-09',
+        source: 'ndeko',
+        title: 'Read a text aloud',
+        description:
+          'Pick a voice and a speed, then follow the words as they are read.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-10',
+        source: 'ndeko',
+        title: 'Correct the speakers',
+        description:
+          'A transcript where you rename speakers and give a line to the right person.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-11',
+        source: 'ndeko',
+        title: 'Retrieval inspector',
+        description:
+          'The passages a question finds, their scores and the exact text the model receives.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-12',
+        source: 'ndeko',
+        title: 'Token counter',
+        description:
+          'Your text cut into coloured pieces, with their number, their cost and the room left.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-13',
+        source: 'ndeko',
+        title: 'System prompt builder',
+        description:
+          'Blocks to write, order and switch off, beside the prompt they make together.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-14',
+        source: 'ndeko',
+        title: 'Guardrails with a test',
+        description:
+          'Rules that stop, hide or cut a reply, tried at once on a text of your own.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-15',
+        source: 'ndeko',
+        title: 'Usage and budget',
+        description:
+          'A monthly budget with its alerts, and the day each one goes out.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-16',
+        source: 'ndeko',
+        title: 'Model router',
+        description:
+          'Rules read from the top send each request to a model, with a test to see which one wins.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-17',
+        source: 'ndeko',
+        title: 'Shape of the reply',
+        description:
+          'Describe the fields you expect and check three replies against them.',
+        category: 'ai-studio',
+      },
+      {
+        name: 'ai-studio-18',
+        source: 'ndeko',
+        title: 'Live log',
+        description:
+          'Lines arrive while you read, with a pause, a level filter and a search.',
+        category: 'ai-studio',
+      },
+    ],
+  },
+  {
     slug: 'alert',
     name: 'Alert',
     entries: [
@@ -562,6 +712,600 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'assistant',
+    name: 'Assistant',
+    entries: [
+      {
+        name: 'assistant-01',
+        source: 'ndeko',
+        title: 'Assistant that folds away',
+        description:
+          'A panel over the page that folds into a button and counts the replies you missed.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-02',
+        source: 'ndeko',
+        title: 'Suggestions for the page',
+        description:
+          'Questions that change with the page you are on, each with its answer.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-03',
+        source: 'ndeko',
+        title: 'Meeting notes',
+        description:
+          'Record a meeting, then read the decisions and actions next to what was said.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-04',
+        source: 'ndeko',
+        title: 'Email draft',
+        description:
+          'A reply rewritten by tone and length that keeps your own changes, with time to take it back.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-05',
+        source: 'ndeko',
+        title: 'Form from a sentence',
+        description:
+          'One sentence fills the form, and each field waits for you to confirm it.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-06',
+        source: 'ndeko',
+        title: 'Ask the table',
+        description:
+          'A question becomes filters you can see, remove one by one or undo.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-07',
+        source: 'ndeko',
+        title: 'Find a time',
+        description:
+          'Free moments worked out from the day, shown in the calendar before you book.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-08',
+        source: 'ndeko',
+        title: 'What it remembers',
+        description:
+          'The facts kept about you, to edit, forget, bring back or pause.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-09',
+        source: 'ndeko',
+        title: 'Ask a document',
+        description:
+          'Answers that name their page and open it on the right line.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-10',
+        source: 'ndeko',
+        title: 'Homes in the chat',
+        description:
+          'Cards to save or visit inside a conversation, narrowed by short replies.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-11',
+        source: 'ndeko',
+        title: 'Permission in the chat',
+        description:
+          'The assistant asks before it reads or sends, once or for the whole chat.',
+        category: 'assistant',
+      },
+      {
+        name: 'assistant-12',
+        source: 'ndeko',
+        title: 'Hand over to a person',
+        description:
+          'A queue, a summary the person reads first, and a way back to the assistant.',
+        category: 'assistant',
+      },
+    ],
+  },
+  {
+    slug: 'audio-player',
+    name: 'Audio player',
+    entries: [
+      {
+        name: 'audio-player-01',
+        source: 'ndeko',
+        title: 'Compact player card',
+        description:
+          'A small card with the cover, a seek bar, ten second jumps, mute and the time left.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-02',
+        source: 'ndeko',
+        title: 'Waveform track',
+        description:
+          'A track drawn as a waveform to press or drag, with repeat, speed and volume.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-03',
+        source: 'ndeko',
+        title: 'Album with track list',
+        description:
+          'An album cover beside its tracks, where the playing row is marked and the next one starts by itself.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-04',
+        source: 'ndeko',
+        title: 'Docked mini player',
+        description:
+          'A bar at the bottom of a list that opens into the full player and closes with Escape.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-05',
+        source: 'ndeko',
+        title: 'Podcast with chapters',
+        description:
+          'An episode whose seek bar is split by chapter, with a chapter list and the time left at the chosen speed.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-06',
+        source: 'ndeko',
+        title: 'Reorderable queue',
+        description:
+          'A queue whose tracks move by drag or keyboard, can be removed, cleared and restored.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-07',
+        source: 'ndeko',
+        title: 'Synced lyrics',
+        description:
+          'Lyrics that follow the song line by line, where pressing a line plays from there.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-08',
+        source: 'ndeko',
+        title: 'Voice message bubbles',
+        description:
+          'Two voice messages in a chat with waveforms, speed and a transcript, where only one plays at a time.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-09',
+        source: 'ndeko',
+        title: 'Mix comparison',
+        description:
+          'Two mixes of the same song that share one playhead, with a switch between them and matched loudness.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-10',
+        source: 'ndeko',
+        title: 'Voice recorder',
+        description:
+          'A microphone recorder with a level meter, pause and a one minute limit, then playback before saving or deleting.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-11',
+        source: 'ndeko',
+        title: 'Sleep timer',
+        description:
+          'A player that fades out and pauses after a chosen time or at the end of the track.',
+        category: 'audio-player',
+      },
+      {
+        name: 'audio-player-12',
+        source: 'ndeko',
+        title: 'Equaliser with presets',
+        description:
+          'Six frequency sliders with presets, a way to switch the equaliser off and your own setting.',
+        category: 'audio-player',
+      },
+    ],
+  },
+  {
+    slug: 'auth-kit',
+    name: 'Auth kit',
+    entries: [
+      {
+        name: 'auth-kit-01',
+        source: 'ndeko',
+        title: 'Sign in',
+        description:
+          'Google, GitHub, an email or a passkey, with the way used last time marked.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-02',
+        source: 'ndeko',
+        title: 'Password for a known email',
+        description:
+          'The account is recognized, so only the password is left, with a way to another email and a sign in link after a wrong try.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-03',
+        source: 'ndeko',
+        title: 'Sign up with password rules',
+        description:
+          'A strength meter and a checklist that answer while the password is typed.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-04',
+        source: 'ndeko',
+        title: 'Email code',
+        description:
+          'Six digits by email, with a countdown before the next one and a way to correct the address.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-05',
+        source: 'ndeko',
+        title: 'Magic link',
+        description:
+          'The page waits for the emailed link, notices when it opens and says when it has expired.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-06',
+        source: 'ndeko',
+        title: 'Passkey creation',
+        description:
+          'Explains a passkey, waits for the device, then shows the created key or what stopped it.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-07',
+        source: 'ndeko',
+        title: 'One tap prompt',
+        description:
+          'A saved account offered in the corner of the page, without leaving it.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-08',
+        source: 'ndeko',
+        title: 'Account chooser',
+        description:
+          'The accounts used on this device with their sessions, plus adding and removing one.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-09',
+        source: 'ndeko',
+        title: 'Single sign-on by domain',
+        description:
+          'The work email finds the organization, and the button takes its name.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-10',
+        source: 'ndeko',
+        title: 'Single sign-on required',
+        description:
+          'Says who turned the other ways off, opens the one that is left and lets people ask for an exception.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-11',
+        source: 'ndeko',
+        title: 'Forgot password',
+        description:
+          'Sends a reset link and gives the same answer for every address.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-12',
+        source: 'ndeko',
+        title: 'New password',
+        description:
+          'Rules, a second entry that is compared while typing, and the choice to sign out other devices.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-13',
+        source: 'ndeko',
+        title: 'Two-factor set-up',
+        description:
+          'A real QR code, the same key to type by hand, and a code to prove it works.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-14',
+        source: 'ndeko',
+        title: 'Backup codes',
+        description:
+          'Ten codes to copy, download or print, kept behind a confirmation that they are saved.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-15',
+        source: 'ndeko',
+        title: 'Two-factor challenge',
+        description:
+          'A code from the app first, then a text, a security key or a backup code.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-16',
+        source: 'ndeko',
+        title: 'Phone sign in',
+        description:
+          'A searchable country list, a number checked for its country, and a code by text.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-17',
+        source: 'ndeko',
+        title: 'Connect a device',
+        description:
+          'Type the code shown on a TV, check which device it is, then allow or refuse it.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-18',
+        source: 'ndeko',
+        title: 'App permissions',
+        description:
+          'What an app may read or post, with the optional parts switched one by one.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-19',
+        source: 'ndeko',
+        title: 'Waitlist',
+        description:
+          'A place in line that moves up with every colleague invited.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-20',
+        source: 'ndeko',
+        title: 'Session expired',
+        description:
+          'Signing back in happens over the page, and the unfinished draft stays underneath.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-21',
+        source: 'ndeko',
+        title: 'Account locked',
+        description:
+          'A countdown to the next try, with three ways to get in sooner.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-22',
+        source: 'ndeko',
+        title: 'Confirm it is you',
+        description:
+          'A password or a passkey before a secret is shown, trusted for two minutes.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-23',
+        source: 'ndeko',
+        title: 'Wallet sign in',
+        description:
+          'Pick a wallet, scan its code, then read and sign a plain message.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-24',
+        source: 'ndeko',
+        title: 'Hold to verify',
+        description:
+          'Press and hold to pass the check, with a question for people who cannot hold a button.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-25',
+        source: 'ndeko',
+        title: 'Create an organisation',
+        description:
+          'A form with a logo, a name and an address checked as you type, beside a preview of the workspace.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-26',
+        source: 'ndeko',
+        title: 'Choose an organisation',
+        description:
+          'The organisations you belong to, with pending invitations to join or decline above them.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-27',
+        source: 'ndeko',
+        title: 'Accept an invitation',
+        description:
+          'An invitation that notices the wrong account, then lets you join or decline.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-28',
+        source: 'ndeko',
+        title: 'Invite by email list',
+        description:
+          'Paste a list of emails, fix the ones that cannot be sent and give each person a role.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-29',
+        source: 'ndeko',
+        title: 'Members table',
+        description:
+          'Search and filter members, change a role, resend an invitation or remove someone.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-30',
+        source: 'ndeko',
+        title: 'Roles and permissions',
+        description:
+          'A matrix of permissions by role where a permission brings the ones it needs, saved in one go.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-31',
+        source: 'ndeko',
+        title: 'User profile panel',
+        description:
+          'Profile, email addresses and connected accounts of a person in three tabs.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-32',
+        source: 'ndeko',
+        title: 'Passkeys manager',
+        description:
+          'Add a passkey, rename it in place, see when it was last used and remove it.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-33',
+        source: 'ndeko',
+        title: 'Active devices',
+        description:
+          'Every device signed in to the account, to sign out one by one or all at once.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-34',
+        source: 'ndeko',
+        title: 'Change password',
+        description:
+          'The current password, a new one checked against live rules and the choice to sign out other devices.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-35',
+        source: 'ndeko',
+        title: 'Delete account',
+        description:
+          'What is lost, a hand over of ownership, a typed confirmation and a delay to change your mind.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-36',
+        source: 'ndeko',
+        title: 'Connected accounts',
+        description:
+          'Connect and disconnect sign in accounts, with the last way in protected.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-37',
+        source: 'ndeko',
+        title: 'Domain verification',
+        description:
+          'A DNS record to copy, a check that can come back empty and a verified domain.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-38',
+        source: 'ndeko',
+        title: 'Single sign-on set-up',
+        description:
+          'Four steps to connect a SAML or OpenID Connect provider, test it and turn it on.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-39',
+        source: 'ndeko',
+        title: 'Directory sync',
+        description:
+          'The state of the last sync, groups mapped to roles and the people who were skipped.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-40',
+        source: 'ndeko',
+        title: 'API keys',
+        description:
+          'Create a key, copy it the only time it is shown and revoke the ones you no longer use.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-41',
+        source: 'ndeko',
+        title: 'Audit log',
+        description:
+          'Events grouped by day with a search, two filters and the detail of what changed.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-42',
+        source: 'ndeko',
+        title: 'Impersonation banner',
+        description:
+          'A banner over the account of someone else with the time left, more time and a stop button.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-43',
+        source: 'ndeko',
+        title: 'Two-factor policy',
+        description:
+          'Require two-factor sign in for an organisation and remind the members who do not have it.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-44',
+        source: 'ndeko',
+        title: 'Verify email banner',
+        description:
+          'A banner that sends the link again after a countdown or lets you correct the address.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-45',
+        source: 'ndeko',
+        title: 'Complete your profile',
+        description:
+          'A picture, a display name and a username checked as you type.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-46',
+        source: 'ndeko',
+        title: 'Request workspace access',
+        description:
+          'Ask an owner to let you in, follow the request and see it approved or declined.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-47',
+        source: 'ndeko',
+        title: 'Security overview',
+        description:
+          'The protections to turn on, the most useful first, and the ones already on.',
+        category: 'auth-kit',
+      },
+      {
+        name: 'auth-kit-48',
+        source: 'ndeko',
+        title: 'New sign in notice',
+        description:
+          'A sign in from a new device to recognise, or to refuse and secure the account.',
+        category: 'auth-kit',
+      },
+    ],
+  },
+  {
     slug: 'avatar',
     name: 'Avatar',
     entries: [
@@ -731,6 +1475,60 @@ export const catalog: CatalogCategory[] = [
         description:
           'Small overlapping avatars with a line that says who joined.',
         category: 'avatar',
+      },
+    ],
+  },
+  {
+    slug: 'avatar-generator',
+    name: 'Avatar generator',
+    entries: [
+      {
+        name: 'avatar-generator-01',
+        source: 'ndeko',
+        title: 'Style and seed',
+        description:
+          'Any words draw an avatar in six styles, with a shuffle and the way back to the last ones.',
+        category: 'avatar-generator',
+      },
+      {
+        name: 'avatar-generator-02',
+        source: 'ndeko',
+        title: 'Face builder',
+        description:
+          'Skin, hair, eyes, mouth and extras chosen on the face itself, with a surprise and an undo.',
+        category: 'avatar-generator',
+      },
+      {
+        name: 'avatar-generator-03',
+        source: 'ndeko',
+        title: 'Team set from names',
+        description:
+          'One avatar for each name in the list, in one style, each redrawn on request.',
+        category: 'avatar-generator',
+      },
+      {
+        name: 'avatar-generator-04',
+        source: 'ndeko',
+        title: 'Palette choice',
+        description:
+          'Six palettes and three shapes seen at once on four styles of avatar.',
+        category: 'avatar-generator',
+      },
+      {
+        name: 'avatar-generator-05',
+        source: 'ndeko',
+        title: 'Export as SVG',
+        description:
+          'The size and the shape of the file, its code to copy and its download.',
+        category: 'avatar-generator',
+      },
+      {
+        name: 'avatar-generator-06',
+        source: 'ndeko',
+        title: 'Avatar in a profile form',
+        description:
+          'An avatar picked from drawn ones or a photo uploaded, with the name checked before saving.',
+        category: 'avatar-generator',
       },
     ],
   },
@@ -1965,6 +2763,82 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'carousel',
+    name: 'Carousel',
+    entries: [
+      {
+        name: 'carousel-01',
+        source: 'ndeko',
+        title: 'Photos of a stay',
+        description:
+          'Five photos with captions, on a card that counts the nights.',
+        category: 'carousel',
+      },
+      {
+        name: 'carousel-02',
+        source: 'ndeko',
+        title: 'Steps with timers',
+        description:
+          'A recipe in steps, with a timer on the ones that need it.',
+        category: 'carousel',
+      },
+      {
+        name: 'carousel-03',
+        source: 'ndeko',
+        title: 'Days of the week',
+        description:
+          'Several days in view, and the details of the one you pick.',
+        category: 'carousel',
+      },
+      {
+        name: 'carousel-04',
+        source: 'ndeko',
+        title: 'Three questions',
+        description:
+          'A survey that moves on with each answer and ends with a summary.',
+        category: 'carousel',
+      },
+    ],
+  },
+  {
+    slug: 'cascader',
+    name: 'Cascader',
+    entries: [
+      {
+        name: 'cascader-01',
+        source: 'ndeko',
+        title: 'Columns in a popover',
+        description:
+          'A place chosen level by level, one column opening the next, with the full path in the field.',
+        category: 'cascader',
+      },
+      {
+        name: 'cascader-02',
+        source: 'ndeko',
+        title: 'Search by path',
+        description:
+          'Typing finds a place at any level and shows the whole path that leads to it.',
+        category: 'cascader',
+      },
+      {
+        name: 'cascader-03',
+        source: 'ndeko',
+        title: 'Several at once',
+        description:
+          'Whole regions or single towns ticked together, with the choice kept as removable tags.',
+        category: 'cascader',
+      },
+      {
+        name: 'cascader-04',
+        source: 'ndeko',
+        title: 'One panel that loads',
+        description:
+          'A narrow panel that goes one level deeper at a time, with loading and a retry.',
+        category: 'cascader',
+      },
+    ],
+  },
+  {
     slug: 'chart',
     name: 'Chart',
     entries: [
@@ -2257,6 +3131,130 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'color-picker',
+    name: 'Color picker',
+    entries: [
+      {
+        name: 'color-picker-01',
+        source: 'ndeko',
+        title: 'Color field',
+        description:
+          'A form field that shows the color and opens the full picker.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-02',
+        source: 'ndeko',
+        title: 'Swatches by family',
+        description:
+          'Twenty four colors in four families, walked with the arrow keys.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-03',
+        source: 'ndeko',
+        title: 'Full panel',
+        description:
+          'Area, hue, opacity, values and swatches, with the color before and the color now.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-04',
+        source: 'ndeko',
+        title: 'Gradient builder',
+        description:
+          'Stops added, dragged, colored and removed on the bar, with the CSS ready to copy.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-05',
+        source: 'ndeko',
+        title: 'Palette from one color',
+        description:
+          'Eleven steps drawn from a base color, each with its contrast on white and on black.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-06',
+        source: 'ndeko',
+        title: 'Theme tokens',
+        description:
+          'The colors of a light and a dark theme edited on a live preview, with the weak text pairs listed.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-07',
+        source: 'ndeko',
+        title: 'Recent and kept colors',
+        description:
+          'Colors become recent once they paint a shape, and the good ones can be kept.',
+        category: 'color-picker',
+      },
+      {
+        name: 'color-picker-08',
+        source: 'ndeko',
+        title: 'Contrast checker',
+        description:
+          'The ratio of two colors against each rule, and the nearest text color that passes.',
+        category: 'color-picker',
+      },
+    ],
+  },
+  {
+    slug: 'command-palette',
+    name: 'Command palette',
+    entries: [
+      {
+        name: 'command-palette-01',
+        source: 'ndeko',
+        title: 'Actions with shortcuts',
+        description:
+          'A dialog of actions grouped by purpose, each with the letter that runs it without the list.',
+        category: 'command-palette',
+      },
+      {
+        name: 'command-palette-02',
+        source: 'ndeko',
+        title: 'Nested pages',
+        description:
+          'An order changed from the palette, one page per question, with a trail and a key to step back.',
+        category: 'command-palette',
+      },
+      {
+        name: 'command-palette-03',
+        source: 'ndeko',
+        title: 'Recent and pinned',
+        description:
+          'Documents opened lately and the ones kept on top, each easy to pin or forget.',
+        category: 'command-palette',
+      },
+      {
+        name: 'command-palette-04',
+        source: 'ndeko',
+        title: 'Results with a preview',
+        description:
+          'A product list beside its details, with a basket that fills without leaving the search.',
+        category: 'command-palette',
+      },
+      {
+        name: 'command-palette-05',
+        source: 'ndeko',
+        title: 'Search or ask',
+        description:
+          'Handbooks searched by title, or asked a question that comes back with its source.',
+        category: 'command-palette',
+      },
+      {
+        name: 'command-palette-06',
+        source: 'ndeko',
+        title: 'Inside a page',
+        description:
+          'A search field set in the page itself, narrowed by scopes that become chips.',
+        category: 'command-palette',
+      },
+    ],
+  },
+  {
     slug: 'comment',
     name: 'Comment',
     entries: [
@@ -2323,6 +3321,278 @@ export const catalog: CatalogCategory[] = [
         description:
           'A typing row under the avatar of the person writing, which becomes their comment when it arrives',
         category: 'comment',
+      },
+    ],
+  },
+  {
+    slug: 'context-menu',
+    name: 'Context menu',
+    entries: [
+      {
+        name: 'context-menu-01',
+        source: 'ndeko',
+        title: 'Files of a project',
+        description:
+          'Rename, duplicate, move or delete a file from a right press, with a way to undo.',
+        category: 'context-menu',
+      },
+      {
+        name: 'context-menu-02',
+        source: 'ndeko',
+        title: 'Floor plan view',
+        description:
+          'Layers to show and a zoom to choose, from a press anywhere on the plan.',
+        category: 'context-menu',
+      },
+      {
+        name: 'context-menu-03',
+        source: 'ndeko',
+        title: 'Chat messages',
+        description: 'React, quote, pin or delete a message from its own menu.',
+        category: 'context-menu',
+      },
+      {
+        name: 'context-menu-04',
+        source: 'ndeko',
+        title: 'Shift planner',
+        description: 'Give a shift to somebody else or free it, day by day.',
+        category: 'context-menu',
+      },
+    ],
+  },
+  {
+    slug: 'crypto',
+    name: 'Crypto',
+    entries: [
+      {
+        name: 'crypto-01',
+        source: 'ndeko',
+        title: 'Connect a wallet',
+        description:
+          'A dialog that lists wallets, waits for the approval, and handles a refusal or a disconnect.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-02',
+        source: 'ndeko',
+        title: 'Balance card',
+        description:
+          'The total balance with its trend over three periods and a button that hides the amounts.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-03',
+        source: 'ndeko',
+        title: 'Token list',
+        description:
+          'Tokens sorted by value, with a search, a refresh and the small balances hidden on demand.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-04',
+        source: 'ndeko',
+        title: 'Send in steps',
+        description:
+          'A transfer in three steps that checks the address and spots one that imitates a known contact.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-05',
+        source: 'ndeko',
+        title: 'Receive tokens',
+        description:
+          'A QR code and an address for each network, with an optional amount to request.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-06',
+        source: 'ndeko',
+        title: 'Token swap',
+        description:
+          'A swap with its rate, route, price impact and slippage limit, and a confirmation for costly orders.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-07',
+        source: 'ndeko',
+        title: 'Transaction review',
+        description:
+          'The last check before a transfer, with three fee speeds and a warning when the balance is short.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-08',
+        source: 'ndeko',
+        title: 'Transaction tracker',
+        description:
+          'A transaction followed from the signature to the last confirmation, including a failed one.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-09',
+        source: 'ndeko',
+        title: 'Activity by day',
+        description:
+          'Transactions grouped by day, filtered by kind, each one opening on its details.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-10',
+        source: 'ndeko',
+        title: 'Network switcher',
+        description:
+          'A menu that changes the network and offers a new try when one does not answer.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-11',
+        source: 'ndeko',
+        title: 'Network bridge',
+        description:
+          'The same token moved to another network, with its fees, its expected time and its three stages.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-12',
+        source: 'ndeko',
+        title: 'Staking form',
+        description:
+          'An amount and a lock period with the reward shown as an estimate and the risk stated.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-13',
+        source: 'ndeko',
+        title: 'Collectibles gallery',
+        description:
+          'A grid of pieces with favourites and a dialog that shows the details of each one.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-14',
+        source: 'ndeko',
+        title: 'Recovery phrase',
+        description:
+          'Twelve words revealed on demand, then checked by picking three of them.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-15',
+        source: 'ndeko',
+        title: 'App permissions',
+        description:
+          'The apps allowed to spend tokens, what each one can reach, and a button to revoke it.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-16',
+        source: 'ndeko',
+        title: 'Network fees',
+        description:
+          'The fee through the day, the cheapest hour, the cost of each action and an alert under a limit.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-17',
+        source: 'ndeko',
+        title: 'Shared approval',
+        description:
+          'A payment that goes out once three of five people approve it, with votes that can change.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-18',
+        source: 'ndeko',
+        title: 'Address book',
+        description:
+          'Saved contacts with a search, a checked form to add one and a confirmation to remove one.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-19',
+        source: 'ndeko',
+        title: 'Portfolio by network',
+        description:
+          'One bar split by network, where each part opens the tokens it holds.',
+        category: 'crypto',
+      },
+      {
+        name: 'crypto-20',
+        source: 'ndeko',
+        title: 'Risky signature',
+        description:
+          'A signature request explained in plain words, where the safe choice comes first.',
+        category: 'crypto',
+      },
+    ],
+  },
+  {
+    slug: 'data-grid',
+    name: 'Data grid',
+    entries: [
+      {
+        name: 'data-grid-01',
+        source: 'ndeko',
+        title: 'Sort and resize',
+        description:
+          'Orders sorted by several columns at once, with edges to drag and a way back to the first layout.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-02',
+        source: 'ndeko',
+        title: 'Pinned column',
+        description:
+          'Depot load week by week, with the first column always in view and any week pinned beside it.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-03',
+        source: 'ndeko',
+        title: 'Selection and bulk actions',
+        description:
+          'Rows picked one by one or as a range, then changed together from a bar that can undo.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-04',
+        source: 'ndeko',
+        title: 'Inline cell editing',
+        description:
+          'A stock sheet edited in place, with arrow keys between cells and a message when a value is wrong.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-05',
+        source: 'ndeko',
+        title: 'Groups with totals',
+        description:
+          'Orders folded by status, region or owner, each group with its sum and its share of the total.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-06',
+        source: 'ndeko',
+        title: 'Columns shown and ordered',
+        description:
+          'Three saved views and a side panel to hide, show and reorder the columns.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-07',
+        source: 'ndeko',
+        title: 'Filters as chips',
+        description:
+          'Each filter reads as a short sentence you can flip, change or remove.',
+        category: 'data-grid',
+      },
+      {
+        name: 'data-grid-08',
+        source: 'ndeko',
+        title: 'Long list by window',
+        description:
+          'Ten thousand rows of which only the ones in view are drawn, with a field to jump to any row.',
+        category: 'data-grid',
       },
     ],
   },
@@ -2490,6 +3760,120 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'diff-viewer',
+    name: 'Diff viewer',
+    entries: [
+      {
+        name: 'diff-viewer-01',
+        source: 'ndeko',
+        title: 'Side by side',
+        description:
+          'The two versions of a file next to each other, with buttons to go from change to change.',
+        category: 'diff-viewer',
+      },
+      {
+        name: 'diff-viewer-02',
+        source: 'ndeko',
+        title: 'One column',
+        description:
+          'Changes in a single column, with the untouched lines folded until you ask for them.',
+        category: 'diff-viewer',
+      },
+      {
+        name: 'diff-viewer-03',
+        source: 'ndeko',
+        title: 'Word by word',
+        description:
+          'A text whose changed words are accepted or refused one at a time, by button or by letter.',
+        category: 'diff-viewer',
+      },
+      {
+        name: 'diff-viewer-04',
+        source: 'ndeko',
+        title: 'Files with comments',
+        description:
+          'A list of files to read and tick, with comments on any line that can be solved.',
+        category: 'diff-viewer',
+      },
+    ],
+  },
+  {
+    slug: 'dock',
+    name: 'Dock',
+    entries: [
+      {
+        name: 'dock-01',
+        source: 'ndeko',
+        title: 'Magnifying dock',
+        description:
+          'App tiles that grow under the pointer or the arrow keys and open a small window above.',
+        category: 'dock',
+      },
+      {
+        name: 'dock-02',
+        source: 'ndeko',
+        title: 'Tool dock on a board',
+        description:
+          'Drawing tools with one letter each, placed over a board you can press to add shapes.',
+        category: 'dock',
+      },
+      {
+        name: 'dock-03',
+        source: 'ndeko',
+        title: 'Tab dock for phones',
+        description:
+          'Four tabs around a create button that opens three choices above the bar.',
+        category: 'dock',
+      },
+      {
+        name: 'dock-04',
+        source: 'ndeko',
+        title: 'Activity dock',
+        description:
+          'An upload, a focus timer and a call that each open in place from one bar.',
+        category: 'dock',
+      },
+    ],
+  },
+  {
+    slug: 'drawer',
+    name: 'Drawer',
+    entries: [
+      {
+        name: 'drawer-01',
+        source: 'ndeko',
+        title: 'Cafe order',
+        description:
+          'Review the drinks, change the amounts and pay without leaving the menu.',
+        category: 'drawer',
+      },
+      {
+        name: 'drawer-02',
+        source: 'ndeko',
+        title: 'Bike docks on a map',
+        description:
+          'A sheet with three heights: the nearest dock, the list, then everything.',
+        category: 'drawer',
+      },
+      {
+        name: 'drawer-03',
+        source: 'ndeko',
+        title: 'Stay filters',
+        description:
+          'Price, rooms and extras as a draft, applied only when you say so.',
+        category: 'drawer',
+      },
+      {
+        name: 'drawer-04',
+        source: 'ndeko',
+        title: 'Parcel problem',
+        description:
+          'A report in short steps, with a way back and a confirmation.',
+        category: 'drawer',
+      },
+    ],
+  },
+  {
     slug: 'dropdown',
     name: 'Dropdown menu',
     entries: [
@@ -2606,6 +3990,76 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'editor',
+    name: 'Editor',
+    entries: [
+      {
+        name: 'editor-01',
+        source: 'ndeko',
+        title: 'Floating toolbar',
+        description:
+          'Rich text with a toolbar that opens above the selection and answers the keyboard shortcuts.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-02',
+        source: 'ndeko',
+        title: 'Slash menu',
+        description:
+          'A slash on an empty line opens the list of blocks, filtered while the name is typed.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-03',
+        source: 'ndeko',
+        title: 'Markdown and preview',
+        description:
+          'The source beside its preview, with marks, links and lists added from the toolbar.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-04',
+        source: 'ndeko',
+        title: 'Code editor',
+        description:
+          'Files in tabs, line numbers, colored code, kept indentation and a mark on unsaved files.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-05',
+        source: 'ndeko',
+        title: 'Comments beside the text',
+        description:
+          'A sentence opens its discussion, with replies, resolved threads and a new comment anywhere.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-06',
+        source: 'ndeko',
+        title: 'Suggested changes',
+        description:
+          'Additions and removals inside the text, accepted or refused one by one or together, with undo.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-07',
+        source: 'ndeko',
+        title: 'Mentions and links',
+        description:
+          'People suggested after an at sign, and popovers that show a person or edit a link.',
+        category: 'editor',
+      },
+      {
+        name: 'editor-08',
+        source: 'ndeko',
+        title: 'Outline and reading time',
+        description:
+          'An outline that follows the scroll, with the time each part takes and the time left.',
+        category: 'editor',
+      },
+    ],
+  },
+  {
     slug: 'effect',
     name: 'Effect',
     entries: [
@@ -2648,6 +4102,44 @@ export const catalog: CatalogCategory[] = [
         description:
           'The local time or a countdown on split flaps: a figure that changes folds over its hinge in perspective, the old upper half falling forward and the new lower half landing, and a switch between the two folds every card at once.',
         category: 'effect',
+      },
+    ],
+  },
+  {
+    slug: 'emoji-picker',
+    name: 'Emoji picker',
+    entries: [
+      {
+        name: 'emoji-picker-01',
+        source: 'ndeko',
+        title: 'Picker beside a message',
+        description:
+          'A full picker with search, categories, recent picks and skin tones, writing into a message field.',
+        category: 'emoji-picker',
+      },
+      {
+        name: 'emoji-picker-02',
+        source: 'ndeko',
+        title: 'Reaction bar',
+        description:
+          'Five quick reactions under a post, and one button that opens the whole picker in place.',
+        category: 'emoji-picker',
+      },
+      {
+        name: 'emoji-picker-03',
+        source: 'ndeko',
+        title: 'Reactions on messages',
+        description:
+          'A conversation where each message takes reactions and shows who left them.',
+        category: 'emoji-picker',
+      },
+      {
+        name: 'emoji-picker-04',
+        source: 'ndeko',
+        title: 'Page icon',
+        description:
+          'An emoji or a coloured icon for a page, picked by hand or at random, and easy to remove.',
+        category: 'emoji-picker',
       },
     ],
   },
@@ -2834,6 +4326,43 @@ export const catalog: CatalogCategory[] = [
         description:
           'A drawn folder whose flap tips open while files are dragged over it; dropped files fall in as sheets and a list under it shows each upload with its progress.',
         category: 'file-upload',
+      },
+    ],
+  },
+  {
+    slug: 'gantt',
+    name: 'Gantt',
+    entries: [
+      {
+        name: 'gantt-01',
+        source: 'ndeko',
+        title: 'Days, weeks or months',
+        description: 'The same plan at three scales, with today marked on it.',
+        category: 'gantt',
+      },
+      {
+        name: 'gantt-02',
+        source: 'ndeko',
+        title: 'Steps that depend',
+        description:
+          'Arrows between the steps, and a push that keeps them in order.',
+        category: 'gantt',
+      },
+      {
+        name: 'gantt-03',
+        source: 'ndeko',
+        title: 'Move and stretch',
+        description:
+          'Drag the bars, see who is booked twice and undo any change.',
+        category: 'gantt',
+      },
+      {
+        name: 'gantt-04',
+        source: 'ndeko',
+        title: 'Progress and milestones',
+        description:
+          'Update the progress of a bar and see which milestones are at risk.',
+        category: 'gantt',
       },
     ],
   },
@@ -3523,6 +5052,76 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'kanban',
+    name: 'Kanban',
+    entries: [
+      {
+        name: 'kanban-01',
+        source: 'ndeko',
+        title: 'Repair board',
+        description:
+          'Cards dragged between three columns, with a way to undo the last move.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-02',
+        source: 'ndeko',
+        title: 'Lanes per cook',
+        description:
+          'Rows for people and columns for stages, so a move also hands the work over.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-03',
+        source: 'ndeko',
+        title: 'Limits per column',
+        description:
+          'A full column refuses the card and says why, and its limit can change.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-04',
+        source: 'ndeko',
+        title: 'Cards with a checklist',
+        description:
+          'Open a card for its steps and its note, then send it to Done.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-05',
+        source: 'ndeko',
+        title: 'Folded columns',
+        description:
+          'Quiet columns fold into a strip and open when a card comes over them.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-06',
+        source: 'ndeko',
+        title: 'Add in place',
+        description:
+          'Write a new card at the bottom of any column, one after the other.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-07',
+        source: 'ndeko',
+        title: 'Move several at once',
+        description:
+          'Tick cards, then drag one of them or send them all with a button.',
+        category: 'kanban',
+      },
+      {
+        name: 'kanban-08',
+        source: 'ndeko',
+        title: 'Filter by person and label',
+        description:
+          'Narrow the board to some people or subjects without losing the order.',
+        category: 'kanban',
+      },
+    ],
+  },
+  {
     slug: 'loading',
     name: 'Loading',
     entries: [
@@ -3581,6 +5180,43 @@ export const catalog: CatalogCategory[] = [
         description:
           'A gate that holds a skeleton the size of the content and crossfades into it without moving the layout, with an error state and Retry that keep the size.',
         category: 'loading',
+      },
+    ],
+  },
+  {
+    slug: 'menubar',
+    name: 'Menubar',
+    entries: [
+      {
+        name: 'menubar-01',
+        source: 'ndeko',
+        title: 'Text page editor',
+        description:
+          'File, Edit and Format menus that change the page, with undo and redo.',
+        category: 'menubar',
+      },
+      {
+        name: 'menubar-02',
+        source: 'ndeko',
+        title: 'Shape editor',
+        description:
+          'Arrange, colour and turn the selected shape from the menus.',
+        category: 'menubar',
+      },
+      {
+        name: 'menubar-03',
+        source: 'ndeko',
+        title: 'Tool loans table',
+        description:
+          'Choose the columns, the order and the rows shown from the View menu.',
+        category: 'menubar',
+      },
+      {
+        name: 'menubar-04',
+        source: 'ndeko',
+        title: 'Music player',
+        description: 'Playback, queue and speed in a small bar above the song.',
+        category: 'menubar',
       },
     ],
   },
@@ -3869,6 +5505,92 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'notes',
+    name: 'Notes',
+    entries: [
+      {
+        name: 'notes-01',
+        source: 'ndeko',
+        title: 'List with search and preview',
+        description:
+          'The search marks its matches in the list and in the note, and the arrow keys move through the results.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-02',
+        source: 'ndeko',
+        title: 'Sticky notes board',
+        description:
+          'Notes dragged with the pointer or the arrow keys, five colors, and an undo after a removal.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-03',
+        source: 'ndeko',
+        title: 'Note editor',
+        description:
+          'Headings, lists, quotes and checkboxes from a toolbar, from shortcuts or from signs typed at the start of a line.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-04',
+        source: 'ndeko',
+        title: 'Checklist note',
+        description:
+          'Items edited in place, a progress bar, and the finished ones folded at the bottom.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-05',
+        source: 'ndeko',
+        title: 'Tags and filters',
+        description:
+          'Notes filtered by any or all of the chosen tags, with the tags changed from the card.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-06',
+        source: 'ndeko',
+        title: 'Quick capture',
+        description:
+          'Tags and days found in the text while it is written, then kept with the note in the inbox.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-07',
+        source: 'ndeko',
+        title: 'Pinned grid',
+        description:
+          'Up to three notes pinned at the top, with a clear answer when the limit is reached.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-08',
+        source: 'ndeko',
+        title: 'Version history',
+        description:
+          'Added and removed words between two versions, and an older version restored with one press.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-09',
+        source: 'ndeko',
+        title: 'Linked notes',
+        description:
+          'Links between notes, the notes that link back, and mentions turned into links.',
+        category: 'notes',
+      },
+      {
+        name: 'notes-10',
+        source: 'ndeko',
+        title: 'Share with roles',
+        description:
+          'People invited with a role, access removed or given back, and a link for everybody else.',
+        category: 'notes',
+      },
+    ],
+  },
+  {
     slug: 'notification',
     name: 'Notification',
     entries: [
@@ -4096,6 +5818,41 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'number-field',
+    name: 'Number field',
+    entries: [
+      {
+        name: 'number-field-01',
+        source: 'ndeko',
+        title: 'Quote lines',
+        description:
+          'Quantities and prices with a total that updates as you type.',
+        category: 'number-field',
+      },
+      {
+        name: 'number-field-02',
+        source: 'ndeko',
+        title: 'Recipe scaler',
+        description: 'Change the number of guests and every amount follows.',
+        category: 'number-field',
+      },
+      {
+        name: 'number-field-03',
+        source: 'ndeko',
+        title: 'Loan calculator',
+        description: 'Amount, rate and years, with the cost drawn below.',
+        category: 'number-field',
+      },
+      {
+        name: 'number-field-04',
+        source: 'ndeko',
+        title: 'Stock transfer',
+        description: 'Move items between two stores without going below zero.',
+        category: 'number-field',
+      },
+    ],
+  },
+  {
     slug: 'pagination',
     name: 'Pagination',
     entries: [
@@ -4190,6 +5947,128 @@ export const catalog: CatalogCategory[] = [
         title: 'Go to page',
         description: 'Page numbers next to a field that jumps to a typed page.',
         category: 'pagination',
+      },
+    ],
+  },
+  {
+    slug: 'payment',
+    name: 'Payment',
+    entries: [
+      {
+        name: 'payment-01',
+        source: 'ndeko',
+        title: 'Card with preview',
+        description:
+          'A card form that fills a drawn card while you type and turns it over for the code.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-02',
+        source: 'ndeko',
+        title: 'Card checks',
+        description:
+          'The brand, the number and the expiry date of a card, each checked while you type.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-03',
+        source: 'ndeko',
+        title: 'Saved methods',
+        description:
+          'Saved payment methods with a default one, expiry warnings and a confirmation to remove one.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-04',
+        source: 'ndeko',
+        title: 'Split payment',
+        description:
+          'A bill shared in equal parts or in own amounts, exact to the cent.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-05',
+        source: 'ndeko',
+        title: 'Payment sheet',
+        description:
+          'A sheet that slides over a product page, with three ways to pay and a refused payment.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-06',
+        source: 'ndeko',
+        title: 'Invoice payment',
+        description:
+          'An invoice with its lines and tax, paid in full or in two halves.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-07',
+        source: 'ndeko',
+        title: 'Order refund',
+        description:
+          'A refund built from the items of an order, with a reason and a final confirmation.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-08',
+        source: 'ndeko',
+        title: 'Payout schedule',
+        description:
+          'How often sales are paid out, with the next four dates and amounts worked out.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-09',
+        source: 'ndeko',
+        title: 'Plan change',
+        description:
+          'A plan change with the credit and the charge worked out from the days left.',
+        category: 'payment',
+      },
+      {
+        name: 'payment-10',
+        source: 'ndeko',
+        title: 'Payment link',
+        description:
+          'A link and its QR code made from an amount and a note, for one payment or for many.',
+        category: 'payment',
+      },
+    ],
+  },
+  {
+    slug: 'phone-input',
+    name: 'Phone input',
+    entries: [
+      {
+        name: 'phone-input-01',
+        source: 'ndeko',
+        title: 'Confirm a number',
+        description: 'Type a number, receive a code and correct either one.',
+        category: 'phone-input',
+      },
+      {
+        name: 'phone-input-02',
+        source: 'ndeko',
+        title: 'Emergency contacts',
+        description:
+          'Who to call on a hike, with a limit and a check on every number.',
+        category: 'phone-input',
+      },
+      {
+        name: 'phone-input-03',
+        source: 'ndeko',
+        title: 'Text reminders',
+        description:
+          'The country picks the language, and the text is shown before you save.',
+        category: 'phone-input',
+      },
+      {
+        name: 'phone-input-04',
+        source: 'ndeko',
+        title: 'Call me back',
+        description: 'Leave a number and follow the call through its stages.',
+        category: 'phone-input',
       },
     ],
   },
@@ -4384,6 +6263,98 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'query-builder',
+    name: 'Query builder',
+    entries: [
+      {
+        name: 'query-builder-01',
+        source: 'ndeko',
+        title: 'Nested rules',
+        description:
+          'Rules joined by and or or, with groups inside groups and the matching customers counted live.',
+        category: 'query-builder',
+      },
+      {
+        name: 'query-builder-02',
+        source: 'ndeko',
+        title: 'Saved filters',
+        description:
+          'Filters kept as tabs, with a mark on the ones changed and a choice to save or go back.',
+        category: 'query-builder',
+      },
+      {
+        name: 'query-builder-03',
+        source: 'ndeko',
+        title: 'Filter as a sentence',
+        description:
+          'A filter written as one sentence whose words open a short list of choices.',
+        category: 'query-builder',
+      },
+      {
+        name: 'query-builder-04',
+        source: 'ndeko',
+        title: 'Segment with a count',
+        description:
+          'A group of customers with its size and its towns, ready to receive a letter.',
+        category: 'query-builder',
+      },
+    ],
+  },
+  {
+    slug: 'questionnaire',
+    name: 'Questionnaire',
+    entries: [
+      {
+        name: 'questionnaire-01',
+        source: 'ndeko',
+        title: 'One question at a time',
+        description:
+          'One question per screen, answered with a letter, with a way back and a thank you at the end.',
+        category: 'questionnaire',
+      },
+      {
+        name: 'questionnaire-02',
+        source: 'ndeko',
+        title: 'Scale with reasons',
+        description:
+          'A score from zero to ten, then the reasons that fit the score.',
+        category: 'questionnaire',
+      },
+      {
+        name: 'questionnaire-03',
+        source: 'ndeko',
+        title: 'Agreement matrix',
+        description:
+          'Several statements rated on the same five steps, laid out as cards on a phone.',
+        category: 'questionnaire',
+      },
+      {
+        name: 'questionnaire-04',
+        source: 'ndeko',
+        title: 'Ranking by drag',
+        description:
+          'Things put in order of preference, by dragging or from the keyboard.',
+        category: 'questionnaire',
+      },
+      {
+        name: 'questionnaire-05',
+        source: 'ndeko',
+        title: 'Branching finder',
+        description:
+          'Each answer decides the next question, and the trail lets you change an earlier one.',
+        category: 'questionnaire',
+      },
+      {
+        name: 'questionnaire-06',
+        source: 'ndeko',
+        title: 'Review of the answers',
+        description:
+          'Every answer on one page before sending, each open to a correction in place.',
+        category: 'questionnaire',
+      },
+    ],
+  },
+  {
     slug: 'radio',
     name: 'Radio',
     entries: [
@@ -4538,6 +6509,81 @@ export const catalog: CatalogCategory[] = [
         description:
           'Monthly or yearly, with an indicator that slides to the choice.',
         category: 'radio',
+      },
+    ],
+  },
+  {
+    slug: 'rating',
+    name: 'Rating',
+    entries: [
+      {
+        name: 'rating-01',
+        source: 'ndeko',
+        title: 'Review of a stay',
+        description:
+          'One mark per part of the stay and the average that comes out.',
+        category: 'rating',
+      },
+      {
+        name: 'rating-02',
+        source: 'ndeko',
+        title: 'Delivery rating',
+        description:
+          'A low mark asks for a reason, a high one offers a word of thanks.',
+        category: 'rating',
+      },
+      {
+        name: 'rating-03',
+        source: 'ndeko',
+        title: 'Reading shelf',
+        description: 'Books with half marks and a filter on the best ones.',
+        category: 'rating',
+      },
+      {
+        name: 'rating-04',
+        source: 'ndeko',
+        title: 'Skill review',
+        description:
+          'Your own mark next to the one of your lead, with the gaps shown.',
+        category: 'rating',
+      },
+    ],
+  },
+  {
+    slug: 'resizable',
+    name: 'Resizable',
+    entries: [
+      {
+        name: 'resizable-01',
+        source: 'ndeko',
+        title: 'Mail in three panes',
+        description:
+          'Folders, messages and the open mail, each with its own limits.',
+        category: 'resizable',
+      },
+      {
+        name: 'resizable-02',
+        source: 'ndeko',
+        title: 'Code editor',
+        description:
+          'Files beside the code and an output panel below, nested in one layout.',
+        category: 'resizable',
+      },
+      {
+        name: 'resizable-03',
+        source: 'ndeko',
+        title: 'Translation desk',
+        description:
+          'A passage and its translation side by side, approved one at a time.',
+        category: 'resizable',
+      },
+      {
+        name: 'resizable-04',
+        source: 'ndeko',
+        title: 'Festival budget',
+        description:
+          'Drag the borders to split a budget and read the amounts as they change.',
+        category: 'resizable',
       },
     ],
   },
@@ -4798,6 +6844,44 @@ export const catalog: CatalogCategory[] = [
         description:
           'A queue of long jobs with a bar and the time left on each, Cancel and Retry on a failed one, finished jobs that check themselves and leave, and a ring in the header that closes as the queue empties.',
         category: 'run',
+      },
+    ],
+  },
+  {
+    slug: 'scrollspy',
+    name: 'Scrollspy',
+    entries: [
+      {
+        name: 'scrollspy-01',
+        source: 'ndeko',
+        title: 'Table of contents',
+        description:
+          'A guide with its headings on the side, the current one marked as you read.',
+        category: 'scrollspy',
+      },
+      {
+        name: 'scrollspy-02',
+        source: 'ndeko',
+        title: 'Reading progress',
+        description:
+          'An article with a bar, the minutes left and a ring that leads back to the top.',
+        category: 'scrollspy',
+      },
+      {
+        name: 'scrollspy-03',
+        source: 'ndeko',
+        title: 'Section dots',
+        description:
+          'Full sections that settle one by one, with named dots to jump between them.',
+        category: 'scrollspy',
+      },
+      {
+        name: 'scrollspy-04',
+        source: 'ndeko',
+        title: 'Docs side list',
+        description:
+          'A long reference whose side list can be filtered and becomes a menu on a phone.',
+        category: 'scrollspy',
       },
     ],
   },
@@ -5203,6 +7287,177 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'sidebar',
+    name: 'Sidebar',
+    entries: [
+      {
+        name: 'sidebar-01',
+        source: 'ndeko',
+        title: 'Grouped navigation',
+        description:
+          'Pages sorted in named groups, with counts and a mark that travels to the open page.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-02',
+        source: 'ndeko',
+        title: 'Folds to icons',
+        description:
+          'A sidebar that shrinks to its icons, each named by a tooltip.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-03',
+        source: 'ndeko',
+        title: 'Sections that open',
+        description:
+          'Pages nested under sections that open and close in place.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-04',
+        source: 'ndeko',
+        title: 'Workspace and account',
+        description:
+          'The workspace menu at the top, the account menu at the bottom.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-05',
+        source: 'ndeko',
+        title: 'Rail and panel',
+        description:
+          'A rail of mailboxes beside the list of messages, for a mail app.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-06',
+        source: 'ndeko',
+        title: 'File tree',
+        description:
+          'Folders and files to open with the pointer or the arrow keys.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-07',
+        source: 'ndeko',
+        title: 'Floating with search',
+        description:
+          'A detached panel whose search finds any page from the keyboard.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-08',
+        source: 'ndeko',
+        title: 'Inset with page header',
+        description:
+          'The page sits in its own card, under a header with the way back.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-09',
+        source: 'ndeko',
+        title: 'Chat history',
+        description:
+          'Past chats grouped by day, to rename, pin or delete with a way to undo.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-10',
+        source: 'ndeko',
+        title: 'Ordered favourites',
+        description:
+          'Favourite pages put in order by drag or from the keyboard.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-11',
+        source: 'ndeko',
+        title: 'Trial and usage',
+        description:
+          'Days left in the trial and what the plan has used, in the footer.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-12',
+        source: 'ndeko',
+        title: 'Settings navigation',
+        description:
+          'The app menu gives way to the settings menu, with a way back.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-13',
+        source: 'ndeko',
+        title: 'Documentation tree',
+        description: 'Chapters on the left that follow the section being read.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-14',
+        source: 'ndeko',
+        title: 'Details on the right',
+        description:
+          'Pick an order and its details open in a sidebar on the right.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-15',
+        source: 'ndeko',
+        title: 'Team channels',
+        description:
+          'Channels with unread and muted states, and direct messages with presence.',
+        category: 'sidebar',
+      },
+      {
+        name: 'sidebar-16',
+        source: 'ndeko',
+        title: 'Resizable by its edge',
+        description:
+          'Drag the edge to change the width, press it twice to reset.',
+        category: 'sidebar',
+      },
+    ],
+  },
+  {
+    slug: 'signature',
+    name: 'Signature',
+    entries: [
+      {
+        name: 'signature-01',
+        source: 'ndeko',
+        title: 'Draw a signature',
+        description:
+          'Three pen weights, undo and clear, then the drawing saved or downloaded as SVG.',
+        category: 'signature',
+      },
+      {
+        name: 'signature-02',
+        source: 'ndeko',
+        title: 'Type or draw',
+        description:
+          'A name in three handwritings or a drawing, adopted once the agreement is ticked.',
+        category: 'signature',
+      },
+      {
+        name: 'signature-03',
+        source: 'ndeko',
+        title: 'Sign a document',
+        description:
+          'The signature is drawn in a dialog, placed on its line and sent with the agreement.',
+        category: 'signature',
+      },
+      {
+        name: 'signature-04',
+        source: 'ndeko',
+        title: 'Initials in several places',
+        description:
+          'Initials placed on each part of a document, with the next open place one press away.',
+        category: 'signature',
+      },
+    ],
+  },
+  {
     slug: 'slider',
     name: 'Slider',
     entries: [
@@ -5401,6 +7656,41 @@ export const catalog: CatalogCategory[] = [
         title: 'Equalizer',
         description: 'Five upright bands that show their gain while dragging.',
         category: 'slider',
+      },
+    ],
+  },
+  {
+    slug: 'sortable',
+    name: 'Sortable',
+    entries: [
+      {
+        name: 'sortable-01',
+        source: 'ndeko',
+        title: 'Song queue',
+        description: 'Reorder what plays next and undo the last move.',
+        category: 'sortable',
+      },
+      {
+        name: 'sortable-02',
+        source: 'ndeko',
+        title: 'Bakery dashboard',
+        description: 'Tiles in a grid that you arrange, hide and bring back.',
+        category: 'sortable',
+      },
+      {
+        name: 'sortable-03',
+        source: 'ndeko',
+        title: 'On-call order',
+        description:
+          'Who is called first at night, with a save step before it applies.',
+        category: 'sortable',
+      },
+      {
+        name: 'sortable-04',
+        source: 'ndeko',
+        title: 'Delivery round',
+        description: 'The order of the stops redraws the route on the map.',
+        category: 'sortable',
       },
     ],
   },
@@ -6054,6 +8344,44 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'tags-input',
+    name: 'Tags input',
+    entries: [
+      {
+        name: 'tags-input-01',
+        source: 'ndeko',
+        title: 'Invite people',
+        description:
+          'A list of addresses checked one by one, with the seats left on the plan.',
+        category: 'tags-input',
+      },
+      {
+        name: 'tags-input-02',
+        source: 'ndeko',
+        title: 'Cook with what you have',
+        description:
+          'Name the ingredients and the dishes sort themselves by what is missing.',
+        category: 'tags-input',
+      },
+      {
+        name: 'tags-input-03',
+        source: 'ndeko',
+        title: 'Words to watch',
+        description:
+          'Choose the words that ring, and see which past notices would have.',
+        category: 'tags-input',
+      },
+      {
+        name: 'tags-input-04',
+        source: 'ndeko',
+        title: 'Story details',
+        description:
+          'Topics and writers of a story, with a preview and a list of what is missing.',
+        category: 'tags-input',
+      },
+    ],
+  },
+  {
     slug: 'teams',
     name: 'Teams',
     entries: [
@@ -6339,6 +8667,41 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'time-picker',
+    name: 'Time picker',
+    entries: [
+      {
+        name: 'time-picker-01',
+        source: 'ndeko',
+        title: 'Opening hours',
+        description:
+          'A week of hours with closed days, and one press for the same hours everywhere.',
+        category: 'time-picker',
+      },
+      {
+        name: 'time-picker-02',
+        source: 'ndeko',
+        title: 'Hall booking',
+        description: 'Pick a start and an end, and see what is already taken.',
+        category: 'time-picker',
+      },
+      {
+        name: 'time-picker-03',
+        source: 'ndeko',
+        title: 'Medicine reminders',
+        description: 'Several times a day, sorted, with the next one ahead.',
+        category: 'time-picker',
+      },
+      {
+        name: 'time-picker-04',
+        source: 'ndeko',
+        title: 'Meeting across time zones',
+        description: 'One time for everybody, with those it wakes up.',
+        category: 'time-picker',
+      },
+    ],
+  },
+  {
     slug: 'timeline',
     name: 'Timeline',
     entries: [
@@ -6532,6 +8895,280 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'tour',
+    name: 'Product tour',
+    entries: [
+      {
+        name: 'tour-01',
+        source: 'ndeko',
+        title: 'Spotlight tour',
+        description:
+          'Four stops that light one part of the screen at a time, with keys to move and a way to leave.',
+        category: 'tour',
+      },
+      {
+        name: 'tour-02',
+        source: 'ndeko',
+        title: 'Getting started checklist',
+        description:
+          'First steps to open a shop, with the time left and a list you can hide and bring back.',
+        category: 'tour',
+      },
+      {
+        name: 'tour-03',
+        source: 'ndeko',
+        title: 'Hint dots',
+        description:
+          'Small dots beside the fields that explain them once, then stay away until asked back.',
+        category: 'tour',
+      },
+      {
+        name: 'tour-04',
+        source: 'ndeko',
+        title: 'What is new',
+        description:
+          'A button with an unread count that opens the latest changes, one page for each.',
+        category: 'tour',
+      },
+    ],
+  },
+  {
+    slug: 'trace',
+    name: 'Trace',
+    entries: [
+      {
+        name: 'trace-01',
+        source: 'ndeko',
+        title: 'Waterfall of spans',
+        description:
+          'One order followed through four services, with branches to fold and the time each step spends itself.',
+        category: 'trace',
+      },
+      {
+        name: 'trace-02',
+        source: 'ndeko',
+        title: 'Agent run',
+        description:
+          'The steps of an agent as a tree, with what each one received and returned.',
+        category: 'trace',
+      },
+      {
+        name: 'trace-03',
+        source: 'ndeko',
+        title: 'Live log',
+        description:
+          'Lines that keep arriving, filtered by level or by word, with a pause and the detail of each line.',
+        category: 'trace',
+      },
+      {
+        name: 'trace-04',
+        source: 'ndeko',
+        title: 'Status by day',
+        description:
+          'Sixty days of each service as bars, with what went wrong on the day you point at.',
+        category: 'trace',
+      },
+      {
+        name: 'trace-05',
+        source: 'ndeko',
+        title: 'Incident timeline',
+        description:
+          'Notes and public updates in order, with a form that adds one and moves the stage.',
+        category: 'trace',
+      },
+      {
+        name: 'trace-06',
+        source: 'ndeko',
+        title: 'Two runs compared',
+        description:
+          'The same work done twice, step by step, with what got faster, slower, new or gone.',
+        category: 'trace',
+      },
+    ],
+  },
+  {
+    slug: 'trading',
+    name: 'Trading',
+    entries: [
+      {
+        name: 'trading-01',
+        source: 'ndeko',
+        title: 'Live watchlist',
+        description:
+          'A list of symbols that ticks, with today drawn in small, a filter, a pause and rows you can remove.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-02',
+        source: 'ndeko',
+        title: 'Candle chart with indicators',
+        description:
+          'A candle chart that changes interval and adds moving averages or volume from a menu.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-03',
+        source: 'ndeko',
+        title: 'Live order book',
+        description:
+          'An order book that groups prices, marks your own orders and shows which side presses harder.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-04',
+        source: 'ndeko',
+        title: 'Order ticket',
+        description:
+          'A ticket for market, limit and stop orders that works out cost, fee and what your cash covers.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-05',
+        source: 'ndeko',
+        title: 'Hold to place',
+        description:
+          'An order check whose price expires, with a button to hold until its bar is full.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-06',
+        source: 'ndeko',
+        title: 'Positions table',
+        description:
+          'Open positions with live profit, columns to sort, totals and a question before one is closed.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-07',
+        source: 'ndeko',
+        title: 'Open orders',
+        description:
+          'Orders that wait, with the part already filled, an edit in place and a cancel you can undo.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-08',
+        source: 'ndeko',
+        title: 'Trade tape',
+        description:
+          'Trades as they print, with a bar for their size, a filter for large ones and a pause.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-09',
+        source: 'ndeko',
+        title: 'Depth chart',
+        description:
+          'The order book added up on each side, with the cost of taking every share up to a price.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-10',
+        source: 'ndeko',
+        title: 'Market movers',
+        description:
+          'Gainers, losers and the most traded, with rows that slide to their new rank.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-11',
+        source: 'ndeko',
+        title: 'Ticker tape',
+        description:
+          'A strip of prices that scrolls, waits while you point at it and stops with a button.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-12',
+        source: 'ndeko',
+        title: 'Price alert',
+        description:
+          'An alert set by typing a price or sliding a distance, with a list to switch off or delete.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-13',
+        source: 'ndeko',
+        title: 'Symbol search',
+        description:
+          'A search by symbol, company or sector that keeps recent picks and adds to a watchlist.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-14',
+        source: 'ndeko',
+        title: 'Rebalance an allocation',
+        description:
+          'Targets on sliders, and the exact trades that bring the portfolio back to them.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-15',
+        source: 'ndeko',
+        title: 'Performance against an index',
+        description:
+          'Two lines from the same start, with the gap between them read at any date.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-16',
+        source: 'ndeko',
+        title: 'Position size calculator',
+        description:
+          'The number of shares to buy from the entry, the stop and the part of the account at risk.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-17',
+        source: 'ndeko',
+        title: 'Economic calendar',
+        description:
+          'Releases by day and impact, with what was expected, what came out and a reminder.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-18',
+        source: 'ndeko',
+        title: 'Options chain',
+        description:
+          'Calls and puts around their strike, with the break-even price of the contract you pick.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-19',
+        source: 'ndeko',
+        title: 'Sector heat map',
+        description:
+          'Sectors sized by worth and tinted by change, each one opening onto its companies.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-20',
+        source: 'ndeko',
+        title: 'News by symbol',
+        description:
+          'Stories tied to a symbol, with the price move since, a saved list and new ones on request.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-21',
+        source: 'ndeko',
+        title: 'Stop and target by drag',
+        description:
+          'Two lines to drag on the chart, with the loss, the gain and their ratio as you move.',
+        category: 'trading',
+      },
+      {
+        name: 'trading-22',
+        source: 'ndeko',
+        title: 'Margin meter',
+        description:
+          'An account summary that shows how far prices can fall before a margin call.',
+        category: 'trading',
+      },
+    ],
+  },
+  {
     slug: 'tree',
     name: 'Tree',
     entries: [
@@ -6657,6 +9294,192 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    slug: 'user-menu',
+    name: 'User menu',
+    entries: [
+      {
+        name: 'user-menu-01',
+        source: 'ndeko',
+        title: 'Name and plan',
+        description:
+          'An account button with the name and the plan, and the usual menu behind it.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-02',
+        source: 'ndeko',
+        title: 'Status with expiry',
+        description:
+          'Say you are busy and choose when the status clears itself.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-03',
+        source: 'ndeko',
+        title: 'Theme in the menu',
+        description:
+          'Three theme tiles inside the account menu, driven by the arrow keys too.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-04',
+        source: 'ndeko',
+        title: 'Several accounts',
+        description:
+          'Move between accounts on one computer and see what waits in each.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-05',
+        source: 'ndeko',
+        title: 'Avatar only',
+        description:
+          'A round button for a page header, with the details inside the menu.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-06',
+        source: 'ndeko',
+        title: 'Opens to the side',
+        description:
+          'The account row of a sidebar footer, whose menu opens beside it.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-07',
+        source: 'ndeko',
+        title: 'Usage and upgrade',
+        description:
+          'What the plan has used this month, with the upgrade next to it.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-08',
+        source: 'ndeko',
+        title: 'Organisation and role',
+        description:
+          'Pick the organisation to work in, and the role decides what is allowed.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-09',
+        source: 'ndeko',
+        title: 'Keyboard shortcuts',
+        description:
+          'Every action shows its keys, and they work with the menu closed.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-10',
+        source: 'ndeko',
+        title: 'Sign out confirmation',
+        description:
+          'Signing out asks first when drafts are waiting on this computer.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-11',
+        source: 'ndeko',
+        title: 'Mobile sheet',
+        description: 'On a phone the avatar opens a sheet with large rows.',
+        category: 'user-menu',
+      },
+      {
+        name: 'user-menu-12',
+        source: 'ndeko',
+        title: 'Presence and focus',
+        description: 'Choose how others see you and start a timed focus.',
+        category: 'user-menu',
+      },
+    ],
+  },
+  {
+    slug: 'video-player',
+    name: 'Video player',
+    entries: [
+      {
+        name: 'video-player-01',
+        source: 'ndeko',
+        title: 'Full video controls',
+        description:
+          'A video with seek bar, jumps, volume, speed, captions, full screen and keyboard shortcuts.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-02',
+        source: 'ndeko',
+        title: 'Chapters with preview',
+        description:
+          'A seek bar split by chapter that shows the picture under the pointer, with chapter cards below.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-03',
+        source: 'ndeko',
+        title: 'Caption settings',
+        description:
+          'Captions with a choice of language, size, position and background that apply at once.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-04',
+        source: 'ndeko',
+        title: 'Theatre and corner view',
+        description:
+          'A video that widens to theatre view or keeps playing in the corner while you pick another.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-05',
+        source: 'ndeko',
+        title: 'Video message with reactions',
+        description:
+          'A video message where each reaction lands on the timeline at the moment it was given.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-06',
+        source: 'ndeko',
+        title: 'Course lesson',
+        description:
+          'A lesson beside its course list, with progress, a next step at the end and a last lesson that unlocks.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-07',
+        source: 'ndeko',
+        title: 'Clip trimmer',
+        description:
+          'A strip of frames with two handles that set the start and end of a clip, then loops the part kept.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-08',
+        source: 'ndeko',
+        title: 'Cut comparison',
+        description:
+          'Two cuts of one video played together, with a divider to drag or move with the arrow keys.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-09',
+        source: 'ndeko',
+        title: 'Live broadcast',
+        description:
+          'A live video you can pause and rewind, showing how far behind you are and a button back to live.',
+        category: 'video-player',
+      },
+      {
+        name: 'video-player-10',
+        source: 'ndeko',
+        title: 'Timed comments',
+        description:
+          'Comments pinned to moments of a video, with a list that follows playback and a form that pauses it.',
+        category: 'video-player',
+      },
+    ],
+  },
+  {
     slug: 'voice',
     name: 'Voice',
     entries: [
@@ -6699,6 +9522,74 @@ export const catalog: CatalogCategory[] = [
         description:
           'A ring of rounded bars in three sizes where a peak travels round the ring and turns faster with the sound, quiet when idle, sitting beside a label, inside a button or alone.',
         category: 'voice',
+      },
+    ],
+  },
+  {
+    slug: 'workspace-switcher',
+    name: 'Workspace switcher',
+    entries: [
+      {
+        name: 'workspace-switcher-01',
+        source: 'ndeko',
+        title: 'Simple list',
+        description:
+          'A few workspaces, one press each, with the open one marked.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-02',
+        source: 'ndeko',
+        title: 'Search among many',
+        description: 'Type a few letters to find a workspace in a long list.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-03',
+        source: 'ndeko',
+        title: 'Organisations and projects',
+        description:
+          'Two panes, the organisation on the left and its projects on the right.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-04',
+        source: 'ndeko',
+        title: 'Environment with guard',
+        description:
+          'Preview and staging open at once, production asks you to type its name.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-05',
+        source: 'ndeko',
+        title: 'Create in place',
+        description:
+          'Name a new workspace inside the same panel, with the name checked.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-06',
+        source: 'ndeko',
+        title: 'Pending invitations',
+        description: 'Join or decline an invitation without leaving the list.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-07',
+        source: 'ndeko',
+        title: 'Recent, then all',
+        description:
+          'The last three workspaces first, and one press to go back.',
+        category: 'workspace-switcher',
+      },
+      {
+        name: 'workspace-switcher-08',
+        source: 'ndeko',
+        title: 'Breadcrumb of menus',
+        description:
+          'Organisation, project and branch in one line, each part a menu.',
+        category: 'workspace-switcher',
       },
     ],
   },

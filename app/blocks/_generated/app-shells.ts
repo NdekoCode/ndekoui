@@ -4,9 +4,21 @@ import type { ComponentType } from 'react';
 import AppShells01 from '@/registry/ndeko/blocks/app-shells/app-shells-01/index';
 import AppShells02 from '@/registry/ndeko/blocks/app-shells/app-shells-02/index';
 import AppShells03 from '@/registry/ndeko/blocks/app-shells/app-shells-03/index';
+import AppShells04 from '@/registry/ndeko/blocks/app-shells/app-shells-04/index';
+import AppShells05 from '@/registry/ndeko/blocks/app-shells/app-shells-05/index';
+import AppShells06 from '@/registry/ndeko/blocks/app-shells/app-shells-06/index';
+import AppShells07 from '@/registry/ndeko/blocks/app-shells/app-shells-07/index';
+import AppShells08 from '@/registry/ndeko/blocks/app-shells/app-shells-08/index';
+import AppShells09 from '@/registry/ndeko/blocks/app-shells/app-shells-09/index';
 
 export const previews: Record<string, ComponentType> = {
   'app-shells-01': AppShells01,
   'app-shells-02': AppShells02,
   'app-shells-03': AppShells03,
+  'app-shells-04': AppShells04,
+  'app-shells-05': AppShells05,
+  'app-shells-06': AppShells06,
+  'app-shells-07': AppShells07,
+  'app-shells-08': AppShells08,
+  'app-shells-09': AppShells09,
 };

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-08",
+  "title": "Organisation and role",
+  "description": "Pick the organisation to work in, and the role decides what is allowed.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-08.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  ChevronsUpDownIcon,\n  CreditCardIcon,\n  UserRoundPlusIcon,\n  UsersIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\n\nimport {\n  FACE_CHEVRON,\n  FACE_TRIGGER,\n  Face,\n  FaceStage,\n  notice,\n} from './_parts/face';\n\ntype Role = 'Owner' | 'Editor' | 'Viewer';\n\ntype Organisation = {\n  name: string;\n  role: Role;\n};\n\nconst ORGANISATIONS: Organisation[] = [\n  { name: 'Halden', role: 'Owner' },\n  { name: 'Harbor Freight Co', role: 'Editor' },\n  { name: 'Kestrel Studio', role: 'Viewer' },\n];\n\nconst REASON = 'text-muted-foreground ml-auto text-xs';\n\nfunction organisationOf(name: string) {\n  const found = ORGANISATIONS.find(\n    (organisation) => organisation.name === name\n  );\n  return found ?? ORGANISATIONS[0];\n}\n\nexport default function UserMenu08() {\n  const [chosen, setChosen] = useState(ORGANISATIONS[0].name);\n  const { name, role } = organisationOf(chosen);\n  const hint = `${role} at ${name}`;\n  const canInvite = role !== 'Viewer';\n  const canPay = role === 'Owner';\n\n  return (\n    <FaceStage>\n      <DropdownMenu>\n        <DropdownMenuTrigger className={FACE_TRIGGER}>\n          <Face name='Naomi Adler' hint={hint} />\n          <ChevronsUpDownIcon className={FACE_CHEVRON} />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className='w-68'>\n          <DropdownMenuLabel>Work as</DropdownMenuLabel>\n          <DropdownMenuRadioGroup\n            value={chosen}\n            onValueChange={(next: string) => setChosen(next)}\n          >\n            {ORGANISATIONS.map((option) => (\n              <DropdownMenuRadioItem key={option.name} value={option.name}>\n                <CompanyMark seed={option.name} size='sm' />\n                <span className='min-w-0 flex-1 truncate'>{option.name}</span>\n                <span className='text-muted-foreground text-xs'>\n                  {option.role}\n                </span>\n              </DropdownMenuRadioItem>\n            ))}\n          </DropdownMenuRadioGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuItem\n            onClick={notice('The list of members would open here')}\n          >\n            <UsersIcon />\n            Members\n          </DropdownMenuItem>\n          <DropdownMenuItem\n            disabled={!canInvite}\n            onClick={notice('The invitation form would open here')}\n          >\n            <UserRoundPlusIcon />\n            Invite\n            {!canInvite && <span className={REASON}>Editors only</span>}\n          </DropdownMenuItem>\n          <DropdownMenuItem\n            disabled={!canPay}\n            onClick={notice('Billing would open here')}\n          >\n            <CreditCardIcon />\n            Billing\n            {!canPay && <span className={REASON}>Owner only</span>}\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      <LiveRegion message={hint} />\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-08.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

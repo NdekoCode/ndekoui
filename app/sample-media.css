@@ -1,0 +1,451 @@
+/* The AI each sample agent runs on, a drawn logo for each sample company, and photos of the rooms,
+   places and songs named in the examples. A project that installs an item keeps the gradients. */
+
+:is([data-slot='avatar'], [data-slot='mesh-tile'])[data-seed] {
+  background-position: center;
+  background-size: cover;
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Planner'],
+  [data-seed='Analyst']
+) {
+  background-image: url('/images/agents/gemini.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Writer'],
+  [data-seed='Operator'],
+  [data-seed='Write the reply']
+) {
+  background-image: url('/images/agents/openai.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Scout']) {
+  background-image: url('/images/agents/perplexity.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Reconciler']
+) {
+  background-image: url('/images/agents/mistral.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Router']) {
+  background-image: url('/images/agents/openrouter.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Researcher'],
+  [data-seed='Coder'],
+  [data-seed='Reviewer'],
+  [data-seed='Coordinator'],
+  [data-seed='Collector'],
+  [data-seed='Matcher'],
+  [data-seed='Page reader'],
+  [data-seed='Price reader'],
+  [data-seed='Feed reader'],
+  [data-seed='Rate reader'],
+  [data-seed='Test runner'],
+  [data-seed='Log reader'],
+  [data-seed='Log scanner'],
+  [data-seed='Clause finder'],
+  [data-seed='page-assistant'],
+  [data-seed='order-assistant'],
+  [data-seed='enrich'],
+  [data-seed='Read and classify']
+) {
+  background-image: url('/images/agents/claude.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Allotment Office']
+) {
+  background-image: url('/images/companies/allotment-office.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Harbor Row Hotel']
+) {
+  background-image: url('/images/companies/harbor-row-hotel.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Lumen Studio']
+) {
+  background-image: url('/images/companies/lumen-studio.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Mill Bridge Tea Room']
+) {
+  background-image: url('/images/companies/mill-bridge-tea-room.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Pinecrest School']
+) {
+  background-image: url('/images/companies/pinecrest-school.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Station Kiosk']
+) {
+  background-image: url('/images/companies/station-kiosk.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Studio rent']
+) {
+  background-image: url('/images/companies/studio-rent.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Savings vault']
+) {
+  background-image: url('/images/companies/savings-vault.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Atlas Redesign'],
+  [data-seed='Atlas redesign']
+) {
+  background-image: url('/images/companies/atlas-redesign.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Field App']) {
+  background-image: url('/images/companies/field-app.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Design guild']
+) {
+  background-image: url('/images/companies/design-guild.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Growth']) {
+  background-image: url('/images/companies/growth.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Research']) {
+  background-image: url('/images/companies/research.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Product']) {
+  background-image: url('/images/companies/product.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Product team']
+) {
+  background-image: url('/images/companies/product-team.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Platform']) {
+  background-image: url('/images/companies/platform.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Murmura']) {
+  background-image: url('/images/companies/murmura.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Mobile timer']
+) {
+  background-image: url('/images/companies/mobile-timer.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Billing API']
+) {
+  background-image: url('/images/companies/billing-api.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Mossline Web']
+) {
+  background-image: url('/images/companies/mossline-web.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Marrowgate']
+) {
+  background-image: url('/images/companies/marrowgate.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Palisade Key']
+) {
+  background-image: url('/images/companies/palisade-key.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Kestrel Vault']
+) {
+  background-image: url('/images/companies/kestrel-vault.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Lakeline Stays']
+) {
+  background-image: url('/images/companies/lakeline-stays.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='Halden']) {
+  background-image: url('/images/companies/halden.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Harbor Freight Co']
+) {
+  background-image: url('/images/companies/harbor-freight-co.svg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Side projects']
+) {
+  background-image: url('/images/companies/side-projects.svg');
+}
+
+[data-slot='mesh-tile'][data-seed='attic living'] {
+  background-image: url('/images/samples/living.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='attic kitchen'],
+[data-slot='mesh-tile'][data-seed='Sunday kitchen'] {
+  background-image: url('/images/samples/kitchen.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='attic bedroom'],
+[data-slot='mesh-tile'][data-seed='Nine Small Rooms'] {
+  background-image: url('/images/samples/bedroom.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='attic bath'] {
+  background-image: url('/images/samples/bath.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='attic terrace'] {
+  background-image: url('/images/samples/terrace.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Copper Attic'] {
+  background-image: url('/images/samples/attic.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Fern Studio'] {
+  background-image: url('/images/samples/studio.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Garden Loft'] {
+  background-image: url('/images/samples/loft.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Pine Ridge Cabin'],
+[data-slot='mesh-tile'][data-seed='file-31'] {
+  background-image: url('/images/samples/cabin.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Lake Hut'] {
+  background-image: url('/images/samples/hut.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Orchard House'],
+[data-slot='mesh-tile'][data-seed='file-11'] {
+  background-image: url('/images/samples/barn.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='The Boat Shed'],
+[data-slot='mesh-tile'][data-seed='The Weir Keeper'] {
+  background-image: url('/images/samples/boat.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Stone Farm'] {
+  background-image: url('/images/samples/farmhouse.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='A Field of Lamps'] {
+  background-image: url('/images/samples/lantern.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='The Ferry Year'],
+[data-slot='mesh-tile'][data-seed='Slow Ferry Home'] {
+  background-image: url('/images/samples/ferry.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Winter Ledger'] {
+  background-image: url('/images/samples/snow.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Small Machines'] {
+  background-image: url('/images/samples/machines.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Marigold Street'] {
+  background-image: url('/images/samples/marigold.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Salt on the Window'],
+[data-slot='mesh-tile'][data-seed='Rain on the skylight'] {
+  background-image: url('/images/samples/rain.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Last Train to Vellin'] {
+  background-image: url('/images/samples/train.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='river walk'] {
+  background-image: url('/images/samples/river.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='file-30'] {
+  background-image: url('/images/samples/orchard.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='file-33'] {
+  background-image: url('/images/samples/hands.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='file-34'] {
+  background-image: url('/images/samples/fog.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Desk, no talking'] {
+  background-image: url('/images/samples/desk.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Long drive north'] {
+  background-image: url('/images/samples/road.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Harbour at Low Tide'],
+  [data-seed='low-tide']
+) {
+  background-image: url('/images/albums/low-tide.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Typewriter']
+) {
+  background-image: url('/images/samples/typewriter.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Enamel mug']
+) {
+  background-image: url('/images/samples/mug.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Wall clock']
+) {
+  background-image: url('/images/samples/clock.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Pocket watch']
+) {
+  background-image: url('/images/samples/watch.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='E-reader']) {
+  background-image: url('/images/samples/reader.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Printed scarf']
+) {
+  background-image: url('/images/samples/scarf.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Rain jacket, L']
+) {
+  background-image: url('/images/samples/raincoat.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Canvas backpack']
+) {
+  background-image: url('/images/samples/backpack.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='file-32']) {
+  background-image: url('/images/samples/berries.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='harbor kayak tour']
+) {
+  background-image: url('/images/samples/canoe.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='fern']) {
+  background-image: url('/images/samples/fern.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='moss']) {
+  background-image: url('/images/albums/glasshouse-hours.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='kiln']) {
+  background-image: url('/images/samples/kiln.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is([data-seed='slip']) {
+  background-image: url('/images/samples/slip.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Paper Lanterns']
+) {
+  background-image: url('/images/albums/paper-lanterns.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Second Window']
+) {
+  background-image: url('/images/samples/loft.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='salt-flat'],
+  [data-seed='Cobalt Morning']
+) {
+  background-image: url('/images/samples/salt.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Glasshouse Hours'] {
+  background-image: url('/images/albums/glasshouse-hours.jpg');
+}
+
+[data-slot='cover-art']:is(
+  [data-seed='horizon'],
+  [data-seed='rings'],
+  [data-seed='dunes']
+) {
+  background-position: center;
+  background-size: cover;
+}
+
+[data-slot='cover-art']:is(
+    [data-seed='horizon'],
+    [data-seed='rings'],
+    [data-seed='dunes']
+  )
+  > svg {
+  opacity: 0;
+}
+
+[data-slot='cover-art'][data-seed='horizon'] {
+  background-image: url('/images/albums/low-tide.jpg');
+}
+
+[data-slot='cover-art'][data-seed='rings'] {
+  background-image: url('/images/albums/paper-lanterns.jpg');
+}
+
+[data-slot='cover-art'][data-seed='dunes'] {
+  background-image: url('/images/albums/salt-road.jpg');
+}

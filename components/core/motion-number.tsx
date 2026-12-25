@@ -388,6 +388,7 @@ export function MotionNumber({
       <span className='sr-only'>{spokenValue}</span>
       <span
         aria-hidden='true'
+        dir='ltr'
         className='relative inline-flex items-baseline whitespace-pre'
       >
         {prefix && (

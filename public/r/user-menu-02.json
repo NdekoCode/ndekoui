@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-02",
+  "title": "Status with expiry",
+  "description": "Say you are busy and choose when the status clears itself.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  ChevronsUpDownIcon,\n  TimerIcon,\n  XIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\n\nimport { FACE_CHEVRON, FACE_TRIGGER, Face, FaceStage } from './_parts/face';\n\ntype Status = {\n  id: string;\n  label: string;\n  dot: string;\n};\n\nconst AVAILABLE: Status = {\n  id: 'available',\n  label: 'Available',\n  dot: 'bg-success',\n};\n\nconst STATUSES: Status[] = [\n  AVAILABLE,\n  { id: 'meeting', label: 'In a meeting', dot: 'bg-warning' },\n  { id: 'focus', label: 'Focusing', dot: 'bg-info' },\n  { id: 'away', label: 'Away', dot: 'bg-muted-foreground/60' },\n];\n\ntype Expiry = {\n  id: string;\n  label: string;\n  until: string;\n};\n\nconst NEVER: Expiry = { id: 'never', label: 'Never', until: '' };\n\nconst EXPIRIES: Expiry[] = [\n  { id: 'half-hour', label: 'In 30 minutes', until: 'for 30 minutes' },\n  { id: 'hour', label: 'In 1 hour', until: 'for 1 hour' },\n  { id: 'today', label: 'At the end of the day', until: 'until tonight' },\n  NEVER,\n];\n\nconst DOT = 'size-2 shrink-0 rounded-full';\n\nconst FACE_DOT =\n  'ring-card absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 transition-colors duration-150';\n\nfunction statusOf(id: string) {\n  const found = STATUSES.find((status) => status.id === id);\n  return found ?? AVAILABLE;\n}\n\nfunction expiryOf(id: string) {\n  const found = EXPIRIES.find((expiry) => expiry.id === id);\n  return found ?? NEVER;\n}\n\nfunction hintOf(status: Status, expiry: Expiry) {\n  const isDefault = status === AVAILABLE;\n  const neverEnds = expiry === NEVER;\n  if (isDefault || neverEnds) {\n    return status.label;\n  }\n  return `${status.label} ${expiry.until}`;\n}\n\nexport default function UserMenu02() {\n  const [statusId, setStatusId] = useState('meeting');\n  const [expiryId, setExpiryId] = useState('hour');\n  const status = statusOf(statusId);\n  const hint = hintOf(status, expiryOf(expiryId));\n  const isDefault = status === AVAILABLE;\n\n  return (\n    <FaceStage>\n      <DropdownMenu>\n        <DropdownMenuTrigger className={FACE_TRIGGER}>\n          <Face name='Ilan Brook' hint={hint}>\n            <span className={cn(FACE_DOT, status.dot)} />\n          </Face>\n          <ChevronsUpDownIcon className={FACE_CHEVRON} />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className='w-61'>\n          <DropdownMenuLabel>Status</DropdownMenuLabel>\n          <DropdownMenuRadioGroup\n            value={statusId}\n            onValueChange={(next: string) => setStatusId(next)}\n          >\n            {STATUSES.map((option) => (\n              <DropdownMenuRadioItem key={option.id} value={option.id}>\n                <span className={cn(DOT, option.dot)} />\n                {option.label}\n              </DropdownMenuRadioItem>\n            ))}\n          </DropdownMenuRadioGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger disabled={isDefault}>\n              <TimerIcon />\n              Clear it\n            </DropdownMenuSubTrigger>\n            <DropdownMenuSubContent className='w-48'>\n              <DropdownMenuRadioGroup\n                value={expiryId}\n                onValueChange={(next: string) => setExpiryId(next)}\n              >\n                {EXPIRIES.map((option) => (\n                  <DropdownMenuRadioItem key={option.id} value={option.id}>\n                    {option.label}\n                  </DropdownMenuRadioItem>\n                ))}\n              </DropdownMenuRadioGroup>\n            </DropdownMenuSubContent>\n          </DropdownMenuSub>\n          <DropdownMenuItem\n            disabled={isDefault}\n            onClick={() => setStatusId(AVAILABLE.id)}\n          >\n            <XIcon />\n            Clear now\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      <LiveRegion message={hint} />\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-02.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

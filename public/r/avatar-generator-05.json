@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-generator-05",
+  "title": "Export as SVG",
+  "description": "The size and the shape of the file, its code to copy and its download.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar-art.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/copy-button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/segments.json",
+    "https://ui.ndekocode.dev/r/slider.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/avatar-generator/avatar-generator-05.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { DownloadIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  AvatarArt,\n  avatarDataUrl,\n  avatarSvg,\n  type ArtOptions,\n  type ArtShape,\n} from '@/registry/ndeko/ui/avatar-art';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { CopyButton } from '@/registry/ndeko/ui/copy-button';\nimport { Segments, type Segment } from '@/registry/ndeko/ui/segments';\nimport { Slider } from '@/registry/ndeko/ui/slider';\n\nimport { CARD } from './_parts/art-option';\n\nconst SEED = 'Wen Zhao';\n\nconst FILE_NAME = 'avatar-wen-zhao.svg';\n\nconst SIZES = [32, 64, 128, 256, 512];\n\nconst LARGEST_SHOWN = 192;\n\nconst THUMB_LABELS = ['Size'];\n\nconst CHECKER =\n  'bg-[conic-gradient(var(--checker)_25%,transparent_0_50%,var(--checker)_0_75%,transparent_0)] [--checker:color-mix(in_oklab,var(--foreground)_5%,transparent)] bg-size-[1rem_1rem]';\n\nconst SHAPES: Segment<ArtShape>[] = [\n  { value: 'circle', label: 'Circle' },\n  { value: 'rounded', label: 'Rounded' },\n  { value: 'square', label: 'Square' },\n];\n\nfunction firstOf(value: number | readonly number[]) {\n  if (typeof value === 'number') {\n    return value;\n  }\n  return value[0];\n}\n\nfunction weightOf(svg: string) {\n  const kilobytes = svg.length / 1000;\n  return `${kilobytes.toFixed(1)} kB`;\n}\n\nexport default function AvatarGenerator05() {\n  const [step, setStep] = useState(2);\n  const [shape, setShape] = useState<ArtShape>('circle');\n  const size = SIZES[step];\n  const options: ArtOptions = { seed: SEED, style: 'face', palette: 3, shape };\n  const svg = avatarSvg(options, size);\n  const shownSize = Math.min(size, LARGEST_SHOWN);\n  const isReduced = size > LARGEST_SHOWN;\n\n  return (\n    <section\n      aria-label='Export the avatar'\n      className={cn(CARD, 'flex w-full max-w-md flex-col gap-4 p-4')}\n    >\n      <div\n        className={cn(\n          'relative flex h-56 items-center justify-center rounded-lg max-sm:h-64',\n          CHECKER\n        )}\n      >\n        <div className='flex' style={{ width: shownSize, height: shownSize }}>\n          <AvatarArt\n            options={options}\n            label={`Avatar of ${SEED}`}\n            className='size-full'\n          />\n        </div>\n        {isReduced && (\n          <span className='text-muted-foreground absolute right-2.5 bottom-2 text-xs'>\n            Shown smaller\n          </span>\n        )}\n      </div>\n      <div className='flex flex-col gap-3'>\n        <div className='flex items-center justify-between text-[13px]'>\n          <span>Size</span>\n          <span className='tabular-nums'>\n            {size} by {size} px\n          </span>\n        </div>\n        <Slider\n          value={[step]}\n          max={SIZES.length - 1}\n          largeStep={1}\n          thumbLabels={THUMB_LABELS}\n          onValueChange={(value) => setStep(firstOf(value))}\n        />\n        <Segments\n          label='Shape'\n          value={shape}\n          segments={SHAPES}\n          onValueChange={setShape}\n        />\n      </div>\n      <div className='bg-foreground/[0.03] flex items-start gap-2 rounded-lg p-2.5'>\n        <code className='text-muted-foreground line-clamp-3 min-w-0 flex-1 font-mono text-xs break-all'>\n          {svg}\n        </code>\n        <CopyButton text={svg} label='Copy the SVG' />\n      </div>\n      <div className='flex items-center justify-between gap-3'>\n        <span className='text-muted-foreground text-xs tabular-nums'>\n          SVG, {weightOf(svg)}\n        </span>\n        <Button\n          nativeButton={false}\n          render={\n            <a href={avatarDataUrl(options, size)} download={FILE_NAME} />\n          }\n        >\n          <DownloadIcon />\n          Download SVG\n        </Button>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator/avatar-generator-05.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/avatar-generator/_parts/art-option.tsx",
+      "content": "import { cn } from '@/registry/ndeko/lib/utils';\nimport { AvatarArt, type ArtOptions } from '@/registry/ndeko/ui/avatar-art';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,scale] duration-200 ease-(--ease-out-strong) starting:scale-95 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100';\n\nconst OPTION =\n  'group focus-visible:ring-ring/30 flex cursor-pointer flex-col items-center gap-1.5 rounded-lg p-1.5 text-xs outline-none transition-[background-color,scale] duration-150 hover:bg-foreground/[0.04] focus-visible:ring-[3px] active:scale-[0.97] aria-pressed:bg-primary/10 aria-pressed:text-primary-ink motion-reduce:active:scale-100';\n\ntype ArtOptionProps = {\n  options: ArtOptions;\n  label: string;\n  isSelected: boolean;\n  onPick: () => void;\n  showsLabel?: boolean;\n  /** Classes of the picture. */\n  className?: string;\n};\n\nexport function ArtOption({\n  options,\n  label,\n  isSelected,\n  onPick,\n  showsLabel = true,\n  className,\n}: ArtOptionProps) {\n  return (\n    <button\n      type='button'\n      aria-pressed={isSelected}\n      aria-label={label}\n      className={OPTION}\n      onClick={onPick}\n    >\n      <AvatarArt options={options} className={cn('size-12', className)} />\n      {showsLabel && <span className='max-w-full truncate'>{label}</span>}\n    </button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator/_parts/art-option.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "avatar-generator"
+  ],
+  "type": "registry:component"
+}

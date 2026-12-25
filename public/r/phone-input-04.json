@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input-04",
+  "title": "Call me back",
+  "description": "Leave a number and follow the call through its stages.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/animated-size.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/phone-input.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/phone-input/phone-input-04.tsx",
+      "content": "'use client';\n\nimport { useEffect, useState } from 'react';\n\nimport { PhoneIcon, PhoneOffIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { AnimatedSize } from '@/registry/ndeko/ui/animated-size';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  internationalOf,\n  isPhoneComplete,\n  PhoneInput,\n  type PhoneNumber,\n} from '@/registry/ndeko/ui/phone-input';\n\nconst CARD =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-sm rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst STAGE =\n  'relative flex h-8 items-center gap-3 text-[13px] transition-opacity duration-200';\n\nconst DOT =\n  'size-2 rounded-full transition-[background-color,scale] duration-200';\n\nconst STAGE_MS = 1500;\n\nconst STAGES = [\n  'Your phone rings first',\n  'Then the workshop rings',\n  'You are both on the line',\n];\n\nconst LAST_STAGE = STAGES.length - 1;\n\nfunction stageToneOf(index: number, reached: number) {\n  if (index <= reached) {\n    return 'opacity-100';\n  }\n  return 'opacity-45';\n}\n\nfunction dotToneOf(index: number, reached: number) {\n  if (index < reached) {\n    return 'bg-success';\n  }\n  if (index === reached) {\n    return 'bg-primary scale-125';\n  }\n  return 'bg-foreground/20';\n}\n\nfunction titleOf(stage: number | null) {\n  if (stage === null) {\n    return 'Talk to the workshop now';\n  }\n  if (stage < LAST_STAGE) {\n    return 'Placing the call';\n  }\n  return 'Connected to the workshop';\n}\n\nexport default function PhoneInput04() {\n  const [phone, setPhone] = useState<PhoneNumber>({ iso: 'DE', digits: '' });\n  const [stage, setStage] = useState<number | null>(null);\n  const isCalling = stage !== null;\n  const isComplete = isPhoneComplete(phone);\n\n  useEffect(() => {\n    if (stage === null || stage === LAST_STAGE) {\n      return;\n    }\n    const timer = setTimeout(() => setStage(stage + 1), STAGE_MS);\n    return () => clearTimeout(timer);\n  }, [stage]);\n\n  const call = (event: React.FormEvent) => {\n    event.preventDefault();\n    if (isComplete) {\n      setStage(0);\n    }\n  };\n\n  return (\n    <section aria-label='Call the workshop' className={CARD}>\n      <h3 aria-live='polite' className='text-sm font-medium'>\n        {titleOf(stage)}\n      </h3>\n      <AnimatedSize>\n        {isCalling && (\n          <div className='flex flex-col gap-3 pt-3 transition-opacity duration-200 starting:opacity-0'>\n            <ol>\n              {STAGES.map((text, index) => (\n                <li key={text} className={cn(STAGE, stageToneOf(index, stage))}>\n                  <span\n                    aria-hidden='true'\n                    className={cn(DOT, dotToneOf(index, stage))}\n                  />\n                  {text}\n                </li>\n              ))}\n            </ol>\n            <p className='text-muted-foreground text-xs tabular-nums'>\n              {`Calling ${internationalOf(phone)}`}\n            </p>\n            <Button variant='destructive' onClick={() => setStage(null)}>\n              <PhoneOffIcon />\n              Hang up\n            </Button>\n          </div>\n        )}\n        {!isCalling && (\n          <form\n            className='flex flex-col gap-4 pt-1 transition-opacity duration-200 starting:opacity-0'\n            onSubmit={call}\n          >\n            <p className='text-muted-foreground text-xs'>\n              We call you, so the call is free for you.\n            </p>\n            <PhoneInput\n              label='Your number'\n              value={phone}\n              onValueChange={setPhone}\n            />\n            <Button type='submit' disabled={!isComplete}>\n              <PhoneIcon />\n              Call me now\n            </Button>\n          </form>\n        )}\n      </AnimatedSize>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "phone-input"
+  ],
+  "type": "registry:component"
+}

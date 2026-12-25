@@ -5,10 +5,34 @@ import Auth01 from '@/registry/ndeko/blocks/auth/auth-01/index';
 import Auth02 from '@/registry/ndeko/blocks/auth/auth-02/index';
 import Auth03 from '@/registry/ndeko/blocks/auth/auth-03/index';
 import Auth04 from '@/registry/ndeko/blocks/auth/auth-04/index';
+import Auth05 from '@/registry/ndeko/blocks/auth/auth-05/index';
+import Auth06 from '@/registry/ndeko/blocks/auth/auth-06/index';
+import Auth07 from '@/registry/ndeko/blocks/auth/auth-07/index';
+import Auth08 from '@/registry/ndeko/blocks/auth/auth-08/index';
+import Auth09 from '@/registry/ndeko/blocks/auth/auth-09/index';
+import Auth10 from '@/registry/ndeko/blocks/auth/auth-10/index';
+import Auth11 from '@/registry/ndeko/blocks/auth/auth-11/index';
+import Auth12 from '@/registry/ndeko/blocks/auth/auth-12/index';
+import Auth13 from '@/registry/ndeko/blocks/auth/auth-13/index';
+import Auth14 from '@/registry/ndeko/blocks/auth/auth-14/index';
+import Auth15 from '@/registry/ndeko/blocks/auth/auth-15/index';
+import Auth16 from '@/registry/ndeko/blocks/auth/auth-16/index';
 
 export const previews: Record<string, ComponentType> = {
   'auth-01': Auth01,
   'auth-02': Auth02,
   'auth-03': Auth03,
   'auth-04': Auth04,
+  'auth-05': Auth05,
+  'auth-06': Auth06,
+  'auth-07': Auth07,
+  'auth-08': Auth08,
+  'auth-09': Auth09,
+  'auth-10': Auth10,
+  'auth-11': Auth11,
+  'auth-12': Auth12,
+  'auth-13': Auth13,
+  'auth-14': Auth14,
+  'auth-15': Auth15,
+  'auth-16': Auth16,
 };

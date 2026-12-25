@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "registry/ndeko/components/button/button-12.tsx",
-      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nexport default function Button12() {\n  return (\n    <div className='inline-flex items-center gap-2'>\n      <Button variant='ghost'>Cancel</Button>\n      <Button>Save</Button>\n    </div>\n  );\n}\n",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nexport default function Button12() {\n  return (\n    <div className='inline-flex flex-wrap items-center gap-2'>\n      <Button variant='ghost'>Cancel</Button>\n      <Button>Save</Button>\n    </div>\n  );\n}\n",
       "type": "registry:component"
     }
   ],

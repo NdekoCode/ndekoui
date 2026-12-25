@@ -37,6 +37,7 @@ function Avatar({ className, seed, style, ...props }: AvatarProps) {
   return (
     <AvatarPrimitive.Root
       data-slot='avatar'
+      data-seed={seed}
       style={styleWithMesh(seed, style)}
       className={cn(
         'text-muted-foreground hairline-ring ring-foreground/10 relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full align-middle text-xs font-medium select-none',
@@ -64,6 +65,15 @@ function AvatarImage({
   );
 }
 
+/**
+ * A fallback made of text alone (initials, a name) is cut with an ellipsis
+ * when it does not fit the circle: text sitting straight in a flex box cannot
+ * end in one, so that fallback becomes a centred block. One with an icon
+ * stays a flex box.
+ */
+const TEXT_ONLY_FALLBACK =
+  '[&:not(:has(*))]:block [&:not(:has(*))]:truncate [&:not(:has(*))]:px-1 [&:not(:has(*))]:text-center [&:not(:has(*))]:content-center';
+
 function AvatarFallback({
   className,
   ...props
@@ -73,6 +83,7 @@ function AvatarFallback({
       data-slot='avatar-fallback'
       className={cn(
         'bg-muted flex size-full items-center justify-center',
+        TEXT_ONLY_FALLBACK,
         className
       )}
       {...props}

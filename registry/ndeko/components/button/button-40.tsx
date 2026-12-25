@@ -46,7 +46,7 @@ const MERGE_OPTIONS: Record<
 };
 
 const SEGMENT =
-  'rounded-none first:rounded-s-full last:rounded-e-full focus-visible:z-10';
+  'rounded-none first:rounded-s-md last:rounded-e-md focus-visible:z-10';
 
 const SWAP_TRANSITION: Transition = { duration: 0.15, ease: [0.2, 0, 0, 1] };
 

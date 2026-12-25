@@ -13,7 +13,9 @@ export const previewHosts: Record<string, ComponentType<PreviewHostProps>> = {
   'agent-workspaces': dynamic(() =>
     import('./agent-workspaces').then(previewHostOf)
   ),
+  apps: dynamic(() => import('./apps').then(previewHostOf)),
   auth: dynamic(() => import('./auth').then(previewHostOf)),
+  'auth-flows': dynamic(() => import('./auth-flows').then(previewHostOf)),
   changelog: dynamic(() => import('./changelog').then(previewHostOf)),
   chat: dynamic(() => import('./chat').then(previewHostOf)),
   contact: dynamic(() => import('./contact').then(previewHostOf)),

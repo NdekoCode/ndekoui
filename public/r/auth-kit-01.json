@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-01",
+  "title": "Sign in",
+  "description": "Google, GitHub, an email or a passkey, with the way used last time marked.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/brand-logos.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { toast } from 'sonner';\n\nimport { BrandLogo } from '@/registry/ndeko/lib/brand-logos';\nimport {\n  BoxIcon,\n  FingerprintIcon,\n  LoaderCircleIcon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthDivider,\n  AuthHead,\n  AuthMark,\n  ErrorPresence,\n  SubmitButton,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\n\nimport { useAfter } from './_parts/timing';\n\nconst WORK_MS = 1100;\n\nconst LAST_USED =\n  'bg-[color-mix(in_oklab,var(--primary)_12%,var(--card))] text-primary-ink absolute -top-2.5 right-2 rounded-sm px-1.5 py-0.5 text-[11px] leading-none font-medium';\n\nconst PROVIDERS = [\n  { way: 'google', label: 'Google', isLastUsed: true },\n  { way: 'github', label: 'GitHub', isLastUsed: false },\n] as const;\n\nconst NOTICES = {\n  google: 'Google would open here',\n  github: 'GitHub would open here',\n  passkey: 'Your device would ask for your passkey here',\n  email: 'The password step would open here',\n};\n\ntype Way = keyof typeof NOTICES;\n\nfunction problemOf(email: string) {\n  const trimmed = email.trim();\n  if (trimmed === '') {\n    return 'Enter your email';\n  }\n  const hasAt = trimmed.includes('@');\n  const hasDot = trimmed.includes('.');\n  const isComplete = hasAt && hasDot;\n  if (!isComplete) {\n    return 'Enter an email like name@company.com';\n  }\n  return null;\n}\n\nexport default function AuthKit01() {\n  const [email, setEmail] = useState('');\n  const [error, setError] = useState<string | null>(null);\n  const [busy, setBusy] = useState<Way | null>(null);\n  const isBusy = busy !== null;\n  const isAskingPasskey = busy === 'passkey';\n\n  useAfter(isBusy, WORK_MS, () => {\n    setBusy(null);\n    if (busy) {\n      toast(NOTICES[busy]);\n    }\n  });\n\n  function changeEmail(value: string) {\n    setEmail(value);\n    setError(null);\n  }\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (isBusy) {\n      return;\n    }\n    const problem = problemOf(email);\n    setError(problem);\n    if (problem === null) {\n      setBusy('email');\n    }\n  }\n\n  return (\n    <AuthCard\n      footer={\n        <>\n          New to Halden?{' '}\n          <Button\n            type='button'\n            variant='link'\n            className='h-auto px-0'\n            onClick={() => toast('The sign up screen would open here')}\n          >\n            Create an account\n          </Button>\n        </>\n      }\n    >\n      <AuthHead\n        mark={\n          <AuthMark>\n            <BoxIcon />\n          </AuthMark>\n        }\n        title='Sign in to Halden'\n      >\n        Welcome back. Choose how you want to continue.\n      </AuthHead>\n      <div className='grid grid-cols-2 gap-2'>\n        {PROVIDERS.map((provider) => (\n          <Button\n            key={provider.way}\n            type='button'\n            variant='outline'\n            size='lg'\n            disabled={isBusy}\n            className='relative w-full'\n            onClick={() => setBusy(provider.way)}\n          >\n            {busy === provider.way && (\n              <LoaderCircleIcon className='animate-spin' />\n            )}\n            {busy !== provider.way && <BrandLogo brand={provider.way} />}\n            {provider.label}\n            {provider.isLastUsed && (\n              <span className={LAST_USED}>Last used</span>\n            )}\n          </Button>\n        ))}\n      </div>\n      <AuthDivider label='or with your email' />\n      <form noValidate onSubmit={submit} className='flex flex-col gap-4'>\n        <Field invalid={error !== null} className='gap-0'>\n          <FieldLabel className='mb-1.5'>Email</FieldLabel>\n          <Input\n            type='email'\n            inputMode='email'\n            autoComplete='username webauthn'\n            placeholder='name@company.com'\n            value={email}\n            onValueChange={changeEmail}\n          />\n          <ErrorPresence error={error} />\n        </Field>\n        <SubmitButton\n          label='Continue'\n          workingLabel='Checking'\n          isWorking={busy === 'email'}\n          disabled={isBusy}\n        />\n        <Button\n          type='button'\n          variant='ghost'\n          size='lg'\n          disabled={isBusy}\n          onClick={() => setBusy('passkey')}\n        >\n          {isAskingPasskey && <LoaderCircleIcon className='animate-spin' />}\n          {!isAskingPasskey && <FingerprintIcon />}\n          Use a passkey\n        </Button>\n      </form>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-01.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

@@ -29,8 +29,10 @@ const CATEGORY_NAMES: Record<string, string> = {
   aside: 'Side panel',
   ctas: 'Calls to action',
   faqs: 'FAQ',
+  tour: 'Product tour',
   'ai-data': 'AI data',
   'ai-product': 'AI product',
+  'ai-studio': 'AI studio',
   'agent-ops': 'Agent operations',
 };
 

@@ -256,6 +256,104 @@ import {
   CookieIcon as CookieGlyph,
   BanknoteIcon as BanknoteGlyph,
   RulerIcon as RulerGlyph,
+  AirplayIcon as AirplayGlyph,
+  ArrowDownLeft01Icon as ArrowDownLeftGlyph,
+  ArrowDownRight01Icon as ArrowDownRightGlyph,
+  ArrowDataTransferHorizontalIcon as ArrowLeftRightGlyph,
+  ArrowUpDownIcon as ArrowUpDownGlyph,
+  Award01Icon as AwardGlyph,
+  GoBackward10SecIcon as Backward10Glyph,
+  BlockedIcon as BanGlyph,
+  BankIcon as BankGlyph,
+  BitcoinCircleIcon as BitcoinGlyph,
+  TextBoldIcon as BoldGlyph,
+  Building03Icon as BuildingGlyph,
+  Building06Icon as Building2Glyph,
+  Bug01Icon as BugGlyph,
+  CalculatorIcon as CalculatorGlyph,
+  Camera01Icon as CameraGlyph,
+  ChartCandlestickIcon as CandlestickChartGlyph,
+  SubtitleIcon as CaptionsGlyph,
+  Certificate01Icon as CertificateGlyph,
+  ArrowLeftDoubleIcon as ChevronsLeftGlyph,
+  ArrowRightDoubleIcon as ChevronsRightGlyph,
+  Coffee01Icon as CoffeeGlyph,
+  Coins01Icon as CoinsGlyph,
+  ColorPickerIcon as ColorPickerGlyph,
+  ContactBookIcon as ContactGlyph,
+  Coupon01Icon as CouponGlyph,
+  CrownIcon as CrownGlyph,
+  Cursor01Icon as CursorGlyph,
+  DiceIcon as DiceGlyph,
+  Vynil01Icon as DiscGlyph,
+  Exchange01Icon as ExchangeGlyph,
+  FaceIdIcon as FaceIdGlyph,
+  FingerPrintIcon as FingerprintGlyph,
+  FireIcon as FireGlyph,
+  GoForward10SecIcon as Forward10Glyph,
+  FuelIcon as FuelGlyph,
+  GiftIcon as GiftGlyph,
+  Heading03Icon as Heading3Glyph,
+  HelpCircleIcon as HelpCircleGlyph,
+  Hexagon01Icon as HexagonGlyph,
+  HighlighterIcon as HighlighterGlyph,
+  IdentityCardIcon as IdCardGlyph,
+  TextItalicIcon as ItalicGlyph,
+  KanbanIcon as KanbanGlyph,
+  KeyboardIcon as KeyboardGlyph,
+  Leaf01Icon as LeafGlyph,
+  LeftToRightListBulletIcon as ListGlyph,
+  LeftToRightListNumberIcon as ListOrderedGlyph,
+  Login03Icon as LogInGlyph,
+  MailOpenIcon as MailOpenGlyph,
+  MailAdd01Icon as MailPlusGlyph,
+  Medal01Icon as MedalGlyph,
+  Megaphone01Icon as MegaphoneGlyph,
+  ArrowShrink02Icon as MinimizeGlyph,
+  LaptopPhoneSyncIcon as MonitorSmartphoneGlyph,
+  MountainIcon as MountainGlyph,
+  MoveIcon as MoveGlyph,
+  MusicNote01Icon as MusicGlyph,
+  NoteEditIcon as NoteEditGlyph,
+  Orbit01Icon as OrbitGlyph,
+  PackageIcon as PackageGlyph,
+  PaintBoardIcon as PaletteGlyph,
+  PanelRightIcon as PanelRightGlyph,
+  PasswordValidationIcon as PasswordCheckGlyph,
+  Pen01Icon as PenGlyph,
+  PercentIcon as PercentGlyph,
+  PictureInPictureOnIcon as PictureInPictureGlyph,
+  Airplane01Icon as PlaneGlyph,
+  Playlist01Icon as PlaylistGlyph,
+  Pulse01Icon as PulseGlyph,
+  Radar01Icon as RadarGlyph,
+  RecordIcon as RecordGlyph,
+  RepeatOne01Icon as RepeatOneGlyph,
+  Restaurant01Icon as RestaurantGlyph,
+  SatelliteIcon as SatelliteGlyph,
+  ShieldAlertIcon as ShieldAlertGlyph,
+  ShieldBanIcon as ShieldBanGlyph,
+  ShieldKeyIcon as ShieldKeyGlyph,
+  ShoppingBag01Icon as ShoppingBagGlyph,
+  ShoppingCart01Icon as ShoppingCartGlyph,
+  SignatureIcon as SignatureGlyph,
+  PreviousIcon as SkipBackGlyph,
+  NextIcon as SkipForwardGlyph,
+  SquareIcon as SquareGlyph,
+  StickyNote02Icon as StickyNoteGlyph,
+  TextStrikethroughIcon as StrikethroughGlyph,
+  Tag01Icon as TagGlyph,
+  Target02Icon as TargetGlyph,
+  Ticket01Icon as TicketGlyph,
+  TriangleIcon as TriangleGlyph,
+  TrophyIcon as TrophyGlyph,
+  DeliveryTruck01Icon as TruckGlyph,
+  UmbrellaIcon as UmbrellaGlyph,
+  TextUnderlineIcon as UnderlineGlyph,
+  Unlink01Icon as UnlinkGlyph,
+  UserBlock01Icon as UserBlockGlyph,
+  UserSettings01Icon as UserSettingsGlyph,
+  UserShield01Icon as UserShieldGlyph,
 } from '@hugeicons/core-free-icons';
 import {
   HugeiconsIcon,
@@ -997,3 +1095,278 @@ export const BanknoteIcon = /* @__PURE__ */ createIcon(
   'BanknoteIcon'
 );
 export const RulerIcon = /* @__PURE__ */ createIcon(RulerGlyph, 'RulerIcon');
+export const AirplayIcon = /* @__PURE__ */ createIcon(
+  AirplayGlyph,
+  'AirplayIcon'
+);
+export const ArrowDownLeftIcon = /* @__PURE__ */ createIcon(
+  ArrowDownLeftGlyph,
+  'ArrowDownLeftIcon'
+);
+export const ArrowDownRightIcon = /* @__PURE__ */ createIcon(
+  ArrowDownRightGlyph,
+  'ArrowDownRightIcon'
+);
+export const ArrowLeftRightIcon = /* @__PURE__ */ createIcon(
+  ArrowLeftRightGlyph,
+  'ArrowLeftRightIcon'
+);
+export const ArrowUpDownIcon = /* @__PURE__ */ createIcon(
+  ArrowUpDownGlyph,
+  'ArrowUpDownIcon'
+);
+export const AwardIcon = /* @__PURE__ */ createIcon(AwardGlyph, 'AwardIcon');
+export const Backward10Icon = /* @__PURE__ */ createIcon(
+  Backward10Glyph,
+  'Backward10Icon'
+);
+export const BanIcon = /* @__PURE__ */ createIcon(BanGlyph, 'BanIcon');
+export const BankIcon = /* @__PURE__ */ createIcon(BankGlyph, 'BankIcon');
+export const BitcoinIcon = /* @__PURE__ */ createIcon(
+  BitcoinGlyph,
+  'BitcoinIcon'
+);
+export const BoldIcon = /* @__PURE__ */ createIcon(BoldGlyph, 'BoldIcon');
+export const BuildingIcon = /* @__PURE__ */ createIcon(
+  BuildingGlyph,
+  'BuildingIcon'
+);
+export const Building2Icon = /* @__PURE__ */ createIcon(
+  Building2Glyph,
+  'Building2Icon'
+);
+export const BugIcon = /* @__PURE__ */ createIcon(BugGlyph, 'BugIcon');
+export const CalculatorIcon = /* @__PURE__ */ createIcon(
+  CalculatorGlyph,
+  'CalculatorIcon'
+);
+export const CameraIcon = /* @__PURE__ */ createIcon(CameraGlyph, 'CameraIcon');
+export const CandlestickChartIcon = /* @__PURE__ */ createIcon(
+  CandlestickChartGlyph,
+  'CandlestickChartIcon'
+);
+export const CaptionsIcon = /* @__PURE__ */ createIcon(
+  CaptionsGlyph,
+  'CaptionsIcon'
+);
+export const CertificateIcon = /* @__PURE__ */ createIcon(
+  CertificateGlyph,
+  'CertificateIcon'
+);
+export const ChevronsLeftIcon = /* @__PURE__ */ createIcon(
+  ChevronsLeftGlyph,
+  'ChevronsLeftIcon'
+);
+export const ChevronsRightIcon = /* @__PURE__ */ createIcon(
+  ChevronsRightGlyph,
+  'ChevronsRightIcon'
+);
+export const CoffeeIcon = /* @__PURE__ */ createIcon(CoffeeGlyph, 'CoffeeIcon');
+export const CoinsIcon = /* @__PURE__ */ createIcon(CoinsGlyph, 'CoinsIcon');
+export const ColorPickerIcon = /* @__PURE__ */ createIcon(
+  ColorPickerGlyph,
+  'ColorPickerIcon'
+);
+export const ContactIcon = /* @__PURE__ */ createIcon(
+  ContactGlyph,
+  'ContactIcon'
+);
+export const CouponIcon = /* @__PURE__ */ createIcon(CouponGlyph, 'CouponIcon');
+export const CrownIcon = /* @__PURE__ */ createIcon(CrownGlyph, 'CrownIcon');
+export const CursorIcon = /* @__PURE__ */ createIcon(CursorGlyph, 'CursorIcon');
+export const DiceIcon = /* @__PURE__ */ createIcon(DiceGlyph, 'DiceIcon');
+export const DiscIcon = /* @__PURE__ */ createIcon(DiscGlyph, 'DiscIcon');
+export const ExchangeIcon = /* @__PURE__ */ createIcon(
+  ExchangeGlyph,
+  'ExchangeIcon'
+);
+export const FaceIdIcon = /* @__PURE__ */ createIcon(FaceIdGlyph, 'FaceIdIcon');
+export const FingerprintIcon = /* @__PURE__ */ createIcon(
+  FingerprintGlyph,
+  'FingerprintIcon'
+);
+export const FireIcon = /* @__PURE__ */ createIcon(FireGlyph, 'FireIcon');
+export const Forward10Icon = /* @__PURE__ */ createIcon(
+  Forward10Glyph,
+  'Forward10Icon'
+);
+export const FuelIcon = /* @__PURE__ */ createIcon(FuelGlyph, 'FuelIcon');
+export const GiftIcon = /* @__PURE__ */ createIcon(GiftGlyph, 'GiftIcon');
+export const Heading3Icon = /* @__PURE__ */ createIcon(
+  Heading3Glyph,
+  'Heading3Icon'
+);
+export const HelpCircleIcon = /* @__PURE__ */ createIcon(
+  HelpCircleGlyph,
+  'HelpCircleIcon'
+);
+export const HexagonIcon = /* @__PURE__ */ createIcon(
+  HexagonGlyph,
+  'HexagonIcon'
+);
+export const HighlighterIcon = /* @__PURE__ */ createIcon(
+  HighlighterGlyph,
+  'HighlighterIcon'
+);
+export const IdCardIcon = /* @__PURE__ */ createIcon(IdCardGlyph, 'IdCardIcon');
+export const ItalicIcon = /* @__PURE__ */ createIcon(ItalicGlyph, 'ItalicIcon');
+export const KanbanIcon = /* @__PURE__ */ createIcon(KanbanGlyph, 'KanbanIcon');
+export const KeyboardIcon = /* @__PURE__ */ createIcon(
+  KeyboardGlyph,
+  'KeyboardIcon'
+);
+export const LeafIcon = /* @__PURE__ */ createIcon(LeafGlyph, 'LeafIcon');
+export const ListIcon = /* @__PURE__ */ createIcon(ListGlyph, 'ListIcon');
+export const ListOrderedIcon = /* @__PURE__ */ createIcon(
+  ListOrderedGlyph,
+  'ListOrderedIcon'
+);
+export const LogInIcon = /* @__PURE__ */ createIcon(LogInGlyph, 'LogInIcon');
+export const MailOpenIcon = /* @__PURE__ */ createIcon(
+  MailOpenGlyph,
+  'MailOpenIcon'
+);
+export const MailPlusIcon = /* @__PURE__ */ createIcon(
+  MailPlusGlyph,
+  'MailPlusIcon'
+);
+export const MedalIcon = /* @__PURE__ */ createIcon(MedalGlyph, 'MedalIcon');
+export const MegaphoneIcon = /* @__PURE__ */ createIcon(
+  MegaphoneGlyph,
+  'MegaphoneIcon'
+);
+export const MinimizeIcon = /* @__PURE__ */ createIcon(
+  MinimizeGlyph,
+  'MinimizeIcon'
+);
+export const MonitorSmartphoneIcon = /* @__PURE__ */ createIcon(
+  MonitorSmartphoneGlyph,
+  'MonitorSmartphoneIcon'
+);
+export const MountainIcon = /* @__PURE__ */ createIcon(
+  MountainGlyph,
+  'MountainIcon'
+);
+export const MoveIcon = /* @__PURE__ */ createIcon(MoveGlyph, 'MoveIcon');
+export const MusicIcon = /* @__PURE__ */ createIcon(MusicGlyph, 'MusicIcon');
+export const NoteEditIcon = /* @__PURE__ */ createIcon(
+  NoteEditGlyph,
+  'NoteEditIcon'
+);
+export const OrbitIcon = /* @__PURE__ */ createIcon(OrbitGlyph, 'OrbitIcon');
+export const PackageIcon = /* @__PURE__ */ createIcon(
+  PackageGlyph,
+  'PackageIcon'
+);
+export const PaletteIcon = /* @__PURE__ */ createIcon(
+  PaletteGlyph,
+  'PaletteIcon'
+);
+export const PanelRightIcon = /* @__PURE__ */ createIcon(
+  PanelRightGlyph,
+  'PanelRightIcon'
+);
+export const PasswordCheckIcon = /* @__PURE__ */ createIcon(
+  PasswordCheckGlyph,
+  'PasswordCheckIcon'
+);
+export const PenIcon = /* @__PURE__ */ createIcon(PenGlyph, 'PenIcon');
+export const PercentIcon = /* @__PURE__ */ createIcon(
+  PercentGlyph,
+  'PercentIcon'
+);
+export const PictureInPictureIcon = /* @__PURE__ */ createIcon(
+  PictureInPictureGlyph,
+  'PictureInPictureIcon'
+);
+export const PlaneIcon = /* @__PURE__ */ createIcon(PlaneGlyph, 'PlaneIcon');
+export const PlaylistIcon = /* @__PURE__ */ createIcon(
+  PlaylistGlyph,
+  'PlaylistIcon'
+);
+export const PulseIcon = /* @__PURE__ */ createIcon(PulseGlyph, 'PulseIcon');
+export const RadarIcon = /* @__PURE__ */ createIcon(RadarGlyph, 'RadarIcon');
+export const RecordIcon = /* @__PURE__ */ createIcon(RecordGlyph, 'RecordIcon');
+export const RepeatOneIcon = /* @__PURE__ */ createIcon(
+  RepeatOneGlyph,
+  'RepeatOneIcon'
+);
+export const RestaurantIcon = /* @__PURE__ */ createIcon(
+  RestaurantGlyph,
+  'RestaurantIcon'
+);
+export const SatelliteIcon = /* @__PURE__ */ createIcon(
+  SatelliteGlyph,
+  'SatelliteIcon'
+);
+export const ShieldAlertIcon = /* @__PURE__ */ createIcon(
+  ShieldAlertGlyph,
+  'ShieldAlertIcon'
+);
+export const ShieldBanIcon = /* @__PURE__ */ createIcon(
+  ShieldBanGlyph,
+  'ShieldBanIcon'
+);
+export const ShieldKeyIcon = /* @__PURE__ */ createIcon(
+  ShieldKeyGlyph,
+  'ShieldKeyIcon'
+);
+export const ShoppingBagIcon = /* @__PURE__ */ createIcon(
+  ShoppingBagGlyph,
+  'ShoppingBagIcon'
+);
+export const ShoppingCartIcon = /* @__PURE__ */ createIcon(
+  ShoppingCartGlyph,
+  'ShoppingCartIcon'
+);
+export const SignatureIcon = /* @__PURE__ */ createIcon(
+  SignatureGlyph,
+  'SignatureIcon'
+);
+export const SkipBackIcon = /* @__PURE__ */ createIcon(
+  SkipBackGlyph,
+  'SkipBackIcon'
+);
+export const SkipForwardIcon = /* @__PURE__ */ createIcon(
+  SkipForwardGlyph,
+  'SkipForwardIcon'
+);
+export const SquareIcon = /* @__PURE__ */ createIcon(SquareGlyph, 'SquareIcon');
+export const StickyNoteIcon = /* @__PURE__ */ createIcon(
+  StickyNoteGlyph,
+  'StickyNoteIcon'
+);
+export const StrikethroughIcon = /* @__PURE__ */ createIcon(
+  StrikethroughGlyph,
+  'StrikethroughIcon'
+);
+export const TagIcon = /* @__PURE__ */ createIcon(TagGlyph, 'TagIcon');
+export const TargetIcon = /* @__PURE__ */ createIcon(TargetGlyph, 'TargetIcon');
+export const TicketIcon = /* @__PURE__ */ createIcon(TicketGlyph, 'TicketIcon');
+export const TriangleIcon = /* @__PURE__ */ createIcon(
+  TriangleGlyph,
+  'TriangleIcon'
+);
+export const TrophyIcon = /* @__PURE__ */ createIcon(TrophyGlyph, 'TrophyIcon');
+export const TruckIcon = /* @__PURE__ */ createIcon(TruckGlyph, 'TruckIcon');
+export const UmbrellaIcon = /* @__PURE__ */ createIcon(
+  UmbrellaGlyph,
+  'UmbrellaIcon'
+);
+export const UnderlineIcon = /* @__PURE__ */ createIcon(
+  UnderlineGlyph,
+  'UnderlineIcon'
+);
+export const UnlinkIcon = /* @__PURE__ */ createIcon(UnlinkGlyph, 'UnlinkIcon');
+export const UserBlockIcon = /* @__PURE__ */ createIcon(
+  UserBlockGlyph,
+  'UserBlockIcon'
+);
+export const UserSettingsIcon = /* @__PURE__ */ createIcon(
+  UserSettingsGlyph,
+  'UserSettingsIcon'
+);
+export const UserShieldIcon = /* @__PURE__ */ createIcon(
+  UserShieldGlyph,
+  'UserShieldIcon'
+);

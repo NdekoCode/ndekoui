@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "title": "Context menu",
+  "description": "A menu opened by a right press, a long press or Shift and F10, with submenus, checkbox items and radio items.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/context-menu.tsx",
+      "content": "'use client';\n\nimport { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';\n\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { DropdownMenuContent } from '@/registry/ndeko/ui/dropdown-menu';\n\ntype WithClassName<Props> = Omit<Props, 'className'> & { className?: string };\n\nconst AREA = 'outline-none [-webkit-touch-callout:none]';\n\nfunction ContextMenu(props: ContextMenuPrimitive.Root.Props) {\n  return <ContextMenuPrimitive.Root {...props} />;\n}\n\nfunction openAtFocus(target: Element) {\n  const box = target.getBoundingClientRect();\n  const press = new MouseEvent('contextmenu', {\n    bubbles: true,\n    cancelable: true,\n    clientX: box.left,\n    clientY: box.bottom,\n  });\n  target.dispatchEvent(press);\n}\n\ntype ContextMenuTriggerProps =\n  WithClassName<ContextMenuPrimitive.Trigger.Props> & {\n    /** Leaves the browser's own menu in place. */\n    disabled?: boolean;\n  };\n\nfunction ContextMenuTrigger({\n  className,\n  disabled = false,\n  onContextMenu,\n  onTouchStart,\n  onKeyDown,\n  ...props\n}: ContextMenuTriggerProps) {\n  const pressRight: typeof onContextMenu = (event) => {\n    onContextMenu?.(event);\n    if (disabled) {\n      event.preventBaseUIHandler();\n      // NOTE: Base UI also blocks the browser's menu from a listener on the document.\n      event.stopPropagation();\n    }\n  };\n\n  const pressLong: typeof onTouchStart = (event) => {\n    onTouchStart?.(event);\n    if (disabled) {\n      event.preventBaseUIHandler();\n    }\n  };\n\n  const pressKey: typeof onKeyDown = (event) => {\n    onKeyDown?.(event);\n    const isMenuKey = event.shiftKey && event.key === 'F10';\n    if (!isMenuKey || disabled) {\n      return;\n    }\n    event.preventDefault();\n    openAtFocus(event.target as Element);\n  };\n\n  return (\n    <ContextMenuPrimitive.Trigger\n      data-slot='context-menu-trigger'\n      className={cn(AREA, className)}\n      onContextMenu={pressRight}\n      onTouchStart={pressLong}\n      onKeyDown={pressKey}\n      {...props}\n    />\n  );\n}\n\ntype ContextMenuContentProps = {\n  label?: string;\n  className?: string;\n  children: React.ReactNode;\n};\n\nfunction ContextMenuContent({\n  label = 'Context menu',\n  className,\n  children,\n}: ContextMenuContentProps) {\n  return (\n    <DropdownMenuContent\n      aria-label={label}\n      side='bottom'\n      sideOffset={2}\n      align='start'\n      className={className}\n    >\n      {children}\n    </DropdownMenuContent>\n  );\n}\n\nexport {\n  DropdownMenuCheckboxItem as ContextMenuCheckboxItem,\n  DropdownMenuGroup as ContextMenuGroup,\n  DropdownMenuGroupLabel as ContextMenuGroupLabel,\n  DropdownMenuItem as ContextMenuItem,\n  DropdownMenuLabel as ContextMenuLabel,\n  DropdownMenuRadioGroup as ContextMenuRadioGroup,\n  DropdownMenuRadioItem as ContextMenuRadioItem,\n  DropdownMenuSeparator as ContextMenuSeparator,\n  DropdownMenuShortcut as ContextMenuShortcut,\n  DropdownMenuSub as ContextMenuSub,\n  DropdownMenuSubContent as ContextMenuSubContent,\n  DropdownMenuSubTrigger as ContextMenuSubTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\n\nexport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuTrigger,\n  type ContextMenuContentProps,\n  type ContextMenuTriggerProps,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tags-input-03",
+  "title": "Words to watch",
+  "description": "Choose the words that ring, and see which past notices would have.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/switch.json",
+    "https://ui.ndekocode.dev/r/tags-input.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/tags-input/tags-input-03.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { Switch } from '@/registry/ndeko/ui/switch';\nimport { TagsInput } from '@/registry/ndeko/ui/tags-input';\n\nconst CARD =\n  'bg-card hairline-ring ring-border grid w-full min-w-0 max-w-2xl gap-5 rounded-xl p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:grid-cols-2';\n\nconst NOTICE =\n  'flex flex-col gap-0.5 rounded-lg p-2.5 text-[13px] transition-[color,background-color] duration-200';\n\nconst SHORTEST = 3;\n\ntype Notice = {\n  from: string;\n  text: string;\n};\n\nconst NOTICES: Notice[] = [\n  { from: 'Board', text: 'The water is cut on Friday from 9 to 11.' },\n  { from: 'Flat 12', text: 'Selling a bike, almost new, ask for the price.' },\n  { from: 'Flat 4', text: 'Did anybody find a grey cat near the garage?' },\n  { from: 'Board', text: 'The garage door is repaired.' },\n  { from: 'Flat 21', text: 'Party on Saturday, sorry for the noise.' },\n];\n\nfunction problemOf(word: string) {\n  const isShort = [...word].length < SHORTEST;\n  if (isShort) {\n    return `Use at least ${SHORTEST} letters, or everything rings.`;\n  }\n  return null;\n}\n\nfunction alertOf(words: string[], notice: Notice, hasBoard: boolean) {\n  const text = notice.text.toLowerCase();\n  const matched = words.find((word) => text.includes(word.toLowerCase()));\n  if (matched) {\n    return `Rings for ${matched}`;\n  }\n  const isBoard = notice.from === 'Board';\n  if (isBoard && hasBoard) {\n    return 'Rings, from the board';\n  }\n  return '';\n}\n\nfunction toneOf(isRinging: boolean) {\n  if (isRinging) {\n    return 'bg-primary/10';\n  }\n  return 'text-muted-foreground';\n}\n\nexport default function TagsInput03() {\n  const [words, setWords] = useState(['garage', 'water']);\n  const [hasBoard, setHasBoard] = useState(false);\n  const notices = NOTICES.map((notice) => {\n    const alert = alertOf(words, notice, hasBoard);\n    return { ...notice, alert };\n  });\n  const ringingCount = notices.filter((notice) => notice.alert).length;\n\n  return (\n    <section aria-label='Building alerts' className={CARD}>\n      <div className='flex min-w-0 flex-col gap-4'>\n        <div>\n          <h3 className='text-sm font-medium'>Ring only when it matters</h3>\n          <p className='text-muted-foreground text-xs text-pretty'>\n            Your phone rings when a notice contains one of these words.\n          </p>\n        </div>\n        <TagsInput\n          label='Words to watch'\n          placeholder='Add a word'\n          max={6}\n          value={words}\n          validate={problemOf}\n          onValueChange={setWords}\n        />\n        <label className='flex items-center justify-between gap-3 text-[13px]'>\n          Always ring for the board\n          <Switch checked={hasBoard} onCheckedChange={setHasBoard} />\n        </label>\n        <p\n          aria-live='polite'\n          className='text-muted-foreground text-xs tabular-nums'\n        >\n          {`${ringingCount} of the last ${NOTICES.length} notices would have rung.`}\n        </p>\n      </div>\n      <ul aria-label='Last notices' className='flex min-w-0 flex-col gap-1.5'>\n        {notices.map(({ from, text, alert }) => (\n          <li key={text} className={cn(NOTICE, toneOf(alert !== ''))}>\n            <span className='text-muted-foreground flex justify-between gap-2 text-xs'>\n              {from}\n              <span className='text-primary-ink truncate'>{alert}</span>\n            </span>\n            <span className='text-pretty'>{text}</span>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "tags-input"
+  ],
+  "type": "registry:component"
+}

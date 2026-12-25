@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-05",
+  "title": "Avatar only",
+  "description": "A round button for a page header, with the details inside the menu.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-05.tsx",
+      "content": "'use client';\n\nimport {\n  BellIcon,\n  CircleUserRoundIcon,\n  KeyboardIcon,\n  LogOutIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\n\nimport { notice } from './_parts/face';\n\nconst BAR =\n  'bg-card hairline-ring ring-border flex h-12 w-full min-w-0 max-w-sm items-center gap-1.5 rounded-xl pr-2.5 pl-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst AVATAR_BUTTON =\n  'focus-visible:ring-ring/25 data-popup-open:ring-foreground/10 ml-1 flex rounded-full outline-none transition-[box-shadow,scale] duration-150 ease-(--ease-out-strong) focus-visible:ring-[3px] active:scale-[0.97] data-popup-open:ring-[3px] motion-reduce:active:scale-100';\n\nconst HEAD = 'flex items-center gap-2.5 px-2 py-2';\n\nexport default function UserMenu05() {\n  return (\n    <div className={BAR}>\n      <p className='min-w-0 flex-1 truncate text-sm font-medium'>Orders</p>\n      <Button\n        variant='ghost'\n        size='icon'\n        className='text-muted-foreground'\n        aria-label='Notifications'\n        onClick={notice('Your notifications would open here')}\n      >\n        <BellIcon />\n      </Button>\n      <DropdownMenu>\n        <DropdownMenuTrigger\n          className={AVATAR_BUTTON}\n          aria-label='Account of Rosa Lind'\n        >\n          <Avatar seed='Rosa Lind' className='size-7' />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align='end' className='w-60'>\n          <div className={HEAD}>\n            <Avatar seed='Rosa Lind' className='size-9' />\n            <div className='min-w-0'>\n              <p className='truncate text-[13px] font-medium'>Rosa Lind</p>\n              <p className='text-muted-foreground truncate text-xs'>\n                rosa@halden.example\n              </p>\n            </div>\n          </div>\n          <DropdownMenuItem onClick={notice('Your account would open here')}>\n            <CircleUserRoundIcon />\n            Manage account\n          </DropdownMenuItem>\n          <DropdownMenuItem\n            onClick={notice('The keyboard guide would open here')}\n          >\n            <KeyboardIcon />\n            Keyboard shortcuts\n          </DropdownMenuItem>\n          <DropdownMenuSeparator />\n          <DropdownMenuItem onClick={notice('You would be signed out here')}>\n            <LogOutIcon />\n            Sign out\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-05.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

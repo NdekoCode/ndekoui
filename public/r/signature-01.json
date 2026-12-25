@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signature-01",
+  "title": "Draw a signature",
+  "description": "Three pen weights, undo and clear, then the drawing saved or downloaded as SVG.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/segments.json",
+    "https://ui.ndekocode.dev/r/signature-pad.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/signature/signature-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  CheckIcon,\n  DownloadIcon,\n  PencilIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Segments, type Segment } from '@/registry/ndeko/ui/segments';\nimport {\n  SignatureInk,\n  SignaturePad,\n  signatureSvg,\n  type Stroke,\n} from '@/registry/ndeko/ui/signature-pad';\n\nimport { CARD, ENTER, isSigned } from './_parts/ink';\n\nconst FILE_INK = '#111827';\n\ntype Pen = 'fine' | 'medium' | 'bold';\n\nconst PEN_WEIGHTS: Record<Pen, number> = { fine: 5, medium: 8, bold: 13 };\n\nconst PENS: Segment<Pen>[] = [\n  { value: 'fine', label: 'Fine' },\n  { value: 'medium', label: 'Medium' },\n  { value: 'bold', label: 'Bold' },\n];\n\nfunction fileAddressOf(strokes: Stroke[]) {\n  const svg = signatureSvg(strokes, FILE_INK);\n  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;\n}\n\nfunction problemOf(strokes: Stroke[]) {\n  if (strokes.length === 0) {\n    return 'Draw your signature first';\n  }\n  return 'This is only a dot. Draw your full signature';\n}\n\nexport default function Signature01() {\n  const [strokes, setStrokes] = useState<Stroke[]>([]);\n  const [pen, setPen] = useState<Pen>('medium');\n  const [isSaved, setIsSaved] = useState(false);\n  const [problem, setProblem] = useState('');\n  const weight = PEN_WEIGHTS[pen];\n\n  function save() {\n    if (isSigned(strokes)) {\n      setIsSaved(true);\n      return;\n    }\n    setProblem(problemOf(strokes));\n  }\n\n  function changeStrokes(next: Stroke[]) {\n    setStrokes(next);\n    setProblem('');\n  }\n\n  return (\n    <section\n      aria-label='Your signature'\n      className={cn(CARD, 'flex w-full max-w-md flex-col gap-4 p-4')}\n    >\n      {isSaved ? (\n        <div key='saved' className={cn(ENTER, 'flex flex-col gap-4')}>\n          <div\n            role='status'\n            className='flex items-center gap-2 text-sm font-medium'\n          >\n            <span className='bg-success/10 text-success-foreground flex size-5 items-center justify-center rounded-full'>\n              <CheckIcon className='size-3' />\n            </span>\n            Signature saved\n          </div>\n          <div className='bg-foreground/[0.03] rounded-lg p-4'>\n            <SignatureInk strokes={strokes} weight={weight} />\n          </div>\n          <div className='flex flex-wrap justify-end gap-2'>\n            <Button variant='ghost' onClick={() => setIsSaved(false)}>\n              <PencilIcon />\n              Change it\n            </Button>\n            <Button\n              variant='outline'\n              nativeButton={false}\n              render={\n                <a href={fileAddressOf(strokes)} download='signature.svg' />\n              }\n            >\n              <DownloadIcon />\n              Download SVG\n            </Button>\n          </div>\n        </div>\n      ) : (\n        <div key='pad' className={cn(ENTER, 'flex flex-col gap-4')}>\n          <div className='flex items-center justify-between gap-3'>\n            <h3 className='text-sm font-medium'>Your signature</h3>\n            <Segments\n              label='Pen'\n              value={pen}\n              segments={PENS}\n              onValueChange={setPen}\n            />\n          </div>\n          <SignaturePad\n            strokes={strokes}\n            weight={weight}\n            invalid={problem !== ''}\n            onStrokesChange={changeStrokes}\n          />\n          <div className='flex items-center justify-between gap-3'>\n            <p role='alert' className='text-destructive-ink text-xs'>\n              {problem}\n            </p>\n            <Button onClick={save}>Save signature</Button>\n          </div>\n        </div>\n      )}\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/signature/signature-01.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/signature/_parts/ink.ts",
+      "content": "import type { Stroke } from '@/registry/ndeko/ui/signature-pad';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,translate] duration-200 ease-(--ease-out-strong) starting:translate-y-1 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:translate-y-0';\n\nconst FEWEST_POINTS = 8;\n\nexport function isSigned(strokes: Stroke[]) {\n  return strokes.flat().length >= FEWEST_POINTS;\n}\n",
+      "type": "registry:component",
+      "target": "components/signature/_parts/ink.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "signature"
+  ],
+  "type": "registry:component"
+}

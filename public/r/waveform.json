@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waveform",
+  "title": "Waveform",
+  "description": "Bars drawn from samples, filled as the sound plays, to press or drag to seek.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/media-scrubber.json",
+    "https://ui.ndekocode.dev/r/speech-envelope.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/waveform.tsx",
+      "content": "'use client';\n\nimport { noiseAt } from '@/registry/ndeko/lib/speech-envelope';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { shareOf, useSeekSlider } from '@/registry/ndeko/ui/media-scrubber';\n\nconst FLOOR = 0.12;\n\nconst PHRASE_BARS = 7;\n\nconst WAVE =\n  'group/waveform text-primary focus-visible:ring-ring/25 flex h-10 w-full cursor-pointer touch-none items-center justify-between gap-px rounded-md outline-none select-none focus-visible:ring-[3px] sm:gap-0.5';\n\nconst BAR =\n  'max-w-1 min-w-px flex-1 rounded-full bg-current transition-opacity duration-150 motion-reduce:transition-none';\n\nconst PLAYED_BAR = 'opacity-100';\n\nconst HOVERED_BAR = 'opacity-50';\n\nconst WAITING_BAR = 'opacity-25';\n\nfunction sampleAt(index: number, seed: number) {\n  const phraseIndex = Math.floor(index / PHRASE_BARS);\n  const phrase = noiseAt(phraseIndex, seed + 1);\n  const grain = noiseAt(index, seed);\n  const shape = 0.35 + phrase * 0.65;\n  const level = (0.3 + grain * 0.7) * shape;\n  return Math.max(FLOOR, level);\n}\n\n// NOTE: drawn levels between 0 and 1 for a sound that was not analysed: the same seed always gives the same wave.\nfunction sketchedSamples(count: number, seed: number) {\n  return Array.from({ length: count }, (_, index) => sampleAt(index, seed));\n}\n\nfunction barStyleOf(sample: number) {\n  const level = Math.min(1, Math.max(FLOOR, sample));\n  const percent = level * 100;\n  return { height: `${percent}%` };\n}\n\nfunction barToneOf(index: number, played: number, hovered: number) {\n  if (index < played) {\n    return PLAYED_BAR;\n  }\n  if (index < hovered) {\n    return HOVERED_BAR;\n  }\n  return WAITING_BAR;\n}\n\ntype WaveformProps = {\n  samples: readonly number[];\n  // NOTE: every time is in milliseconds.\n  position: number;\n  duration: number;\n  onSeek: (target: number) => void;\n  label?: string;\n  className?: string;\n};\n\nfunction Waveform({\n  samples,\n  position,\n  duration,\n  onSeek,\n  label = 'Seek',\n  className,\n}: WaveformProps) {\n  const { hoveredShare = 0, sliderProps } = useSeekSlider({\n    position,\n    duration,\n    label,\n    onSeek,\n  });\n  const count = samples.length;\n  const share = shareOf(position, duration);\n  const played = Math.round(share * count);\n  const hovered = Math.round(hoveredShare * count);\n\n  return (\n    <div data-slot='waveform' className={cn(WAVE, className)} {...sliderProps}>\n      {samples.map((sample, index) => (\n        <span\n          key={index}\n          className={cn(BAR, barToneOf(index, played, hovered))}\n          style={barStyleOf(sample)}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport { sketchedSamples, Waveform, type WaveformProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

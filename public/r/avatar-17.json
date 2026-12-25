@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "registry/ndeko/components/avatar/avatar-17.tsx",
-      "content": "import { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst MEMBERS = [\n  { name: 'Jordan Hayes' },\n  { name: 'Anna Novak' },\n  { name: 'Lina Haddad' },\n  { name: 'Ama Mensah' },\n];\n\nexport default function Avatar17() {\n  return (\n    <div className='flex -space-x-[0.9rem]'>\n      {MEMBERS.map((member) => (\n        <Avatar\n          key={member.name}\n          className='ring-card size-12 ring-2'\n          seed={member.name}\n          role='img'\n          aria-label={member.name}\n        />\n      ))}\n    </div>\n  );\n}\n",
+      "content": "import { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst MEMBERS = [\n  { name: 'Jordan Hayes' },\n  { name: 'Anna Novak' },\n  { name: 'Lina Haddad' },\n  { name: 'Ama Mensah' },\n];\n\n/** The stack draws four faces; past them, one chip counts the others. */\nconst VISIBLE = 4;\n\nexport default function Avatar17() {\n  const hidden = MEMBERS.length - VISIBLE;\n  return (\n    <div className='flex -space-x-[0.9rem] [&>*:nth-child(n+5):not(:last-child)]:hidden'>\n      {MEMBERS.map((member) => (\n        <Avatar\n          key={member.name}\n          className='ring-card size-12 ring-2'\n          seed={member.name}\n          role='img'\n          aria-label={member.name}\n        />\n      ))}\n      {hidden > 0 && (\n        <Avatar\n          className='ring-card h-12 w-auto min-w-12 px-1 text-sm ring-2'\n          role='img'\n          aria-label={`${hidden} more members`}\n        >\n          +{hidden}\n        </Avatar>\n      )}\n    </div>\n  );\n}\n",
       "type": "registry:component"
     }
   ],

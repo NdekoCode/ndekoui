@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-07",
+  "title": "Usage and upgrade",
+  "description": "What the plan has used this month, with the upgrade next to it.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/badge.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/progress.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-07.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { toast } from 'sonner';\n\nimport {\n  ChevronsUpDownIcon,\n  LogOutIcon,\n  ReceiptIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Badge } from '@/registry/ndeko/ui/badge';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\nimport { Progress, ProgressLabel } from '@/registry/ndeko/ui/progress';\n\nimport {\n  FACE_CHEVRON,\n  FACE_TRIGGER,\n  Face,\n  FaceStage,\n  notice,\n} from './_parts/face';\n\ntype Meter = {\n  label: string;\n  used: number;\n  limit: number;\n};\n\ntype Plan = {\n  label: string;\n  advice: string;\n  meters: Meter[];\n};\n\nconst STARTER: Plan = {\n  label: 'Starter plan',\n  advice: '8 parcels left this month. Illustrative numbers.',\n  meters: [\n    { label: 'Parcels', used: 92, limit: 100 },\n    { label: 'Seats', used: 2, limit: 3 },\n  ],\n};\n\nconst TEAM: Plan = {\n  label: 'Team plan',\n  advice: 'Plenty of room this month. Illustrative numbers.',\n  meters: [\n    { label: 'Parcels', used: 92, limit: 1000 },\n    { label: 'Seats', used: 2, limit: 20 },\n  ],\n};\n\nconst CARD = 'bg-foreground/[0.03] flex flex-col gap-3 rounded-lg p-3';\n\nconst ROW =\n  'hover:bg-foreground/5 focus-visible:ring-ring/25 flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] [&_svg]:text-muted-foreground [&_svg]:size-4';\n\ntype MeterRowProps = {\n  meter: Meter;\n};\n\nfunction MeterRow({ meter }: MeterRowProps) {\n  return (\n    <Progress value={meter.used} max={meter.limit}>\n      <div className='flex w-full items-center justify-between gap-2'>\n        <ProgressLabel className='text-xs'>{meter.label}</ProgressLabel>\n        <span className='text-muted-foreground text-xs tabular-nums'>\n          {meter.used} of {meter.limit}\n        </span>\n      </div>\n    </Progress>\n  );\n}\n\nexport default function UserMenu07() {\n  const [plan, setPlan] = useState(STARTER);\n  const isStarter = plan === STARTER;\n\n  function upgrade() {\n    setPlan(TEAM);\n    toast.success('You are now on the Team plan');\n  }\n\n  return (\n    <FaceStage>\n      <Popover>\n        <PopoverTrigger className={FACE_TRIGGER}>\n          <Face name='Tove Amsel' hint={plan.label} />\n          <ChevronsUpDownIcon className={FACE_CHEVRON} />\n        </PopoverTrigger>\n        <PopoverContent\n          align='start'\n          className='flex w-68 flex-col gap-1 p-1.5'\n        >\n          <div className={CARD}>\n            <div className='flex items-center justify-between gap-2'>\n              <PopoverTitle className='text-[13px] font-medium'>\n                Usage\n              </PopoverTitle>\n              <Badge variant='secondary'>{plan.label}</Badge>\n            </div>\n            {plan.meters.map((meter) => (\n              <MeterRow key={meter.label} meter={meter} />\n            ))}\n            <PopoverDescription className='text-xs'>\n              {plan.advice}\n            </PopoverDescription>\n            {isStarter && (\n              <Button className='w-full' onClick={upgrade}>\n                Upgrade to Team\n              </Button>\n            )}\n            {!isStarter && (\n              <Button\n                variant='outline'\n                className='w-full'\n                onClick={() => setPlan(STARTER)}\n              >\n                Go back to Starter\n              </Button>\n            )}\n          </div>\n          <button\n            type='button'\n            className={ROW}\n            onClick={notice('Your invoices would open here')}\n          >\n            <ReceiptIcon />\n            Invoices\n          </button>\n          <button\n            type='button'\n            className={ROW}\n            onClick={notice('You would be signed out here')}\n          >\n            <LogOutIcon />\n            Sign out\n          </button>\n        </PopoverContent>\n      </Popover>\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-07.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

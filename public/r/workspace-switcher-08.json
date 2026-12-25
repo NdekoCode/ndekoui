@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher-08",
+  "title": "Breadcrumb of menus",
+  "description": "Organisation, project and branch in one line, each part a menu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/workspace-switcher/workspace-switcher-08.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ChevronsUpDownIcon, GitBranchIcon } from '@/registry/ndeko/lib/icons';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\n\ntype Project = {\n  name: string;\n  branches: string[];\n};\n\ntype Team = {\n  name: string;\n  projects: Project[];\n};\n\nconst TEAMS: Team[] = [\n  {\n    name: 'Halden',\n    projects: [\n      { name: 'Online store', branches: ['main', 'price-tags', 'summer-sale'] },\n      { name: 'Warehouse app', branches: ['main', 'label-printer'] },\n    ],\n  },\n  {\n    name: 'Harbor Freight Co',\n    projects: [\n      { name: 'Parcel tracking', branches: ['main', 'map-view'] },\n      { name: 'Driver app', branches: ['main'] },\n    ],\n  },\n];\n\nconst BAR =\n  'bg-card hairline-ring ring-border flex w-full min-w-0 max-w-lg flex-wrap items-center gap-x-0.5 gap-y-1 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst CRUMB =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-8 min-w-0 max-w-44 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nconst SLASH = 'text-muted-foreground/60 text-sm select-none';\n\nfunction namedIn<Item extends { name: string }>(items: Item[], name: string) {\n  const found = items.find((item) => item.name === name);\n  return found ?? items[0];\n}\n\nfunction namesOf(items: { name: string }[]) {\n  return items.map((item) => item.name);\n}\n\ntype CrumbProps = {\n  label: string;\n  value: string;\n  options: string[];\n  onChoose: (name: string) => void;\n  children?: React.ReactNode;\n};\n\nfunction Crumb({ label, value, options, onChoose, children }: CrumbProps) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger className={CRUMB} aria-label={`${label}, ${value}`}>\n        {children}\n        <span className='truncate'>{value}</span>\n        <ChevronsUpDownIcon className='text-muted-foreground size-3 shrink-0' />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent className='w-56'>\n        <DropdownMenuLabel>{label}</DropdownMenuLabel>\n        <DropdownMenuRadioGroup\n          value={value}\n          onValueChange={(next: string) => onChoose(next)}\n        >\n          {options.map((option) => (\n            <DropdownMenuRadioItem key={option} value={option} closeOnClick>\n              {option}\n            </DropdownMenuRadioItem>\n          ))}\n        </DropdownMenuRadioGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport default function WorkspaceSwitcher08() {\n  const [teamName, setTeamName] = useState('Halden');\n  const [projectName, setProjectName] = useState('Online store');\n  const [branch, setBranch] = useState('price-tags');\n  const team = namedIn(TEAMS, teamName);\n  const project = namedIn(team.projects, projectName);\n\n  function openProject(next: Project) {\n    setProjectName(next.name);\n    setBranch(next.branches[0]);\n  }\n\n  function openTeam(name: string) {\n    const next = namedIn(TEAMS, name);\n    setTeamName(name);\n    openProject(next.projects[0]);\n  }\n\n  return (\n    <nav aria-label='Where you are' className={BAR}>\n      <Crumb\n        label='Organisation'\n        value={team.name}\n        options={namesOf(TEAMS)}\n        onChoose={openTeam}\n      >\n        <CompanyMark\n          seed={team.name}\n          size='sm'\n          className='size-4.5 rounded-[5px]'\n        />\n      </Crumb>\n      <span aria-hidden='true' className={SLASH}>\n        /\n      </span>\n      <Crumb\n        label='Project'\n        value={project.name}\n        options={namesOf(team.projects)}\n        onChoose={(name) => openProject(namedIn(team.projects, name))}\n      />\n      <span aria-hidden='true' className={SLASH}>\n        /\n      </span>\n      <Crumb\n        label='Branch'\n        value={branch}\n        options={project.branches}\n        onChoose={setBranch}\n      >\n        <GitBranchIcon className='text-muted-foreground size-3.5 shrink-0' />\n      </Crumb>\n      <LiveRegion message={`${team.name}, ${project.name}, branch ${branch}`} />\n    </nav>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "workspace-switcher"
+  ],
+  "type": "registry:component"
+}

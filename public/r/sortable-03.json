@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-03",
+  "title": "On-call order",
+  "description": "Who is called first at night, with a save step before it applies.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/badge.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/sortable.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/sortable/sortable-03.tsx",
+      "content": "'use client';\n\nimport { useEffect, useState } from 'react';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport { Badge } from '@/registry/ndeko/ui/badge';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Sortable } from '@/registry/ndeko/ui/sortable';\n\nconst CARD =\n  'bg-card hairline-ring ring-border flex w-full min-w-0 max-w-md flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst ITEM = 'bg-background shadow-none';\n\nconst SAVE_MS = 900;\n\nconst COVERED = 2;\n\nconst ROLES = ['Called first', 'After 10 min', 'After 20 min', 'After 30 min'];\n\nconst RESPONDERS = [\n  {\n    name: 'Halima Doru',\n    detail: 'Answers within 5 minutes',\n  },\n  {\n    name: 'Bram Ostrow',\n    detail: 'Answers within 15 minutes',\n  },\n  {\n    name: 'Yuna Castell',\n    detail: 'Off on Thursday',\n  },\n  {\n    name: 'Pieter Lomax',\n    detail: 'Manager, last resort',\n  },\n];\n\ntype Responder = (typeof RESPONDERS)[number];\n\ntype SaveState = 'idle' | 'saving' | 'saved';\n\nfunction roleToneOf(rank: number) {\n  if (rank < COVERED) {\n    return 'info';\n  }\n  return 'secondary';\n}\n\nfunction statusOf(state: SaveState, isChanged: boolean) {\n  if (state === 'saving') {\n    return 'Saving the new order';\n  }\n  if (isChanged) {\n    return 'The new order is not saved yet.';\n  }\n  if (state === 'saved') {\n    return 'Saved, it applies to the next call.';\n  }\n  return 'This order applies to tonight.';\n}\n\nfunction saveLabelOf(isSaving: boolean) {\n  if (isSaving) {\n    return 'Saving';\n  }\n  return 'Save the order';\n}\n\ntype ResponderRowProps = { responder: Responder; rank: number };\n\nfunction ResponderRow({ responder, rank }: ResponderRowProps) {\n  return (\n    <div className='flex items-center gap-3 p-2.5'>\n      <span className='text-muted-foreground w-4 text-center text-xs tabular-nums'>\n        {rank + 1}\n      </span>\n      <Avatar seed={responder.name} className='size-8 shrink-0' />\n      <div className='min-w-0 flex-1'>\n        <p className='truncate text-[13px] font-medium'>{responder.name}</p>\n        <p className='text-muted-foreground truncate text-xs'>\n          {responder.detail}\n        </p>\n      </div>\n      <Badge variant={roleToneOf(rank)}>{ROLES[rank]}</Badge>\n    </div>\n  );\n}\n\nexport default function Sortable03() {\n  const [order, setOrder] = useState(RESPONDERS);\n  const [saved, setSaved] = useState(RESPONDERS);\n  const [state, setState] = useState<SaveState>('idle');\n  const isChanged = order.some((responder, rank) => responder !== saved[rank]);\n  const isSaving = state === 'saving';\n  const isStill = !isChanged || isSaving;\n\n  useEffect(() => {\n    if (!isSaving) {\n      return;\n    }\n    const timer = setTimeout(() => {\n      setSaved(order);\n      setState('saved');\n    }, SAVE_MS);\n    return () => clearTimeout(timer);\n  }, [isSaving, order]);\n\n  return (\n    <section aria-label='Night calls' className={CARD}>\n      <div>\n        <h3 className='text-sm font-medium'>Who is called at night</h3>\n        <p className='text-muted-foreground text-xs'>\n          From the first person to the last, until somebody answers.\n        </p>\n      </div>\n      <Sortable\n        items={order}\n        aria-label='People to call, in order'\n        itemClassName={ITEM}\n        onReorder={setOrder}\n        getKey={(responder) => responder.name}\n        getLabel={(responder) => responder.name}\n        renderItem={(responder) => (\n          <ResponderRow responder={responder} rank={order.indexOf(responder)} />\n        )}\n      />\n      <div className='flex flex-wrap items-center gap-2'>\n        <p\n          aria-live='polite'\n          className='text-muted-foreground min-w-40 flex-1 text-xs'\n        >\n          {statusOf(state, isChanged)}\n        </p>\n        <Button\n          variant='ghost'\n          disabled={isStill}\n          onClick={() => setOrder(saved)}\n        >\n          Discard\n        </Button>\n        <Button disabled={isStill} onClick={() => setState('saving')}>\n          {saveLabelOf(isSaving)}\n        </Button>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "sortable"
+  ],
+  "type": "registry:component"
+}

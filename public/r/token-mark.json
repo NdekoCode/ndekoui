@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-mark",
+  "title": "Token mark",
+  "description": "A round mark drawn from a seed, the same for the same token, with an optional network badge.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/seeded.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/token-mark.tsx",
+      "content": "import { hashOf, pickedFrom } from '@/registry/ndeko/lib/seeded';\nimport { cn } from '@/registry/ndeko/lib/utils';\n\nconst MARK = 'relative inline-flex shrink-0';\n\nconst DISC = 'size-full rounded-full';\n\nconst BADGE = 'ring-card absolute -right-1 -bottom-1 rounded-full ring-2';\n\nconst GLYPHS = [\n  'M10 21 16 9l6 12M12.4 17h7.2',\n  'M9 13h14M9 19h14M16 9v14',\n  'M10 10h12v12H10zM16 10v12',\n  'M16 8a8 8 0 1 0 8 8M16 12v4h8',\n  'M9 21V11l7 6 7-6v10',\n  'M16 8l8 8-8 8-8-8zM16 13v6',\n  'M10 22c0-7 5-12 12-12M10 10c7 0 12 5 12 12',\n  'M8 16h4l3-6 3 12 2-6h4',\n];\n\nconst GLYPH_SHIFT = 9;\n\nexport type TokenMarkSize = 'xs' | 'sm' | 'md' | 'lg';\n\nconst SIZE_CLASS: Record<TokenMarkSize, string> = {\n  xs: 'size-4',\n  sm: 'size-6',\n  md: 'size-8',\n  lg: 'size-11',\n};\n\nconst BADGE_CLASS: Record<TokenMarkSize, string> = {\n  xs: 'size-2',\n  sm: 'size-3',\n  md: 'size-3.5',\n  lg: 'size-5',\n};\n\nfunction roleOf(isNamed: boolean) {\n  if (isNamed) {\n    return 'img';\n  }\n  return undefined;\n}\n\ntype DiscProps = {\n  seed: string;\n  className: string;\n};\n\nfunction Disc({ seed, className }: DiscProps) {\n  const hash = hashOf(seed);\n  const hue = hash % 360;\n  const glyph = pickedFrom(GLYPHS, hash, GLYPH_SHIFT);\n\n  return (\n    <svg viewBox='0 0 32 32' aria-hidden='true' className={className}>\n      <circle cx='16' cy='16' r='16' fill={`oklch(0.56 0.14 ${hue})`} />\n      <path\n        d={glyph}\n        fill='none'\n        stroke='white'\n        strokeWidth='2.25'\n        strokeLinecap='round'\n        strokeLinejoin='round'\n      />\n    </svg>\n  );\n}\n\nexport type TokenMarkProps = {\n  /** The name or symbol of the token. The same text gives the same mark everywhere. */\n  seed: string;\n  /** The seed of a second, smaller mark in the corner, such as the network of the token. */\n  badge?: string;\n  size?: TokenMarkSize;\n  /** The accessible name. Without it the mark is decorative. */\n  title?: string;\n  className?: string;\n};\n\nexport function TokenMark({\n  seed,\n  badge,\n  size = 'md',\n  title,\n  className,\n}: TokenMarkProps) {\n  const isNamed = title !== undefined;\n  const hasBadge = badge !== undefined;\n\n  return (\n    <span\n      data-slot='token-mark'\n      role={roleOf(isNamed)}\n      aria-label={title}\n      aria-hidden={!isNamed}\n      className={cn(MARK, SIZE_CLASS[size], className)}\n    >\n      <Disc seed={seed} className={DISC} />\n      {hasBadge && (\n        <Disc seed={badge} className={cn(BADGE, BADGE_CLASS[size])} />\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-03",
+  "title": "Reading shelf",
+  "description": "Books with half marks and a filter on the best ones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/empty-state.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/mesh-tile.json",
+    "https://ui.ndekocode.dev/r/rating.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/words.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/rating/rating-03.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { BookOpenIcon } from '@/registry/ndeko/lib/icons';\nimport { countOf } from '@/registry/ndeko/lib/words';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { EmptyState } from '@/registry/ndeko/ui/empty-state';\nimport { MeshTile } from '@/registry/ndeko/ui/mesh-tile';\nimport { Rating, ratingTextOf } from '@/registry/ndeko/ui/rating';\n\nconst FRAME =\n  'bg-background hairline-ring ring-border flex w-full min-w-0 max-w-lg flex-col gap-1 rounded-2xl p-1';\n\nconst SHELF =\n  'bg-card hairline-ring ring-border flex min-h-72 flex-col rounded-xl p-2 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\ntype Book = {\n  title: string;\n  author: string;\n  mine: number;\n};\n\nconst FIRST_BOOKS: Book[] = [\n  { title: 'The Weir Keeper', author: 'Odile Brannt', mine: 4.5 },\n  { title: 'A Field of Lamps', author: 'Tomas Rehn', mine: 3 },\n  { title: 'Winter Ledger', author: 'Nadia Cole', mine: 5 },\n  { title: 'Small Machines', author: 'Ivo Sandler', mine: 0 },\n  { title: 'The Ferry Year', author: 'Lena Quist', mine: 2.5 },\n];\n\nfunction ranked(books: Book[], least: number) {\n  const kept = books.filter((book) => book.mine >= least);\n  return kept.sort((first, second) => second.mine - first.mine);\n}\n\nfunction filterTextOf(least: number, count: number) {\n  const books = countOf(count, 'book');\n  if (least === 0) {\n    return `${books}, any rating`;\n  }\n  const stars = ratingTextOf(least, 5);\n  return `${books} at ${stars} or more`;\n}\n\nfunction withMine(books: Book[], title: string, mine: number) {\n  return books.map((book) => {\n    if (book.title === title) {\n      return { ...book, mine };\n    }\n    return book;\n  });\n}\n\nexport default function Rating03() {\n  const [books, setBooks] = useState(FIRST_BOOKS);\n  const [least, setLeast] = useState(0);\n  const shown = ranked(books, least);\n  const isEmpty = shown.length === 0;\n\n  return (\n    <section aria-label='Reading shelf' className={FRAME}>\n      <div className='flex flex-wrap items-center justify-between gap-2 px-3 py-2'>\n        <p aria-live='polite' className='text-[13px] tabular-nums'>\n          {filterTextOf(least, shown.length)}\n        </p>\n        <div className='flex items-center gap-2'>\n          <span className='text-muted-foreground text-xs'>At least</span>\n          <Rating\n            label='Lowest rating shown'\n            size='sm'\n            value={least}\n            onValueChange={setLeast}\n          />\n        </div>\n      </div>\n      <div className={SHELF}>\n        {isEmpty && (\n          <EmptyState\n            title='No book is rated that high'\n            description='Lower the filter, or rate a book again.'\n            icon={<BookOpenIcon />}\n          >\n            <Button variant='outline' onClick={() => setLeast(0)}>\n              Show every book\n            </Button>\n          </EmptyState>\n        )}\n        <ul>\n          {shown.map((book) => (\n            <li\n              key={book.title}\n              className='flex items-center gap-3 rounded-lg p-2 transition-opacity duration-150 starting:opacity-0'\n            >\n              <MeshTile\n                seed={book.title}\n                className='h-12 w-9 shrink-0 rounded-sm'\n              />\n              <div className='min-w-0 flex-1'>\n                <p className='truncate text-[13px] font-medium'>{book.title}</p>\n                <p className='text-muted-foreground truncate text-xs'>\n                  {book.author}\n                </p>\n              </div>\n              <div className='flex flex-col items-end gap-0.5'>\n                <Rating\n                  label={`Your rating of ${book.title}`}\n                  step='half'\n                  size='sm'\n                  value={book.mine}\n                  onValueChange={(next) =>\n                    setBooks(withMine(books, book.title, next))\n                  }\n                />\n                <span className='text-muted-foreground text-xs tabular-nums'>\n                  {ratingTextOf(book.mine, 5)}\n                </span>\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "rating"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-11",
+  "title": "Mobile sheet",
+  "description": "On a phone the avatar opens a sheet with large rows.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/inline-sheet.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-11.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState } from 'react';\nimport { toast } from 'sonner';\n\nimport {\n  BellIcon,\n  CreditCardIcon,\n  LogOutIcon,\n  UserIcon,\n  type Icon,\n} from '@/registry/ndeko/lib/icons';\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport { InlineSheet } from '@/registry/ndeko/ui/inline-sheet';\n\ntype Row = {\n  label: string;\n  icon: Icon;\n  done: string;\n};\n\nconst ROWS: Row[] = [\n  { label: 'Profile', icon: UserIcon, done: 'Your profile would open here' },\n  {\n    label: 'Notifications',\n    icon: BellIcon,\n    done: 'Your notifications would open here',\n  },\n  { label: 'Billing', icon: CreditCardIcon, done: 'Billing would open here' },\n  {\n    label: 'Sign out',\n    icon: LogOutIcon,\n    done: 'You would be signed out here',\n  },\n];\n\nconst PHONE =\n  'bg-background hairline-ring ring-border relative flex h-[30rem] w-full min-w-0 max-w-xs flex-col overflow-hidden rounded-2xl';\n\nconst AVATAR_BUTTON =\n  'focus-visible:ring-ring/25 relative flex rounded-full outline-none transition-[box-shadow,scale] duration-150 ease-(--ease-out-strong) after:absolute after:-inset-1.5 focus-visible:ring-[3px] active:scale-[0.97] motion-reduce:active:scale-100';\n\nconst SHEET_ROW =\n  'active:bg-foreground/5 hover:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm outline-none transition-colors duration-150 focus-visible:ring-[3px] [&_svg]:text-muted-foreground [&_svg]:size-4.5';\n\nconst PARCEL =\n  'bg-card hairline-ring ring-border flex items-center justify-between gap-3 rounded-xl px-3.5 py-3';\n\nconst PARCELS = [\n  { name: 'Harbor Freight Co', state: 'Out for delivery' },\n  { name: 'Pine and Oak', state: 'Delivered at 9:12' },\n  { name: 'Kestrel Studio', state: 'Waiting for pickup' },\n];\n\nconst SHEET_NAME = 'user-menu-11';\n\nconst CLOSER = '[data-sheet-close=\"user-menu-11\"]';\n\nconst OPENER = '[data-user-opener]';\n\nexport default function UserMenu11() {\n  const phoneRef = useRef<HTMLDivElement>(null);\n  const focusFrame = useRef(0);\n  const [isOpen, setIsOpen] = useState(false);\n\n  useEffect(() => () => cancelAnimationFrame(focusFrame.current), []);\n\n  // NOTE: the part that takes the focus is inert until the next frame.\n  function focusLater(selector: string) {\n    cancelAnimationFrame(focusFrame.current);\n    focusFrame.current = requestAnimationFrame(() => {\n      const target = phoneRef.current?.querySelector<HTMLElement>(selector);\n      target?.focus();\n    });\n  }\n\n  function open() {\n    setIsOpen(true);\n    focusLater(CLOSER);\n  }\n\n  function close() {\n    setIsOpen(false);\n    focusLater(OPENER);\n  }\n\n  function choose(row: Row) {\n    toast(row.done);\n    close();\n  }\n\n  return (\n    <div ref={phoneRef} className={PHONE}>\n      <div inert={isOpen} className='flex flex-1 flex-col gap-3 p-4'>\n        <div className='flex items-center justify-between gap-3'>\n          <h2 className='text-lg font-semibold'>Parcels</h2>\n          <button\n            type='button'\n            data-user-opener=''\n            className={AVATAR_BUTTON}\n            aria-label='Account of Ilan Brook'\n            aria-haspopup='dialog'\n            aria-expanded={isOpen}\n            onClick={open}\n          >\n            <Avatar seed='Ilan Brook' className='size-8' />\n          </button>\n        </div>\n        <ul className='flex flex-col gap-2'>\n          {PARCELS.map((parcel) => (\n            <li key={parcel.name} className={PARCEL}>\n              <span className='truncate text-[13px] font-medium'>\n                {parcel.name}\n              </span>\n              <span className='text-muted-foreground shrink-0 text-xs'>\n                {parcel.state}\n              </span>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <InlineSheet\n        side='bottom'\n        isOpen={isOpen}\n        onClose={close}\n        label='Your account'\n        closeLabel='Close your account'\n        closer='grip'\n        name={SHEET_NAME}\n        panelClassName='px-2 pb-2'\n      >\n        <div className='flex items-center gap-3 px-3 pb-3'>\n          <Avatar seed='Ilan Brook' className='size-10' />\n          <div className='min-w-0'>\n            <p className='truncate text-sm font-medium'>Ilan Brook</p>\n            <p className='text-muted-foreground truncate text-xs'>\n              ilan@halden.example\n            </p>\n          </div>\n        </div>\n        {ROWS.map((row) => (\n          <button\n            key={row.label}\n            type='button'\n            className={SHEET_ROW}\n            onClick={() => choose(row)}\n          >\n            <row.icon />\n            {row.label}\n          </button>\n        ))}\n      </InlineSheet>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

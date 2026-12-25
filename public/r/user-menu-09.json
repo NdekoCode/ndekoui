@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-09",
+  "title": "Keyboard shortcuts",
+  "description": "Every action shows its keys, and they work with the menu closed.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/kbd.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-09.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  ChevronsUpDownIcon,\n  LockIcon,\n  SettingsIcon,\n  UserIcon,\n  UserRoundPlusIcon,\n  type Icon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { Kbd, KbdGroup } from '@/registry/ndeko/ui/kbd';\n\nimport { FACE_CHEVRON, FACE_TRIGGER, Face, FaceStage } from './_parts/face';\n\ntype Action = {\n  label: string;\n  icon: Icon;\n  letter: string;\n  done: string;\n};\n\nconst ACTIONS: Action[] = [\n  { label: 'Profile', icon: UserIcon, letter: 'P', done: 'Profile opened' },\n  {\n    label: 'Preferences',\n    icon: SettingsIcon,\n    letter: 'E',\n    done: 'Preferences opened',\n  },\n  {\n    label: 'Invite a colleague',\n    icon: UserRoundPlusIcon,\n    letter: 'I',\n    done: 'Invitation form opened',\n  },\n  {\n    label: 'Lock the screen',\n    icon: LockIcon,\n    letter: 'L',\n    done: 'Screen locked',\n  },\n];\n\nfunction actionFor(key: string) {\n  const letter = key.toUpperCase();\n  return ACTIONS.find((action) => action.letter === letter);\n}\n\nexport default function UserMenu09() {\n  const [isOpen, setIsOpen] = useState(false);\n  const [last, setLast] = useState('Press Shift and a letter');\n\n  function run(action: Action) {\n    setLast(action.done);\n    setIsOpen(false);\n  }\n\n  function followKeys(event: React.KeyboardEvent) {\n    if (!event.shiftKey) {\n      return;\n    }\n    const action = actionFor(event.key);\n    if (!action) {\n      return;\n    }\n    event.preventDefault();\n    event.stopPropagation();\n    run(action);\n  }\n\n  // NOTE: the open menu is a React child of this box, so its keys pass here first, before the menu searches its rows by letter.\n  return (\n    <div\n      className='flex w-full max-w-64 flex-col gap-2'\n      onKeyDownCapture={followKeys}\n    >\n      <FaceStage>\n        <DropdownMenu open={isOpen} onOpenChange={(next) => setIsOpen(next)}>\n          <DropdownMenuTrigger className={FACE_TRIGGER}>\n            <Face name='Mika Sorel' hint='mika@halden.example' />\n            <ChevronsUpDownIcon className={FACE_CHEVRON} />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent className='w-61'>\n            {ACTIONS.map((action) => (\n              <DropdownMenuItem key={action.label} onClick={() => run(action)}>\n                <action.icon />\n                {action.label}\n                <DropdownMenuShortcut>\n                  <KbdGroup>\n                    <Kbd>Shift</Kbd>\n                    <Kbd>{action.letter}</Kbd>\n                  </KbdGroup>\n                </DropdownMenuShortcut>\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </FaceStage>\n      <p role='status' className='text-muted-foreground px-3 text-xs'>\n        {last}\n      </p>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-09.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}
