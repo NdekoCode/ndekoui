@@ -16,8 +16,8 @@ type TagsInputProps = {
   hint?: string;
   max?: number;
   suggestions?: string[];
-  /** Returns the problem to show, or nothing when the tag is fine. */
-  validate?: (tag: string) => string | null | undefined;
+  /** Returns the problem to show, or nothing when the tag is fine. `tags` holds the ones accepted so far. */
+  validate?: (tag: string, tags: string[]) => string | null | undefined;
   disabled?: boolean;
   className?: string;
 };
@@ -112,7 +112,7 @@ function TagsInput({
         continue;
       }
       const ownProblem = problemOf(tags, tag, max);
-      nextProblem = ownProblem ?? validate?.(tag) ?? null;
+      nextProblem = ownProblem ?? validate?.(tag, tags) ?? null;
       if (nextProblem !== null) {
         refused = piece;
         continue;
