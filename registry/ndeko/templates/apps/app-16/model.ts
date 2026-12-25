@@ -231,6 +231,7 @@ export function withUndo(studio: Studio): Studio {
   return {
     ...studio,
     art,
+    tab: shownTabOf(art, studio.tab),
     past: studio.past.slice(0, -1),
     future: [...studio.future, studio.art],
     isTyping: false,
@@ -246,6 +247,7 @@ export function withRedo(studio: Studio): Studio {
   return {
     ...studio,
     art,
+    tab: shownTabOf(art, studio.tab),
     past: [...studio.past, studio.art],
     future: studio.future.slice(0, -1),
     isTyping: false,
