@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-generator-01",
+  "title": "Style and seed",
+  "description": "Any words draw an avatar in six styles, with a shuffle and the way back to the last ones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar-art.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/avatar-generator/avatar-generator-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ShuffleIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  ART_STYLE_LABELS,\n  ART_STYLES,\n  AvatarArt,\n  type ArtOptions,\n  type ArtStyle,\n} from '@/registry/ndeko/ui/avatar-art';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Input } from '@/registry/ndeko/ui/input';\n\nimport { ArtOption, CARD, ENTER } from './_parts/art-option';\n\nconst FIRST_WORDS = [\n  'quiet',\n  'amber',\n  'north',\n  'early',\n  'velvet',\n  'salt',\n  'paper',\n  'tidal',\n  'clever',\n];\n\nconst LAST_WORDS = [\n  'otter',\n  'lantern',\n  'maple',\n  'harbour',\n  'comet',\n  'thistle',\n  'sparrow',\n  'pebble',\n];\n\nconst MOST_RECENT = 6;\n\nconst FALLBACK_SEED = 'nobody';\n\nfunction seedOf(number: number) {\n  const first = FIRST_WORDS[number % FIRST_WORDS.length];\n  const last = LAST_WORDS[(number * 3) % LAST_WORDS.length];\n  return `${first} ${last}`;\n}\n\nfunction artOf(seed: string, style: ArtStyle): ArtOptions {\n  const typed = seed.trim();\n  return { seed: typed || FALLBACK_SEED, style };\n}\n\nfunction remembered(recent: string[], seed: string) {\n  const isBlank = seed.trim() === '';\n  if (isBlank) {\n    return recent;\n  }\n  const others = recent.filter((kept) => kept !== seed);\n  return [seed, ...others].slice(0, MOST_RECENT);\n}\n\nfunction recentTextOf(count: number) {\n  if (count === 0) {\n    return 'The same words always draw the same avatar.';\n  }\n  return 'Before';\n}\n\nexport default function AvatarGenerator01() {\n  const [number, setNumber] = useState(0);\n  const [seed, setSeed] = useState(seedOf(0));\n  const [style, setStyle] = useState<ArtStyle>('critter');\n  const [recent, setRecent] = useState<string[]>([]);\n\n  function shuffle() {\n    const next = number + 1;\n    setRecent(remembered(recent, seed));\n    setNumber(next);\n    setSeed(seedOf(next));\n  }\n\n  return (\n    <section\n      aria-label='Avatar generator'\n      className={cn(CARD, 'flex w-full max-w-sm flex-col gap-5 p-5')}\n    >\n      <div className='bg-foreground/[0.03] flex items-center justify-center rounded-lg py-8'>\n        <div key={`${seed}-${style}`} className={ENTER}>\n          <AvatarArt\n            options={artOf(seed, style)}\n            label={`Avatar of ${seed}`}\n            className='size-28'\n          />\n        </div>\n      </div>\n      <div className='flex gap-2'>\n        <Input\n          className='min-w-0 flex-1'\n          aria-label='Seed'\n          placeholder='Type a name or any words'\n          value={seed}\n          onValueChange={setSeed}\n        />\n        <Button onClick={shuffle}>\n          <ShuffleIcon />\n          Shuffle\n        </Button>\n      </div>\n      <div role='group' aria-label='Style' className='grid grid-cols-3 gap-1'>\n        {ART_STYLES.map((choice) => (\n          <ArtOption\n            key={choice}\n            options={artOf(seed, choice)}\n            label={ART_STYLE_LABELS[choice]}\n            isSelected={style === choice}\n            onPick={() => setStyle(choice)}\n          />\n        ))}\n      </div>\n      <div className='flex min-h-10 items-center gap-2'>\n        <span className='text-muted-foreground text-xs'>\n          {recentTextOf(recent.length)}\n        </span>\n        {recent.map((past) => (\n          <button\n            key={past}\n            type='button'\n            className='focus-visible:ring-ring/40 cursor-pointer rounded-full transition-[scale] duration-150 outline-none focus-visible:ring-[3px] active:scale-95'\n            aria-label={`Go back to ${past}`}\n            onClick={() => setSeed(past)}\n          >\n            <AvatarArt options={artOf(past, style)} className='size-8' />\n          </button>\n        ))}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator/avatar-generator-01.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/avatar-generator/_parts/art-option.tsx",
+      "content": "import { cn } from '@/registry/ndeko/lib/utils';\nimport { AvatarArt, type ArtOptions } from '@/registry/ndeko/ui/avatar-art';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,scale] duration-200 ease-(--ease-out-strong) starting:scale-95 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100';\n\nconst OPTION =\n  'group focus-visible:ring-ring/30 flex cursor-pointer flex-col items-center gap-1.5 rounded-lg p-1.5 text-xs outline-none transition-[background-color,scale] duration-150 hover:bg-foreground/[0.04] focus-visible:ring-[3px] active:scale-[0.97] aria-pressed:bg-primary/10 aria-pressed:text-primary-ink motion-reduce:active:scale-100';\n\ntype ArtOptionProps = {\n  options: ArtOptions;\n  label: string;\n  isSelected: boolean;\n  onPick: () => void;\n  showsLabel?: boolean;\n  /** Classes of the picture. */\n  className?: string;\n};\n\nexport function ArtOption({\n  options,\n  label,\n  isSelected,\n  onPick,\n  showsLabel = true,\n  className,\n}: ArtOptionProps) {\n  return (\n    <button\n      type='button'\n      aria-pressed={isSelected}\n      aria-label={label}\n      className={OPTION}\n      onClick={onPick}\n    >\n      <AvatarArt options={options} className={cn('size-12', className)} />\n      {showsLabel && <span className='max-w-full truncate'>{label}</span>}\n    </button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator/_parts/art-option.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "avatar-generator"
+  ],
+  "type": "registry:component"
+}

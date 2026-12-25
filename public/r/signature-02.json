@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signature-02",
+  "title": "Type or draw",
+  "description": "A name in three handwritings or a drawing, adopted once the agreement is ticked.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/checkbox.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/segments.json",
+    "https://ui.ndekocode.dev/r/signature-pad.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/signature/signature-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { CheckIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Checkbox } from '@/registry/ndeko/ui/checkbox';\nimport { Input } from '@/registry/ndeko/ui/input';\nimport { Segments, type Segment } from '@/registry/ndeko/ui/segments';\nimport {\n  SignatureInk,\n  SignaturePad,\n  type Stroke,\n} from '@/registry/ndeko/ui/signature-pad';\n\nimport { CARD, ENTER, isSigned } from './_parts/ink';\n\nconst HAND =\n  'hairline-ring ring-border hover:bg-foreground/[0.02] focus-visible:ring-ring/40 flex h-16 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-4 text-3xl outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-[3px] aria-pressed:ring-2 aria-pressed:ring-primary';\n\ntype Hand = {\n  name: string;\n  style: React.CSSProperties;\n};\n\nconst HANDS: Hand[] = [\n  {\n    name: 'Round',\n    style: {\n      fontFamily: \"'Snell Roundhand','Segoe Script','Brush Script MT',cursive\",\n    },\n  },\n  {\n    name: 'Quick',\n    style: {\n      fontFamily: \"'Bradley Hand','Segoe Print','Comic Sans MS',cursive\",\n      fontStyle: 'italic',\n    },\n  },\n  {\n    name: 'Classic',\n    style: {\n      fontFamily: \"'Savoye LET','Palatino Linotype',Palatino,Georgia,serif\",\n      fontStyle: 'italic',\n    },\n  },\n];\n\ntype Way = 'type' | 'draw';\n\nconst WAYS: Segment<Way>[] = [\n  { value: 'type', label: 'Type it' },\n  { value: 'draw', label: 'Draw it' },\n];\n\nexport default function Signature02() {\n  const [way, setWay] = useState<Way>('type');\n  const [name, setName] = useState('Saoirse Byrne');\n  const [hand, setHand] = useState(HANDS[0]);\n  const [strokes, setStrokes] = useState<Stroke[]>([]);\n  const [hasAgreed, setHasAgreed] = useState(false);\n  const [isAdopted, setIsAdopted] = useState(false);\n  const isTyped = way === 'type';\n  const typedName = name.trim();\n  const shownName = typedName || 'Your name';\n  const hasTypedName = isTyped && typedName !== '';\n  const hasDrawnName = !isTyped && isSigned(strokes);\n  const isReady = hasTypedName || hasDrawnName;\n  const canAdopt = isReady && hasAgreed;\n\n  if (isAdopted) {\n    return (\n      <section\n        key='adopted'\n        aria-label='Adopted signature'\n        className={cn(\n          CARD,\n          ENTER,\n          'flex w-full max-w-md min-w-0 flex-col gap-4 p-5'\n        )}\n      >\n        <div\n          role='status'\n          className='flex items-center gap-2 text-sm font-medium'\n        >\n          <CheckIcon className='text-success-foreground size-4' />\n          This is now your signature\n        </div>\n        <div className='border-foreground/20 flex h-28 items-end justify-center overflow-hidden border-b pb-2'>\n          {isTyped ? (\n            <span\n              className='truncate text-4xl leading-relaxed'\n              style={hand.style}\n            >\n              {shownName}\n            </span>\n          ) : (\n            <SignatureInk strokes={strokes} className='h-full w-auto' />\n          )}\n        </div>\n        <Button\n          variant='outline'\n          className='self-end'\n          onClick={() => setIsAdopted(false)}\n        >\n          Make another\n        </Button>\n      </section>\n    );\n  }\n\n  return (\n    <section\n      key='make'\n      aria-label='Make a signature'\n      className={cn(CARD, 'flex w-full max-w-md min-w-0 flex-col gap-4 p-5')}\n    >\n      <div className='flex items-center justify-between gap-3'>\n        <h3 className='text-sm font-medium'>Make a signature</h3>\n        <Segments\n          label='Way to sign'\n          value={way}\n          segments={WAYS}\n          onValueChange={setWay}\n        />\n      </div>\n      {isTyped ? (\n        <div key='type' className={cn(ENTER, 'flex min-h-64 flex-col gap-3')}>\n          <Input\n            aria-label='Full name'\n            placeholder='Full name'\n            value={name}\n            onValueChange={setName}\n          />\n          <div\n            role='group'\n            aria-label='Handwriting'\n            className='flex flex-col gap-2'\n          >\n            {HANDS.map((choice) => (\n              <button\n                key={choice.name}\n                type='button'\n                aria-pressed={choice === hand}\n                aria-label={`${choice.name} handwriting`}\n                className={HAND}\n                style={choice.style}\n                onClick={() => setHand(choice)}\n              >\n                <span className='truncate leading-relaxed'>{shownName}</span>\n              </button>\n            ))}\n          </div>\n        </div>\n      ) : (\n        <div\n          key='draw'\n          className={cn(ENTER, 'flex min-h-64 flex-col justify-center')}\n        >\n          <SignaturePad strokes={strokes} onStrokesChange={setStrokes} />\n        </div>\n      )}\n      <label className='flex cursor-pointer items-start gap-2.5 text-xs text-pretty'>\n        <Checkbox\n          className='mt-px'\n          checked={hasAgreed}\n          onCheckedChange={setHasAgreed}\n        />\n        I agree that this signature stands for my handwritten one.\n      </label>\n      <Button\n        className='w-full'\n        disabled={!canAdopt}\n        onClick={() => setIsAdopted(true)}\n      >\n        Adopt this signature\n      </Button>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/signature/signature-02.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/signature/_parts/ink.ts",
+      "content": "import type { Stroke } from '@/registry/ndeko/ui/signature-pad';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,translate] duration-200 ease-(--ease-out-strong) starting:translate-y-1 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:translate-y-0';\n\nconst FEWEST_POINTS = 8;\n\nexport function isSigned(strokes: Stroke[]) {\n  return strokes.flat().length >= FEWEST_POINTS;\n}\n",
+      "type": "registry:component",
+      "target": "components/signature/_parts/ink.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "signature"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-03",
+  "title": "Theme in the menu",
+  "description": "Three theme tiles inside the account menu, driven by the arrow keys too.",
+  "dependencies": [
+    "@base-ui/react",
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-03.tsx",
+      "content": "'use client';\n\nimport { Radio } from '@base-ui/react/radio';\nimport { RadioGroup } from '@base-ui/react/radio-group';\nimport { useId, useState } from 'react';\n\nimport {\n  ChevronsUpDownIcon,\n  LogOutIcon,\n  MonitorIcon,\n  MoonIcon,\n  SettingsIcon,\n  SunIcon,\n  type Icon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\n\nimport {\n  FACE_CHEVRON,\n  FACE_TRIGGER,\n  Face,\n  FaceStage,\n  notice,\n} from './_parts/face';\n\ntype Theme = {\n  id: string;\n  label: string;\n  icon: Icon;\n  hint: string;\n};\n\nconst THEMES: Theme[] = [\n  {\n    id: 'system',\n    label: 'System',\n    icon: MonitorIcon,\n    hint: 'Follows your device',\n  },\n  {\n    id: 'light',\n    label: 'Light',\n    icon: SunIcon,\n    hint: 'Light, day and night',\n  },\n  { id: 'dark', label: 'Dark', icon: MoonIcon, hint: 'Dark, day and night' },\n];\n\nconst TILES = 'grid grid-cols-3 gap-1 px-1 pt-0.5 pb-1.5';\n\nconst TILE =\n  'text-muted-foreground hover:bg-foreground/[0.04] focus-visible:ring-ring/25 aria-checked:bg-foreground/[0.07] aria-checked:text-foreground flex h-15 flex-col items-center justify-center gap-1.5 rounded-md text-xs font-medium outline-none transition-[background-color,color,scale] duration-150 focus-visible:ring-[3px] active:scale-[0.97] motion-reduce:active:scale-100 [&_svg]:size-4';\n\nconst ROW =\n  'hover:bg-foreground/5 focus-visible:ring-ring/25 flex h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] [&_svg]:text-muted-foreground [&_svg]:size-4';\n\nfunction themeOf(id: string) {\n  const found = THEMES.find((theme) => theme.id === id);\n  return found ?? THEMES[0];\n}\n\nexport default function UserMenu03() {\n  const labelId = useId();\n  const [chosen, setChosen] = useState(THEMES[0].id);\n\n  return (\n    <FaceStage>\n      <Popover>\n        <PopoverTrigger className={FACE_TRIGGER}>\n          <Face name='Mika Sorel' hint={themeOf(chosen).hint} />\n          <ChevronsUpDownIcon className={FACE_CHEVRON} />\n        </PopoverTrigger>\n        <PopoverContent align='start' className='w-61 p-1'>\n          <p\n            id={labelId}\n            className='text-muted-foreground px-2 py-1.5 text-xs font-medium'\n          >\n            Theme\n          </p>\n          <RadioGroup\n            aria-labelledby={labelId}\n            value={chosen}\n            onValueChange={(next) => setChosen(next)}\n            className={TILES}\n          >\n            {THEMES.map((theme) => (\n              <Radio.Root\n                key={theme.id}\n                value={theme.id}\n                nativeButton\n                render={<button type='button' />}\n                className={TILE}\n              >\n                <theme.icon />\n                {theme.label}\n              </Radio.Root>\n            ))}\n          </RadioGroup>\n          <button\n            type='button'\n            className={ROW}\n            onClick={notice('The preferences would open here')}\n          >\n            <SettingsIcon />\n            Preferences\n          </button>\n          <button\n            type='button'\n            className={ROW}\n            onClick={notice('You would be signed out here')}\n          >\n            <LogOutIcon />\n            Sign out\n          </button>\n        </PopoverContent>\n      </Popover>\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-03.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

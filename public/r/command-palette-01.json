@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-01",
+  "title": "Actions with shortcuts",
+  "description": "A dialog of actions grouped by purpose, each with the letter that runs it without the list.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/command.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/kbd.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/command-palette/command-palette-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  CalendarIcon,\n  CheckIcon,\n  ListIcon,\n  MoonIcon,\n  PackageIcon,\n  PrinterIcon,\n  ScanIcon,\n  SearchIcon,\n  SettingsIcon,\n  ShoppingBagIcon,\n  UserRoundPlusIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  CommandDialog,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandShortcut,\n} from '@/registry/ndeko/ui/command';\nimport { Kbd, KbdGroup } from '@/registry/ndeko/ui/kbd';\n\nimport { FOOT, HINT } from './_parts/looks';\n\nconst GROUPS = [\n  {\n    name: 'Create',\n    actions: [\n      {\n        name: 'New order',\n        icon: ShoppingBagIcon,\n        keys: 'N',\n        done: 'A new order is ready to fill in',\n      },\n      {\n        name: 'New customer',\n        icon: UserRoundPlusIcon,\n        keys: 'C',\n        done: 'A new customer card is open',\n      },\n      {\n        name: 'Scan a delivery note',\n        icon: ScanIcon,\n        keys: 'S',\n        done: 'Hold the note in front of the camera',\n      },\n    ],\n  },\n  {\n    name: 'Go to',\n    actions: [\n      { name: 'Today', icon: CalendarIcon, keys: '1', done: 'Showing today' },\n      {\n        name: 'Orders',\n        icon: ListIcon,\n        keys: '2',\n        done: 'Showing the orders',\n      },\n      {\n        name: 'Stock',\n        icon: PackageIcon,\n        keys: '3',\n        done: 'Showing the stock',\n      },\n    ],\n  },\n  {\n    name: 'This shop',\n    actions: [\n      {\n        name: 'Print the labels',\n        icon: PrinterIcon,\n        keys: 'P',\n        done: '12 labels sent to the printer',\n      },\n      {\n        name: 'Close for the day',\n        icon: MoonIcon,\n        keys: 'D',\n        done: 'The shop is closed until six',\n      },\n      {\n        name: 'Settings',\n        icon: SettingsIcon,\n        keys: ',',\n        done: 'Showing the settings',\n      },\n    ],\n  },\n];\n\nconst ACTIONS = GROUPS.flatMap((group) => group.actions);\n\nfunction actionFor(key: string) {\n  const wanted = key.toUpperCase();\n  return ACTIONS.find((action) => action.keys === wanted);\n}\n\nexport default function CommandPalette01() {\n  const [isOpen, setIsOpen] = useState(false);\n  const [result, setResult] = useState<string | null>(null);\n\n  function run(done: string) {\n    setResult(done);\n    setIsOpen(false);\n  }\n\n  function pressKey(event: React.KeyboardEvent) {\n    const isCommand = event.metaKey || event.ctrlKey;\n    const isOpening = isCommand && event.key === 'k';\n    if (isOpening) {\n      event.preventDefault();\n      setIsOpen(true);\n      return;\n    }\n    if (isCommand || isOpen) {\n      return;\n    }\n    const action = actionFor(event.key);\n    if (action) {\n      event.preventDefault();\n      run(action.done);\n    }\n  }\n\n  return (\n    <section\n      aria-label='Shop actions'\n      className='flex w-full max-w-md flex-col items-center gap-4'\n      onKeyDown={pressKey}\n    >\n      <Button\n        variant='outline'\n        className='w-full max-w-72 justify-start'\n        aria-haspopup='dialog'\n        onClick={() => setIsOpen(true)}\n      >\n        <SearchIcon />\n        <span className='text-muted-foreground flex-1 text-left font-normal'>\n          Find an action\n        </span>\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      </Button>\n      <p\n        role='status'\n        className='text-muted-foreground flex min-h-5 items-center gap-1.5 text-xs [&_svg]:size-3.5'\n      >\n        {result && <CheckIcon className='text-success-foreground' />}\n        {result ?? 'Nothing has run yet'}\n      </p>\n      <CommandDialog\n        open={isOpen}\n        onOpenChange={setIsOpen}\n        title='Shop actions'\n        description='Search an action, then press Enter to run it.'\n      >\n        <CommandInput\n          placeholder='Search an action'\n          aria-label='Search an action'\n        />\n        <CommandList>\n          <CommandEmpty>No action goes by that name</CommandEmpty>\n          {GROUPS.map((group) => (\n            <CommandGroup key={group.name} heading={group.name}>\n              {group.actions.map(({ name, icon: Icon, keys, done }) => (\n                <CommandItem key={name} value={name} onSelect={() => run(done)}>\n                  <Icon />\n                  <span className='flex-1 truncate'>{name}</span>\n                  <CommandShortcut>{keys}</CommandShortcut>\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          ))}\n        </CommandList>\n        <div className={FOOT}>\n          <span className={HINT}>\n            <Kbd>Enter</Kbd>\n            run\n          </span>\n          <span className={HINT}>\n            <Kbd>Esc</Kbd>\n            close\n          </span>\n          <span className='ml-auto'>\n            The letters also work with the palette closed\n          </span>\n        </div>\n      </CommandDialog>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette/command-palette-01.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/command-palette/_parts/looks.ts",
+      "content": "export const PALETTE = 'surface-raised w-full overflow-hidden rounded-xl';\n\nexport const INNER =\n  'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden **:data-[slot=command-input-wrapper]:h-11';\n\nexport const FOOT =\n  'hairline-t border-border text-muted-foreground flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-xs';\n\nexport const HINT = 'flex items-center gap-1.5';\n",
+      "type": "registry:component",
+      "target": "components/command-palette/_parts/looks.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "command-palette"
+  ],
+  "type": "registry:component"
+}

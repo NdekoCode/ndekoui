@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire-04",
+  "title": "Ranking by drag",
+  "description": "Things put in order of preference, by dragging or from the keyboard.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/sortable.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/questionnaire/questionnaire-04.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { CheckIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Sortable } from '@/registry/ndeko/ui/sortable';\n\nimport { CARD } from './_parts/looks';\n\nconst WISHES = [\n  'Open on Mondays',\n  'Smaller loaves',\n  'A coffee counter',\n  'Order from your phone',\n  'Bread for the dog',\n];\n\nconst PLACES = ['First', 'Second', 'Third'];\n\nconst KEPT = PLACES.length;\n\nconst NUMBER =\n  'flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors duration-200';\n\nfunction placeClassOf(place: number) {\n  if (place < KEPT) {\n    return 'bg-primary text-primary-foreground';\n  }\n  return 'bg-foreground/[0.06] text-muted-foreground';\n}\n\nfunction textClassOf(place: number) {\n  if (place < KEPT) {\n    return 'font-medium';\n  }\n  return 'text-muted-foreground';\n}\n\nfunction nameOf(wish: string) {\n  return wish;\n}\n\nexport default function Questionnaire04() {\n  const [wishes, setWishes] = useState(WISHES);\n  const [isSent, setIsSent] = useState(false);\n  const topThree = wishes.slice(0, KEPT).join(', ');\n\n  function reorder(next: string[]) {\n    setWishes(next);\n    setIsSent(false);\n  }\n\n  function wishRow(wish: string) {\n    const place = wishes.indexOf(wish);\n\n    return (\n      <div className='flex h-11 min-w-0 flex-1 items-center gap-3 pe-3'>\n        <span className={cn(NUMBER, placeClassOf(place))}>{place + 1}</span>\n        <span\n          className={cn(\n            'min-w-0 flex-1 truncate text-[13px]',\n            textClassOf(place)\n          )}\n        >\n          {wish}\n        </span>\n        <span className='text-muted-foreground text-xs'>{PLACES[place]}</span>\n      </div>\n    );\n  }\n\n  return (\n    <section\n      aria-label='Put the wishes in order'\n      className={cn(CARD, 'max-w-md gap-4 p-5')}\n    >\n      <div className='flex flex-col gap-1'>\n        <h3 className='text-base font-semibold text-balance'>\n          What should we do first?\n        </h3>\n        <p className='text-muted-foreground text-[13px] text-pretty'>\n          Drag the lines, or focus a handle and use the arrow keys. Only the\n          first three count.\n        </p>\n      </div>\n      <Sortable\n        items={wishes}\n        aria-label='Wishes in order'\n        hasHandle\n        onReorder={reorder}\n        getKey={nameOf}\n        getLabel={nameOf}\n        renderItem={wishRow}\n      />\n      <div className='flex items-center gap-2'>\n        <p\n          role='status'\n          className='text-muted-foreground min-w-0 flex-1 text-xs text-pretty'\n        >\n          {`Your top three: ${topThree}.`}\n        </p>\n        {isSent && (\n          <p className='text-success-foreground flex h-9 items-center gap-1.5 text-[13px]'>\n            <CheckIcon className='size-4' />\n            Sent\n          </p>\n        )}\n        {!isSent && (\n          <Button onClick={() => setIsSent(true)}>Send my order</Button>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/questionnaire/questionnaire-04.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/questionnaire/_parts/looks.ts",
+      "content": "export const CARD =\n  'bg-card hairline-ring ring-border flex w-full flex-col overflow-hidden rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const CHOICE =\n  'bg-card hairline-ring ring-border hover:bg-foreground/[0.03] focus-visible:ring-ring/50 aria-checked:bg-primary/8 aria-checked:ring-primary/60 flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-[13px] outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-[3px]';\n\nexport const STEP =\n  'flex flex-col gap-4 transition-[opacity,translate] duration-200 ease-(--ease-out-strong) starting:translate-x-4 starting:opacity-0 motion-reduce:transition-opacity';\n\nexport const BAR =\n  'bg-foreground/[0.07] block h-1 w-full overflow-hidden rounded-full';\n\nexport const BAR_FILL =\n  'bg-primary block h-full origin-left rounded-full transition-transform duration-300 ease-(--ease-out-strong) motion-reduce:transition-none';\n\nexport function barStyleOf(done: number, total: number) {\n  const share = done / total;\n  return { transform: `scaleX(${share.toFixed(3)})` };\n}\n",
+      "type": "registry:component",
+      "target": "components/questionnaire/_parts/looks.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "questionnaire"
+  ],
+  "type": "registry:component"
+}

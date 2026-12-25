@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-06",
+  "title": "Passkey creation",
+  "description": "Explains a passkey, waits for the device, then shows the created key or what stopped it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-06.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  FingerprintIcon,\n  LockIcon,\n  MonitorSmartphoneIcon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthHead,\n  AuthMark,\n  StepSwap,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { DoneStep } from './_parts/done-step';\nimport { StepAction } from './_parts/step-action';\nimport { useAfter } from './_parts/timing';\n\nconst DEVICE_MS = 3200;\n\nconst FACT_TILE =\n  'bg-foreground/[0.05] text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-md [&>svg]:size-4';\n\nconst RING =\n  'border-primary/40 absolute inset-0 animate-ping rounded-full border motion-reduce:hidden';\n\nconst FACTS = [\n  {\n    icon: FingerprintIcon,\n    title: 'Unlock like your phone',\n    detail: 'Your face, your fingerprint or the screen lock.',\n  },\n  {\n    icon: LockIcon,\n    title: 'Nothing to type or leak',\n    detail: 'The key stays on your device. We keep only its public half.',\n  },\n  {\n    icon: MonitorSmartphoneIcon,\n    title: 'Follows your devices',\n    detail: 'Your password manager can carry it to the next one.',\n  },\n];\n\ntype Step = 'intro' | 'waiting' | 'created' | 'failed';\n\nexport default function AuthKit06() {\n  const [step, setStep] = useState<Step>('intro');\n\n  useAfter(step === 'waiting', DEVICE_MS, () => setStep('created'));\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={step}>\n        {step === 'intro' && (\n          <>\n            <AuthHead\n              mark={\n                <AuthMark>\n                  <FingerprintIcon />\n                </AuthMark>\n              }\n              title='Sign in without a password'\n            >\n              A passkey replaces it on this device.\n            </AuthHead>\n            <ul className='flex flex-col gap-4'>\n              {FACTS.map((fact) => (\n                <li key={fact.title} className='flex items-start gap-3'>\n                  <span aria-hidden='true' className={FACT_TILE}>\n                    <fact.icon />\n                  </span>\n                  <span className='flex min-w-0 flex-col'>\n                    <span className='text-[13px] font-medium'>\n                      {fact.title}\n                    </span>\n                    <span className='text-muted-foreground text-xs text-pretty'>\n                      {fact.detail}\n                    </span>\n                  </span>\n                </li>\n              ))}\n            </ul>\n            <Button\n              type='button'\n              size='lg'\n              className='w-full'\n              onClick={() => setStep('waiting')}\n            >\n              Create a passkey\n            </Button>\n          </>\n        )}\n        {step === 'waiting' && (\n          <>\n            <div role='status'>\n              <AuthHead\n                mark={\n                  <span className='relative flex size-14 items-center justify-center'>\n                    <span aria-hidden='true' className={RING} />\n                    <FingerprintIcon className='text-primary-ink size-8' />\n                  </span>\n                }\n                title='Waiting for your device'\n              >\n                Follow the prompt from your browser, then unlock as usual.\n              </AuthHead>\n            </div>\n            <StepAction onAction={() => setStep('failed')}>Cancel</StepAction>\n          </>\n        )}\n        {step === 'created' && (\n          <DoneStep\n            title='Passkey created'\n            action='Create another passkey'\n            onAction={() => setStep('intro')}\n          >\n            Next time, choose your account and unlock this device.\n          </DoneStep>\n        )}\n        {step === 'failed' && (\n          <>\n            <div role='alert'>\n              <AuthHead\n                mark={<StatusOrb tone='error' />}\n                title='No passkey was created'\n              >\n                The prompt was closed before it finished. Nothing changed on\n                your account.\n              </AuthHead>\n            </div>\n            <div className='flex flex-col gap-2'>\n              <Button\n                type='button'\n                size='lg'\n                className='w-full'\n                onClick={() => setStep('waiting')}\n              >\n                Try again\n              </Button>\n              <StepAction isQuiet onAction={() => setStep('intro')}>\n                Not now\n              </StepAction>\n            </div>\n          </>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-06.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

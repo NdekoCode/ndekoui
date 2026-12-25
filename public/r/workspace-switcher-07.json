@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher-07",
+  "title": "Recent, then all",
+  "description": "The last three workspaces first, and one press to go back.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/workspace-switcher/workspace-switcher-07.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ChevronsUpDownIcon, UndoIcon } from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuGroupLabel,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\n\nimport {\n  SWITCH_CHEVRON,\n  SWITCH_TRIGGER,\n  WorkspaceFace,\n} from './_parts/workspace';\n\nconst WORKSPACES = [\n  { name: 'Alder Bakery', seen: 'In March' },\n  { name: 'Elmhurst Clinic', seen: 'Last month' },\n  { name: 'Halden', seen: 'Just now' },\n  { name: 'Harbor Freight Co', seen: '20 min ago' },\n  { name: 'Juniper Garden Care', seen: 'Last week' },\n  { name: 'Kestrel Studio', seen: 'Yesterday' },\n  { name: 'Larkspur Hotel', seen: 'In June' },\n  { name: 'Lumen Books', seen: 'Never opened' },\n  { name: 'Pine and Oak', seen: 'On Monday' },\n];\n\nconst FIRST_RECENT = ['Halden', 'Harbor Freight Co', 'Kestrel Studio'];\n\nconst RECENT_COUNT = 3;\n\nconst KEY = 'text-muted-foreground ml-auto text-xs';\n\nfunction movedToFront(recent: string[], name: string) {\n  const others = recent.filter((other) => other !== name);\n  const next = [name, ...others];\n  return next.slice(0, RECENT_COUNT);\n}\n\nfunction timeOf(name: string, current: string) {\n  if (name === current) {\n    return 'Open now';\n  }\n  const found = WORKSPACES.find((workspace) => workspace.name === name);\n  return found?.seen;\n}\n\nexport default function WorkspaceSwitcher07() {\n  const [recent, setRecent] = useState(FIRST_RECENT);\n  const [current, previous] = recent;\n  const others = WORKSPACES.filter(({ name }) => !recent.includes(name));\n\n  function openWorkspace(name: string) {\n    setRecent(movedToFront(recent, name));\n  }\n\n  return (\n    <div className='flex w-full max-w-72 flex-col gap-2'>\n      <DropdownMenu>\n        <DropdownMenuTrigger className={SWITCH_TRIGGER}>\n          <WorkspaceFace name={current} hint='Open now' />\n          <ChevronsUpDownIcon className={SWITCH_CHEVRON} />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className='max-h-80 w-72 overflow-y-auto'>\n          <DropdownMenuGroup>\n            <DropdownMenuGroupLabel>Recent</DropdownMenuGroupLabel>\n            {recent.map((name) => (\n              <DropdownMenuItem key={name} onClick={() => openWorkspace(name)}>\n                <CompanyMark seed={name} className='size-5 rounded-sm' />\n                <span className='min-w-0 flex-1 truncate'>{name}</span>\n                <span className={KEY}>{timeOf(name, current)}</span>\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuGroup>\n            <DropdownMenuGroupLabel>All the others</DropdownMenuGroupLabel>\n            {others.map(({ name }) => (\n              <DropdownMenuItem key={name} onClick={() => openWorkspace(name)}>\n                <CompanyMark seed={name} className='size-5 rounded-sm' />\n                <span className='min-w-0 flex-1 truncate'>{name}</span>\n              </DropdownMenuItem>\n            ))}\n          </DropdownMenuGroup>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      <Button\n        variant='ghost'\n        className='text-muted-foreground self-start'\n        onClick={() => openWorkspace(previous)}\n      >\n        <UndoIcon />\n        Back to {previous}\n      </Button>\n      <LiveRegion message={`${current} is open`} />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/workspace-switcher-07.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/workspace-switcher/_parts/workspace.tsx",
+      "content": "import { CompanyMark } from '@/registry/ndeko/ui/company-mark';\n\nexport const SWITCH_TRIGGER =\n  'bg-card hairline-ring ring-border hover:bg-foreground/[0.02] data-popup-open:bg-foreground/[0.03] focus-visible:ring-ring flex h-12 w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2';\n\nexport const SWITCH_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function countText(count: number, one: string, many: string) {\n  if (count === 1) {\n    return `1 ${one}`;\n  }\n  return `${count} ${many}`;\n}\n\ntype WorkspaceFaceProps = {\n  name: string;\n  hint: string;\n};\n\nexport function WorkspaceFace({ name, hint }: WorkspaceFaceProps) {\n  return (\n    <>\n      <CompanyMark seed={name} className='size-7 rounded-md' />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/_parts/workspace.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "workspace-switcher"
+  ],
+  "type": "registry:component"
+}

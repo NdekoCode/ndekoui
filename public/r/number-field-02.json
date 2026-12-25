@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field-02",
+  "title": "Recipe scaler",
+  "description": "Change the number of guests and every amount follows.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/checkbox.json",
+    "https://ui.ndekocode.dev/r/number-field.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/number-field/number-field-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Checkbox } from '@/registry/ndeko/ui/checkbox';\nimport { NumberField } from '@/registry/ndeko/ui/number-field';\n\ntype Ingredient = {\n  name: string;\n  amount: number;\n  unit: 'g' | 'ml';\n};\n\nconst CARD =\n  'bg-card hairline-ring ring-border flex w-full min-w-0 max-w-sm flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst ROW =\n  'group flex h-9 items-center gap-3 text-[13px] has-data-checked:opacity-50 transition-opacity duration-150';\n\nconst FIRST_LOAVES = 2;\n\nconst GRAMS_PER_LOAF = 820;\n\nconst LOAVES_PER_ROUND = 4;\n\nconst INGREDIENTS: Ingredient[] = [\n  { name: 'Strong white flour', amount: 450, unit: 'g' },\n  { name: 'Rye flour', amount: 50, unit: 'g' },\n  { name: 'Water at 28 degrees', amount: 350, unit: 'ml' },\n  { name: 'Sourdough starter', amount: 100, unit: 'g' },\n  { name: 'Sea salt', amount: 9.5, unit: 'g' },\n];\n\nconst LARGE_UNIT = { g: 'kg', ml: 'l' };\n\nfunction amountTextOf({ amount, unit }: Ingredient, loaves: number) {\n  const total = amount * loaves;\n  if (total >= 1000) {\n    const thousands = total / 1000;\n    return `${thousands.toFixed(2)} ${LARGE_UNIT[unit]}`;\n  }\n  const rounded = Math.round(total * 2) / 2;\n  return `${rounded} ${unit}`;\n}\n\nfunction ovenTextOf(loaves: number) {\n  const rounds = Math.ceil(loaves / LOAVES_PER_ROUND);\n  const kilos = (loaves * GRAMS_PER_LOAF) / 1000;\n  const weight = `${kilos.toFixed(1)} kg of bread`;\n  if (rounds <= 1) {\n    return `${weight}, all in one oven round.`;\n  }\n  return `${weight}, ${rounds} oven rounds of four loaves.`;\n}\n\nfunction statusOf(isReady: boolean, loaves: number) {\n  if (isReady) {\n    return 'Everything is weighed, start mixing.';\n  }\n  return ovenTextOf(loaves);\n}\n\nexport default function NumberField02() {\n  const [loaves, setLoaves] = useState(FIRST_LOAVES);\n  const [weighed, setWeighed] = useState<string[]>([]);\n  const isReady = weighed.length === INGREDIENTS.length;\n\n  const changeLoaves = (next: number | null) => {\n    setLoaves(next ?? 1);\n    setWeighed([]);\n  };\n\n  const check = (name: string, isChecked: boolean) => {\n    setWeighed((current) => {\n      const others = current.filter((listed) => listed !== name);\n      if (!isChecked) {\n        return others;\n      }\n      return [...others, name];\n    });\n  };\n\n  return (\n    <section aria-label='Recipe' className={CARD}>\n      <div className='flex items-end justify-between gap-4'>\n        <div className='min-w-0'>\n          <h3 className='text-sm font-medium'>Country loaf</h3>\n          <p className='text-muted-foreground text-xs'>\n            Ferment 5 hours, bake 45 minutes\n          </p>\n        </div>\n        <NumberField\n          label='Loaves'\n          className='w-28 shrink-0'\n          value={loaves}\n          min={1}\n          max={24}\n          onValueChange={changeLoaves}\n        />\n      </div>\n      <ul className='flex flex-col'>\n        {INGREDIENTS.map((ingredient) => (\n          <li key={ingredient.name}>\n            <label className={ROW}>\n              <Checkbox\n                checked={weighed.includes(ingredient.name)}\n                onCheckedChange={(next) => check(ingredient.name, next)}\n              />\n              <span className='min-w-0 flex-1 truncate'>{ingredient.name}</span>\n              <span className='font-medium tabular-nums'>\n                {amountTextOf(ingredient, loaves)}\n              </span>\n            </label>\n          </li>\n        ))}\n      </ul>\n      <div className='flex items-center justify-between gap-3'>\n        <p\n          aria-live='polite'\n          className='text-muted-foreground text-xs text-pretty tabular-nums'\n        >\n          {statusOf(isReady, loaves)}\n        </p>\n        {isReady && (\n          <Button variant='outline' onClick={() => setWeighed([])}>\n            Weigh again\n          </Button>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "number-field"
+  ],
+  "type": "registry:component"
+}

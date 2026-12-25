@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A row of menus that open on press, follow the pointer and move with the left and right arrow keys.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/menubar.tsx",
+      "content": "'use client';\n\nimport { Menubar as MenubarPrimitive } from '@base-ui/react/menubar';\n\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\n\nconst BAR =\n  'bg-card hairline-ring ring-border flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-lg p-0.5 [scrollbar-width:none]';\n\nconst TRIGGER =\n  'text-foreground hover:bg-foreground/5 data-popup-open:bg-foreground/[0.08] focus-visible:ring-ring/25 flex h-7 shrink-0 cursor-default items-center rounded-md px-2.5 text-[13px] whitespace-nowrap transition-colors duration-150 outline-none select-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50';\n\ntype MenubarProps = {\n  label: string;\n  className?: string;\n  children: React.ReactNode;\n};\n\nfunction Menubar({ label, className, children }: MenubarProps) {\n  return (\n    <MenubarPrimitive\n      data-slot='menubar'\n      aria-label={label}\n      modal={false}\n      className={cn(BAR, className)}\n    >\n      {children}\n    </MenubarPrimitive>\n  );\n}\n\ntype MenubarMenuProps = {\n  value: string;\n  label: string;\n  disabled?: boolean;\n  /** Classes of the menu that opens. */\n  className?: string;\n  children: React.ReactNode;\n};\n\nfunction MenubarMenu({\n  value,\n  label,\n  disabled = false,\n  className,\n  children,\n}: MenubarMenuProps) {\n  return (\n    <DropdownMenu disabled={disabled}>\n      <DropdownMenuTrigger\n        data-menubar-item={value}\n        disabled={disabled}\n        className={TRIGGER}\n      >\n        {label}\n      </DropdownMenuTrigger>\n      <DropdownMenuContent className={className}>\n        {children}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport {\n  DropdownMenuCheckboxItem as MenubarCheckboxItem,\n  DropdownMenuGroup as MenubarGroup,\n  DropdownMenuGroupLabel as MenubarGroupLabel,\n  DropdownMenuItem as MenubarItem,\n  DropdownMenuLabel as MenubarLabel,\n  DropdownMenuRadioGroup as MenubarRadioGroup,\n  DropdownMenuRadioItem as MenubarRadioItem,\n  DropdownMenuSeparator as MenubarSeparator,\n  DropdownMenuShortcut as MenubarShortcut,\n  DropdownMenuSub as MenubarSub,\n  DropdownMenuSubContent as MenubarSubContent,\n  DropdownMenuSubTrigger as MenubarSubTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\n\nexport { Menubar, MenubarMenu, type MenubarMenuProps, type MenubarProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

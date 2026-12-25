@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-10",
+  "title": "Single sign-on required",
+  "description": "Says who turned the other ways off, opens the one that is left and lets people ask for an exception.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/label.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/textarea.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-10.tsx",
+      "content": "'use client';\n\nimport { useId, useState } from 'react';\n\nimport { LockIcon, ShieldCheckIcon } from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthHead,\n  StepSwap,\n  SubmitButton,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport { Field } from '@/registry/ndeko/ui/field';\nimport { Label } from '@/registry/ndeko/ui/label';\nimport { Textarea } from '@/registry/ndeko/ui/textarea';\n\nimport { AccountChip } from './_parts/account-chip';\nimport { DoneStep } from './_parts/done-step';\nimport { StepAction } from './_parts/step-action';\nimport { useAfter } from './_parts/timing';\n\nconst REDIRECT_MS = 1600;\n\nconst ORGANIZATION = 'Fernhollow';\n\nconst EMAIL = 'joel.banza@fernhollow.example';\n\ntype Step = 'notice' | 'redirecting' | 'asking' | 'asked' | 'done';\n\nfunction stepKeyOf(step: Step) {\n  if (step === 'redirecting') {\n    return 'notice';\n  }\n  return step;\n}\n\nfunction AllowedMethod({ name }: { name: string }) {\n  return (\n    <li className='flex items-center gap-3 px-3 py-2.5'>\n      <ShieldCheckIcon className='text-success-foreground size-4 shrink-0' />\n      <span className='min-w-0 flex-1 truncate font-medium'>{name}</span>\n      <span className='text-muted-foreground shrink-0 text-xs'>Required</span>\n    </li>\n  );\n}\n\nfunction BlockedMethod({ name }: { name: string }) {\n  return (\n    <li className='flex items-center gap-3 px-3 py-2.5'>\n      <LockIcon className='text-muted-foreground size-4 shrink-0' />\n      <span className='text-muted-foreground min-w-0 flex-1 truncate'>\n        {name}\n      </span>\n      <span className='text-muted-foreground shrink-0 text-xs'>Turned off</span>\n    </li>\n  );\n}\n\nexport default function AuthKit10() {\n  const reasonId = useId();\n  const [step, setStep] = useState<Step>('notice');\n  const [reason, setReason] = useState('');\n  const stepKey = stepKeyOf(step);\n  const isRedirecting = step === 'redirecting';\n  const hasNoReason = reason.trim() === '';\n\n  useAfter(isRedirecting, REDIRECT_MS, () => setStep('done'));\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    setStep('redirecting');\n  }\n\n  function goBack() {\n    setStep('notice');\n  }\n\n  function ask() {\n    setReason('');\n    setStep('asking');\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={stepKey}>\n        {stepKey === 'notice' && (\n          <>\n            <AuthHead\n              mark={<CompanyMark seed={ORGANIZATION} size='lg' />}\n              title={`${ORGANIZATION} asks for single sign-on`}\n            >\n              An administrator chose how people sign in. Your password still\n              exists, it no longer opens this workspace.\n            </AuthHead>\n            <AccountChip name='Joel Banza' email={EMAIL} />\n            <ul\n              aria-label='Ways to sign in'\n              className='hairline-ring ring-border divide-border divide-y rounded-lg text-[13px]'\n            >\n              <AllowedMethod name='Fernhollow single sign-on' />\n              <BlockedMethod name='Password' />\n              <BlockedMethod name='Email code' />\n            </ul>\n            <form onSubmit={submit}>\n              <SubmitButton\n                label={`Continue with ${ORGANIZATION}`}\n                workingLabel={`Opening ${ORGANIZATION}`}\n                isWorking={isRedirecting}\n              />\n            </form>\n            <StepAction isQuiet disabled={isRedirecting} onAction={ask}>\n              Ask for an exception\n            </StepAction>\n          </>\n        )}\n        {stepKey === 'asking' && (\n          <>\n            <AuthHead title='Ask for an exception'>\n              Your administrators see this message with your name and email.\n            </AuthHead>\n            <Field className='gap-0'>\n              <Label htmlFor={reasonId} className='mb-1.5'>\n                Why single sign-on does not work for you\n              </Label>\n              <Textarea\n                id={reasonId}\n                value={reason}\n                onChange={(event) => setReason(event.target.value)}\n                placeholder='I am a contractor without a staff account'\n                className='min-h-24'\n              />\n            </Field>\n            <div className='flex flex-col gap-2'>\n              <Button\n                type='button'\n                size='lg'\n                className='w-full'\n                disabled={hasNoReason}\n                onClick={() => setStep('asked')}\n              >\n                Send to administrators\n              </Button>\n              <StepAction isQuiet onAction={goBack}>\n                Back\n              </StepAction>\n            </div>\n          </>\n        )}\n        {stepKey === 'asked' && (\n          <DoneStep\n            title='Request sent'\n            action='Back to sign in'\n            onAction={goBack}\n          >\n            You get an email at{' '}\n            <span className='text-foreground [overflow-wrap:anywhere]'>\n              {EMAIL}\n            </span>{' '}\n            when an administrator answers.\n          </DoneStep>\n        )}\n        {stepKey === 'done' && (\n          <DoneStep\n            title={`Welcome to ${ORGANIZATION}`}\n            action='Sign out'\n            onAction={goBack}\n          >\n            Signed in through your staff account.\n          </DoneStep>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-10.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/account-chip.tsx",
+      "content": "import { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst CHIP =\n  'bg-foreground/[0.03] flex items-center gap-3 rounded-lg py-2 pr-2 pl-3';\n\ntype AccountChipProps = {\n  name: string;\n  email: string;\n  children?: React.ReactNode;\n};\n\nexport function AccountChip({ name, email, children }: AccountChipProps) {\n  return (\n    <div className={CHIP}>\n      <Avatar seed={email} />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{email}</span>\n      </span>\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/account-chip.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

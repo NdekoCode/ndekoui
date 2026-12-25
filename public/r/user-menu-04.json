@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-04",
+  "title": "Several accounts",
+  "description": "Move between accounts on one computer and see what waits in each.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/use-timeouts.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-04.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { useTimeouts } from '@/registry/ndeko/hooks/use-timeouts';\nimport {\n  ChevronsUpDownIcon,\n  LoaderCircleIcon,\n  LogOutIcon,\n  PlusIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\n\nimport {\n  FACE_CHEVRON,\n  FACE_TRIGGER,\n  Face,\n  FaceStage,\n  notice,\n} from './_parts/face';\n\ntype Account = {\n  mail: string;\n  name: string;\n  place: string;\n  waiting: number;\n};\n\nconst ACCOUNTS: Account[] = [\n  {\n    mail: 'naomi@halden.example',\n    name: 'Naomi Adler',\n    place: 'Halden',\n    waiting: 0,\n  },\n  {\n    mail: 'orders@harbor.example',\n    name: 'Harbor Orders',\n    place: 'Harbor Freight Co',\n    waiting: 7,\n  },\n  {\n    mail: 'naomi@post.example',\n    name: 'Naomi A.',\n    place: 'Personal',\n    waiting: 1,\n  },\n];\n\nconst SWITCH_MS = 700;\n\nconst WAITING =\n  'bg-primary/10 text-primary-ink rounded-full px-1.5 text-[11px] leading-5 font-medium tabular-nums';\n\nfunction accountOf(mail: string) {\n  const found = ACCOUNTS.find((account) => account.mail === mail);\n  return found ?? ACCOUNTS[0];\n}\n\nfunction hintOf(account: Account, isSwitching: boolean) {\n  if (isSwitching) {\n    return 'Switching account';\n  }\n  return account.place;\n}\n\ntype AccountOptionProps = {\n  account: Account;\n  isCurrent: boolean;\n};\n\nfunction AccountOption({ account, isCurrent }: AccountOptionProps) {\n  const hasWaiting = account.waiting > 0 && !isCurrent;\n\n  return (\n    <DropdownMenuRadioItem value={account.mail} closeOnClick className='h-11'>\n      <Avatar seed={account.name} className='size-7' />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate font-medium'>{account.name}</span>\n        <span className='text-muted-foreground truncate text-xs'>\n          {account.mail}\n        </span>\n      </span>\n      {hasWaiting && (\n        <span className={WAITING}>\n          {account.waiting}\n          <span className='sr-only'> waiting</span>\n        </span>\n      )}\n    </DropdownMenuRadioItem>\n  );\n}\n\nexport default function UserMenu04() {\n  const [current, setCurrent] = useState(ACCOUNTS[0].mail);\n  const [isSwitching, setIsSwitching] = useState(false);\n  const { schedule } = useTimeouts();\n  const account = accountOf(current);\n\n  function choose(mail: string) {\n    setCurrent(mail);\n    setIsSwitching(true);\n    schedule(() => setIsSwitching(false), SWITCH_MS);\n  }\n\n  return (\n    <FaceStage>\n      <DropdownMenu>\n        <DropdownMenuTrigger className={FACE_TRIGGER} disabled={isSwitching}>\n          <Face name={account.name} hint={hintOf(account, isSwitching)} />\n          {isSwitching && (\n            <LoaderCircleIcon className='text-muted-foreground size-3.5 shrink-0 animate-spin' />\n          )}\n          {!isSwitching && <ChevronsUpDownIcon className={FACE_CHEVRON} />}\n        </DropdownMenuTrigger>\n        <DropdownMenuContent className='w-72'>\n          <DropdownMenuLabel>Accounts on this computer</DropdownMenuLabel>\n          <DropdownMenuRadioGroup\n            value={current}\n            onValueChange={(mail: string) => choose(mail)}\n          >\n            {ACCOUNTS.map((option) => (\n              <AccountOption\n                key={option.mail}\n                account={option}\n                isCurrent={option === account}\n              />\n            ))}\n          </DropdownMenuRadioGroup>\n          <DropdownMenuSeparator />\n          <DropdownMenuItem\n            onClick={notice('The sign in screen would open here')}\n          >\n            <PlusIcon />\n            Add an account\n          </DropdownMenuItem>\n          <DropdownMenuItem\n            onClick={notice('Every account would be signed out here')}\n          >\n            <LogOutIcon />\n            Sign out of all accounts\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n      <LiveRegion message={`Signed in as ${account.name}`} />\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-04.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

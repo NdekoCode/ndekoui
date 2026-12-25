@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-03",
+  "title": "Recent and pinned",
+  "description": "Documents opened lately and the ones kept on top, each easy to pin or forget.",
+  "dependencies": [
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/command.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/command-palette/command-palette-03.tsx",
+      "content": "'use client';\n\nimport { Command } from 'cmdk';\nimport { useState } from 'react';\n\nimport {\n  BookOpenIcon,\n  CalendarIcon,\n  FileSpreadsheetIcon,\n  FileTextIcon,\n  HistoryIcon,\n  ImageIcon,\n  MapPinIcon,\n  PinIcon,\n  StickyNoteIcon,\n  UsersIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from '@/registry/ndeko/ui/command';\n\nimport { keepEnter } from './_parts/keep-enter';\nimport { FOOT, INNER, PALETTE } from './_parts/looks';\n\nconst DOCUMENTS = [\n  { name: 'Spring menu', place: 'Kitchen', icon: FileTextIcon },\n  { name: 'Flour prices', place: 'Buying', icon: FileSpreadsheetIcon },\n  { name: 'Delivery routes', place: 'Van', icon: MapPinIcon },\n  { name: 'Holiday calendar', place: 'Team', icon: CalendarIcon },\n  { name: 'Oven manual', place: 'Kitchen', icon: BookOpenIcon },\n  { name: 'Window photos', place: 'Shop', icon: ImageIcon },\n  { name: 'Supplier list', place: 'Buying', icon: UsersIcon },\n  { name: 'Night shift notes', place: 'Team', icon: StickyNoteIcon },\n];\n\nconst FIRST_PINNED = ['Spring menu'];\n\nconst FIRST_RECENT = ['Delivery routes', 'Oven manual', 'Flour prices'];\n\nconst RECENT_KEPT = 4;\n\nfunction documentsNamed(names: readonly string[]) {\n  return names.flatMap((name) =>\n    DOCUMENTS.filter((document) => document.name === name)\n  );\n}\n\nfunction without(names: readonly string[], name: string) {\n  return names.filter((kept) => kept !== name);\n}\n\nfunction withFirst(names: readonly string[], name: string) {\n  const next = [name, ...without(names, name)];\n  return next.slice(0, RECENT_KEPT);\n}\n\nfunction pinTextOf(isPinned: boolean) {\n  if (isPinned) {\n    return 'Unpin';\n  }\n  return 'Pin';\n}\n\nfunction messageOf(opened: string | null) {\n  if (opened) {\n    return `${opened} is open`;\n  }\n  return 'Pick a document to open it';\n}\n\nexport default function CommandPalette03() {\n  const [pinned, setPinned] = useState(FIRST_PINNED);\n  const [recent, setRecent] = useState(FIRST_RECENT);\n  const [lit, setLit] = useState('');\n  const [opened, setOpened] = useState<string | null>(null);\n  const others = DOCUMENTS.filter(({ name }) => {\n    const isListed = pinned.includes(name) || recent.includes(name);\n    return !isListed;\n  });\n  const groups = [\n    { heading: 'Pinned', documents: documentsNamed(pinned) },\n    { heading: 'Recent', documents: documentsNamed(recent) },\n    { heading: 'Everything else', documents: others },\n  ];\n  const filledGroups = groups.filter((group) => group.documents.length > 0);\n  const isLitPinned = pinned.includes(lit);\n\n  function open(name: string) {\n    setOpened(name);\n    if (!pinned.includes(name)) {\n      setRecent(withFirst(recent, name));\n    }\n  }\n\n  function togglePin() {\n    if (isLitPinned) {\n      setPinned(without(pinned, lit));\n      setRecent(withFirst(recent, lit));\n      return;\n    }\n    setPinned([...pinned, lit]);\n    setRecent(without(recent, lit));\n  }\n\n  return (\n    <section\n      aria-label='Documents'\n      className='flex w-full max-w-lg flex-col gap-3'\n    >\n      <div className={PALETTE}>\n        <Command\n          label='Open a document'\n          className={INNER}\n          value={lit}\n          onValueChange={setLit}\n        >\n          <CommandInput\n            placeholder='Open a document'\n            aria-label='Search a document'\n          />\n          <CommandList className='max-h-80'>\n            <CommandEmpty>No document has that name</CommandEmpty>\n            {filledGroups.map(({ heading, documents }) => (\n              <CommandGroup key={heading} heading={heading}>\n                {documents.map(({ name, place, icon: Icon }) => (\n                  <CommandItem\n                    key={name}\n                    value={name}\n                    onSelect={() => open(name)}\n                  >\n                    <Icon />\n                    <span className='flex-1 truncate'>{name}</span>\n                    <span className='text-muted-foreground text-xs'>\n                      {place}\n                    </span>\n                    {pinned.includes(name) && (\n                      <PinIcon className='text-primary-ink size-3.5' />\n                    )}\n                  </CommandItem>\n                ))}\n              </CommandGroup>\n            ))}\n          </CommandList>\n          <div className={FOOT}>\n            <p role='status' className='min-w-0 flex-1 truncate'>\n              {messageOf(opened)}\n            </p>\n            <Button\n              variant='ghost'\n              size='sm'\n              disabled={!recent.includes(lit)}\n              onKeyDown={keepEnter}\n              onClick={() => setRecent(without(recent, lit))}\n            >\n              <HistoryIcon />\n              Forget\n            </Button>\n            <Button\n              variant='ghost'\n              size='sm'\n              disabled={lit === ''}\n              onKeyDown={keepEnter}\n              onClick={togglePin}\n            >\n              <PinIcon />\n              {pinTextOf(isLitPinned)}\n            </Button>\n          </div>\n        </Command>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette/command-palette-03.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/command-palette/_parts/keep-enter.ts",
+      "content": "// NOTE: cmdk runs the lit item on every Enter it sees, so a button inside the palette keeps its own.\nexport function keepEnter(event: React.KeyboardEvent) {\n  if (event.key === 'Enter') {\n    event.stopPropagation();\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette/_parts/keep-enter.ts"
+    },
+    {
+      "path": "registry/ndeko/components/command-palette/_parts/looks.ts",
+      "content": "export const PALETTE = 'surface-raised w-full overflow-hidden rounded-xl';\n\nexport const INNER =\n  'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden **:data-[slot=command-input-wrapper]:h-11';\n\nexport const FOOT =\n  'hairline-t border-border text-muted-foreground flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-xs';\n\nexport const HINT = 'flex items-center gap-1.5';\n",
+      "type": "registry:component",
+      "target": "components/command-palette/_parts/looks.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "command-palette"
+  ],
+  "type": "registry:component"
+}

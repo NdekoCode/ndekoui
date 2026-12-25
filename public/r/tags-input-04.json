@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tags-input-04",
+  "title": "Story details",
+  "description": "Topics and writers of a story, with a preview and a list of what is missing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/chip.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/mesh-tile.json",
+    "https://ui.ndekocode.dev/r/tags-input.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/tags-input/tags-input-04.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { CheckIcon, CircleDashedIcon } from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Chip } from '@/registry/ndeko/ui/chip';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\nimport { MeshTile } from '@/registry/ndeko/ui/mesh-tile';\nimport { TagsInput } from '@/registry/ndeko/ui/tags-input';\n\nconst CARD =\n  'bg-background hairline-ring ring-border grid w-full min-w-0 max-w-3xl gap-1 rounded-2xl p-1 md:grid-cols-[1fr_16rem]';\n\nconst FORM =\n  'bg-card hairline-ring ring-border flex min-w-0 flex-col gap-4 rounded-xl p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst FEWEST_TOPICS = 2;\n\nconst MOST_TOPICS = 5;\n\nconst TOPICS = [\n  'Rivers',\n  'Walking',\n  'Maps',\n  'Birdwatching',\n  'Slow travel',\n  'Trains',\n  'Winter',\n  'Camping',\n];\n\nconst COLOURS = [\n  'var(--series-1)',\n  'var(--series-2)',\n  'var(--series-3)',\n  'var(--series-4)',\n  'var(--series-5)',\n];\n\nfunction bylineOf(writers: string[]) {\n  const last = writers.at(-1);\n  if (last === undefined) {\n    return 'Nobody signed it yet';\n  }\n  if (writers.length === 1) {\n    return `By ${last}`;\n  }\n  const others = writers.slice(0, -1).join(', ');\n  return `By ${others} and ${last}`;\n}\n\ntype CheckRowProps = {\n  name: string;\n  isDone: boolean;\n};\n\nfunction CheckRow({ name, isDone }: CheckRowProps) {\n  return (\n    <li className='text-muted-foreground flex items-center gap-1.5 text-xs'>\n      {isDone ? (\n        <>\n          <CheckIcon className='text-success-foreground size-3.5' />\n          <span className='sr-only'>Done:</span>\n        </>\n      ) : (\n        <>\n          <CircleDashedIcon className='size-3.5' />\n          <span className='sr-only'>To do:</span>\n        </>\n      )}\n      {name}\n    </li>\n  );\n}\n\nexport default function TagsInput04() {\n  const [title, setTitle] = useState('Following the Vell on foot');\n  const [topics, setTopics] = useState(['Rivers']);\n  const [writers, setWriters] = useState(['Ilse Marrow']);\n  const [isOnline, setIsOnline] = useState(false);\n  const typedTitle = title.trim();\n  const checks = [\n    { name: 'A title', isDone: typedTitle !== '' },\n    { name: 'At least 2 topics', isDone: topics.length >= FEWEST_TOPICS },\n    { name: 'Somebody signed it', isDone: writers.length > 0 },\n  ];\n  const isReady = checks.every((check) => check.isDone);\n\n  return (\n    <section aria-label='Story details' className={CARD}>\n      <div className={FORM}>\n        <Field>\n          <FieldLabel>Title</FieldLabel>\n          <Input disabled={isOnline} value={title} onValueChange={setTitle} />\n        </Field>\n        <TagsInput\n          label='Topics'\n          placeholder='Add a topic'\n          max={MOST_TOPICS}\n          suggestions={TOPICS}\n          disabled={isOnline}\n          value={topics}\n          onValueChange={setTopics}\n        />\n        <TagsInput\n          label='Writers'\n          placeholder='Add a writer, then a comma'\n          disabled={isOnline}\n          value={writers}\n          onValueChange={setWriters}\n        />\n        <ul className='flex flex-wrap gap-x-4 gap-y-1'>\n          {checks.map((check) => (\n            <CheckRow key={check.name} {...check} />\n          ))}\n        </ul>\n        {isOnline ? (\n          <Button variant='outline' onClick={() => setIsOnline(false)}>\n            Take it offline\n          </Button>\n        ) : (\n          <Button disabled={!isReady} onClick={() => setIsOnline(true)}>\n            Publish the story\n          </Button>\n        )}\n      </div>\n      <article\n        aria-label='Preview'\n        className='flex min-w-0 flex-col gap-2.5 p-4'\n      >\n        <MeshTile\n          seed='river walk'\n          className='aspect-video h-auto w-full rounded-lg'\n        />\n        <h3 className='text-sm font-medium text-balance break-words'>\n          {typedTitle || 'Untitled story'}\n        </h3>\n        <p className='text-muted-foreground text-xs'>{bylineOf(writers)}</p>\n        <div className='flex flex-wrap gap-1'>\n          {topics.map((topic, index) => (\n            <span\n              key={topic}\n              className='transition-[scale,opacity] duration-150 starting:scale-90 starting:opacity-0'\n            >\n              <Chip color={COLOURS[index % COLOURS.length]}>{topic}</Chip>\n            </span>\n          ))}\n        </div>\n        <p aria-live='polite' className='text-success-foreground text-xs'>\n          {isOnline && 'Online now'}\n        </p>\n      </article>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "tags-input"
+  ],
+  "type": "registry:component"
+}

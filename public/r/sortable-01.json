@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-01",
+  "title": "Song queue",
+  "description": "Reorder what plays next and undo the last move.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/empty-state.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/mesh-tile.json",
+    "https://ui.ndekocode.dev/r/sortable.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/words.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/sortable/sortable-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { toast } from 'sonner';\n\nimport { MusicIcon, XIcon } from '@/registry/ndeko/lib/icons';\nimport { countOf } from '@/registry/ndeko/lib/words';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { EmptyState } from '@/registry/ndeko/ui/empty-state';\nimport { MeshTile } from '@/registry/ndeko/ui/mesh-tile';\nimport { Sortable } from '@/registry/ndeko/ui/sortable';\n\nconst CARD =\n  'bg-background hairline-ring ring-border w-full min-w-0 max-w-md rounded-2xl p-1';\n\nconst SONGS = [\n  {\n    title: 'Slow Ferry Home',\n    artist: 'Quiet Ferries',\n    seconds: 221,\n  },\n  {\n    title: 'Marigold Street',\n    artist: 'Ode Marrow',\n    seconds: 194,\n  },\n  {\n    title: 'Nine Small Rooms',\n    artist: 'The Slow Lifts',\n    seconds: 263,\n  },\n  {\n    title: 'Salt on the Window',\n    artist: 'Ines Calder',\n    seconds: 178,\n  },\n  {\n    title: 'Last Train to Vellin',\n    artist: 'Quiet Ferries',\n    seconds: 305,\n  },\n];\n\ntype Song = (typeof SONGS)[number];\n\nfunction clockOf(seconds: number) {\n  const minutes = Math.floor(seconds / 60);\n  const rest = String(seconds % 60).padStart(2, '0');\n  return `${minutes}:${rest}`;\n}\n\nfunction summaryOf(songs: readonly Song[]) {\n  let seconds = 0;\n  for (const song of songs) {\n    seconds += song.seconds;\n  }\n  return `${countOf(songs.length, 'song')}, ${clockOf(seconds)}`;\n}\n\nfunction nextTextOf(songs: readonly Song[]) {\n  if (songs.length === 0) {\n    return 'Nothing plays next';\n  }\n  return `Next: ${songs[0].title}`;\n}\n\ntype SongRowProps = { song: Song; onRemove: () => void };\n\nfunction SongRow({ song, onRemove }: SongRowProps) {\n  return (\n    <div className='flex min-w-0 flex-1 items-center gap-3 py-2 pe-2'>\n      <MeshTile seed={song.title} className='size-9 shrink-0 rounded-md' />\n      <div className='min-w-0 flex-1'>\n        <p className='truncate text-[13px] font-medium'>{song.title}</p>\n        <p className='text-muted-foreground truncate text-xs'>{song.artist}</p>\n      </div>\n      <span className='text-muted-foreground text-xs tabular-nums'>\n        {clockOf(song.seconds)}\n      </span>\n      <Button\n        variant='ghost'\n        size='icon-sm'\n        aria-label={`Remove ${song.title}`}\n        onClick={onRemove}\n      >\n        <XIcon />\n      </Button>\n    </div>\n  );\n}\n\nexport default function Sortable01() {\n  const [songs, setSongs] = useState(SONGS);\n\n  function remove(song: Song) {\n    setSongs(songs.filter((listed) => listed !== song));\n    toast(`${song.title} left the queue`, {\n      action: { label: 'Undo', onClick: () => setSongs(songs) },\n    });\n  }\n\n  return (\n    <section aria-label='Queue' className={CARD}>\n      <div className='flex items-baseline justify-between gap-3 px-3 py-2.5'>\n        <h3 className='min-w-0 truncate text-sm font-medium'>\n          {nextTextOf(songs)}\n        </h3>\n        <p className='text-muted-foreground shrink-0 text-xs tabular-nums'>\n          {summaryOf(songs)}\n        </p>\n      </div>\n      {songs.length === 0 && (\n        <EmptyState\n          title='The queue is empty'\n          description='The music stops after this song.'\n          icon={<MusicIcon />}\n        >\n          <Button variant='outline' onClick={() => setSongs(SONGS)}>\n            Bring the songs back\n          </Button>\n        </EmptyState>\n      )}\n      <Sortable\n        items={songs}\n        aria-label='Songs that play next'\n        hasHandle\n        className='gap-1'\n        onReorder={setSongs}\n        getKey={(song) => song.title}\n        getLabel={(song) => song.title}\n        renderItem={(song) => (\n          <SongRow song={song} onRemove={() => remove(song)} />\n        )}\n      />\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "sortable"
+  ],
+  "type": "registry:component"
+}

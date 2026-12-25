@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-01",
+  "title": "Photos of a stay",
+  "description": "Five photos with captions, on a card that counts the nights.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/carousel.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/mesh-tile.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/carousel/carousel-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { HeartIcon } from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  Carousel,\n  CarouselArrows,\n  CarouselContent,\n  CarouselCount,\n  CarouselDots,\n  CarouselItem,\n} from '@/registry/ndeko/ui/carousel';\nimport { MeshTile } from '@/registry/ndeko/ui/mesh-tile';\n\nconst CARD =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-sm overflow-hidden rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst CAPTION =\n  'bg-card/90 absolute start-2 bottom-2 max-w-[calc(100%-1rem)] truncate rounded-md px-2 py-1 text-xs font-medium';\n\nconst ROOMS = [\n  { caption: 'Living room, facing the lake', seed: 'attic living' },\n  { caption: 'Kitchen with the old stove', seed: 'attic kitchen' },\n  { caption: 'Bedroom under the roof', seed: 'attic bedroom' },\n  { caption: 'Bathroom, round mirror', seed: 'attic bath' },\n  { caption: 'Terrace, evening sun', seed: 'attic terrace' },\n];\n\nconst NIGHTLY = 95;\n\nfunction saveLabelOf(isSaved: boolean) {\n  if (isSaved) {\n    return 'Remove from saved stays';\n  }\n  return 'Save this stay';\n}\n\nfunction heartClassOf(isSaved: boolean) {\n  if (isSaved) {\n    return 'fill-current text-destructive-ink scale-110 transition-[scale] duration-150';\n  }\n  return 'transition-[scale] duration-150';\n}\n\nfunction nightsTextOf(nights: number) {\n  const total = nights * NIGHTLY;\n  if (nights === 1) {\n    return `1 night, $${total}`;\n  }\n  return `${nights} nights, $${total}`;\n}\n\nexport default function Carousel01() {\n  const [isSaved, setIsSaved] = useState(false);\n  const [nights, setNights] = useState(2);\n\n  return (\n    <article aria-label='Copper Attic' className={CARD}>\n      <Carousel aria-label='Photos of Copper Attic' className='rounded-lg'>\n        <CarouselContent>\n          {ROOMS.map(({ caption, seed }) => (\n            <CarouselItem key={seed} className='relative'>\n              <MeshTile\n                seed={seed}\n                className='aspect-[4/3] h-auto w-full rounded-lg'\n              />\n              <p className={CAPTION}>{caption}</p>\n            </CarouselItem>\n          ))}\n        </CarouselContent>\n        <div className='flex h-10 items-center justify-between gap-2 px-1.5 pt-1.5'>\n          <CarouselDots />\n          <div className='flex items-center gap-2'>\n            <CarouselCount className='text-muted-foreground text-xs tabular-nums' />\n            <CarouselArrows />\n          </div>\n        </div>\n      </Carousel>\n      <div className='flex flex-col gap-3 p-2.5'>\n        <div className='flex items-start justify-between gap-3'>\n          <div className='min-w-0'>\n            <h3 className='truncate text-sm font-medium'>Copper Attic</h3>\n            <p className='text-muted-foreground text-xs'>\n              Vellin Lake, sleeps 3\n            </p>\n          </div>\n          <Button\n            variant='ghost'\n            size='icon'\n            aria-pressed={isSaved}\n            aria-label={saveLabelOf(isSaved)}\n            onClick={() => setIsSaved(!isSaved)}\n          >\n            <HeartIcon className={heartClassOf(isSaved)} />\n          </Button>\n        </div>\n        <div className='flex items-center justify-between gap-2'>\n          <p\n            aria-live='polite'\n            className='text-[13px] font-medium tabular-nums'\n          >\n            {nightsTextOf(nights)}\n          </p>\n          <div className='flex gap-1'>\n            <Button\n              variant='outline'\n              disabled={nights === 1}\n              onClick={() => setNights(nights - 1)}\n            >\n              One night less\n            </Button>\n            <Button\n              variant='outline'\n              disabled={nights === 14}\n              onClick={() => setNights(nights + 1)}\n            >\n              One more\n            </Button>\n          </div>\n        </div>\n      </div>\n    </article>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "carousel"
+  ],
+  "type": "registry:component"
+}

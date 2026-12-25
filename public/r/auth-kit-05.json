@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-05",
+  "title": "Magic link",
+  "description": "The page waits for the emailed link, notices when it opens and says when it has expired.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/recipes.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-05.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { ClockIcon, MailIcon, MailOpenIcon } from '@/registry/ndeko/lib/icons';\nimport { FOCUS_RING } from '@/registry/ndeko/lib/recipes';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  AuthCard,\n  AuthHead,\n  clockOf,\n  StepSwap,\n  useCountdown,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { DoneStep } from './_parts/done-step';\nimport { StepAction } from './_parts/step-action';\n\nconst LINK_SECONDS = 90;\n\nconst EMAIL = 'amara.diallo@halden.example';\n\nconst MESSAGE =\n  'bg-foreground/[0.03] hover:bg-foreground/[0.06] flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start transition-colors duration-150';\n\ntype LinkState = 'waiting' | 'opened' | 'expired';\n\nfunction shownStateOf(state: LinkState, seconds: number) {\n  const hasRunOut = state === 'waiting' && seconds === 0;\n  if (hasRunOut) {\n    return 'expired';\n  }\n  return state;\n}\n\nexport default function AuthKit05() {\n  const [state, setState] = useState<LinkState>('waiting');\n  const [seconds, setSeconds] = useCountdown(LINK_SECONDS);\n  const shownState = shownStateOf(state, seconds);\n\n  function sendLink() {\n    setSeconds(LINK_SECONDS);\n    setState('waiting');\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={shownState}>\n        {shownState === 'waiting' && (\n          <>\n            <AuthHead\n              mark={<StatusOrb tone='info' glyph={<MailIcon />} />}\n              title='Open the link we sent'\n            >\n              It went to{' '}\n              <span className='text-foreground [overflow-wrap:anywhere]'>\n                {EMAIL}\n              </span>\n              . Keep this page open, it signs you in by itself.\n            </AuthHead>\n            <div className='flex flex-col gap-2'>\n              <button\n                type='button'\n                className={cn(MESSAGE, FOCUS_RING)}\n                onClick={() => setState('opened')}\n              >\n                <span\n                  aria-hidden='true'\n                  className='bg-primary size-2 shrink-0 rounded-full'\n                />\n                <span className='flex min-w-0 flex-1 flex-col'>\n                  <span className='truncate text-[13px] font-medium'>\n                    Sign in to Halden\n                  </span>\n                  <span className='text-muted-foreground truncate text-xs'>\n                    Preview inbox, open this message\n                  </span>\n                </span>\n                <MailOpenIcon className='text-muted-foreground size-4 shrink-0' />\n              </button>\n              <p className='text-muted-foreground flex items-center justify-center gap-1.5 pt-1 text-xs'>\n                <ClockIcon className='size-3.5' />\n                <span>\n                  The link works for{' '}\n                  <span className='text-foreground tabular-nums'>\n                    {clockOf(seconds)}\n                  </span>\n                </span>\n              </p>\n            </div>\n            <StepAction isQuiet onAction={() => setState('expired')}>\n              See the expired link\n            </StepAction>\n          </>\n        )}\n        {shownState === 'opened' && (\n          <DoneStep\n            title='Link opened, you are in'\n            action='Send another link'\n            onAction={sendLink}\n          >\n            This page noticed it. The link cannot be used twice.\n          </DoneStep>\n        )}\n        {shownState === 'expired' && (\n          <>\n            <div role='status'>\n              <AuthHead\n                mark={<StatusOrb tone='warning' />}\n                title='That link has expired'\n              >\n                Links stop working after a short while, so an old email cannot\n                open your account.\n              </AuthHead>\n            </div>\n            <Button\n              type='button'\n              size='lg'\n              className='w-full'\n              onClick={sendLink}\n            >\n              Send a new link\n            </Button>\n          </>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-05.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

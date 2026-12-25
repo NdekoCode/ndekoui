@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-moves",
+  "title": "Page moves",
+  "description": "Three helpers that focus an element by id, bring it into view in its box, or scroll a box to it.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/page-moves.ts",
+      "content": "/** Waits for the next frame, so an element the same action just rendered can take the focus. */\nexport function focusOn(id: string) {\n  requestAnimationFrame(() => document.getElementById(id)?.focus());\n}\n\nfunction scrollIntoBox(boxId: string, id: string, gap: number) {\n  const box = document.getElementById(boxId);\n  const target = document.getElementById(id);\n  if (!box || !target) {\n    return;\n  }\n  const frame = box.getBoundingClientRect();\n  const place = target.getBoundingClientRect();\n  const above = place.top - gap - frame.top;\n  const below = place.bottom + gap - frame.bottom;\n  if (above < 0) {\n    box.scrollTop += above;\n    return;\n  }\n  if (below > 0) {\n    box.scrollTop += below;\n  }\n}\n\n/** Scrolls the box only as far as needed to show the element, never the page around it. */\nexport function revealIn(boxId: string, id: string, gap: number) {\n  requestAnimationFrame(() => scrollIntoBox(boxId, id, gap));\n}\n\nfunction scrollBehaviorOf(isCalm: boolean): ScrollBehavior {\n  if (isCalm) {\n    return 'instant';\n  }\n  return 'smooth';\n}\n\n/** Scrolls the box until the element sits at its top. */\nexport function scrollToStart(boxId: string, id: string, gap: number) {\n  const box = document.getElementById(boxId);\n  const target = document.getElementById(id);\n  if (!box || !target) {\n    return;\n  }\n  const frame = box.getBoundingClientRect();\n  const place = target.getBoundingClientRect();\n  const offset = place.top - frame.top;\n  const preference = matchMedia('(prefers-reduced-motion: reduce)');\n  box.scrollTo({\n    top: box.scrollTop + offset - gap,\n    behavior: scrollBehaviorOf(preference.matches),\n  });\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

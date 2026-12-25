@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-01",
+  "title": "Review of a stay",
+  "description": "One mark per part of the stay and the average that comes out.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/animated-size.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/drawn-check.json",
+    "https://ui.ndekocode.dev/r/mesh-tile.json",
+    "https://ui.ndekocode.dev/r/rating.json",
+    "https://ui.ndekocode.dev/r/textarea.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/rating/rating-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { AnimatedSize } from '@/registry/ndeko/ui/animated-size';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { DrawnCheck } from '@/registry/ndeko/ui/drawn-check';\nimport { MeshTile } from '@/registry/ndeko/ui/mesh-tile';\nimport { Rating, ratingTextOf } from '@/registry/ndeko/ui/rating';\nimport { Textarea } from '@/registry/ndeko/ui/textarea';\n\nconst CARD =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-md rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst PARTS = ['Comfort', 'Cleanliness', 'Welcome', 'Location'];\n\nconst NO_SCORES = PARTS.map(() => 0);\n\nfunction averageOf(scores: number[]) {\n  const given = scores.filter((score) => score > 0);\n  if (given.length === 0) {\n    return 0;\n  }\n  let total = 0;\n  for (const score of given) {\n    total += score;\n  }\n  return total / given.length;\n}\n\nfunction leftTextOf(left: number) {\n  if (left === 0) {\n    return 'Ready to send.';\n  }\n  if (left === 1) {\n    return '1 part left to rate.';\n  }\n  return `${left} parts left to rate.`;\n}\n\nfunction averageTextOf(average: number) {\n  if (average === 0) {\n    return 'No score yet';\n  }\n  return `${average.toFixed(1)} on average`;\n}\n\nexport default function Rating01() {\n  const [scores, setScores] = useState(NO_SCORES);\n  const [comment, setComment] = useState('');\n  const [isSent, setIsSent] = useState(false);\n  const average = averageOf(scores);\n  const left = scores.filter((score) => score === 0).length;\n  const sentComment = comment.trim();\n\n  return (\n    <section aria-label='Your stay' className={CARD}>\n      <AnimatedSize>\n        <div className='flex items-center gap-3 pb-4'>\n          <MeshTile\n            seed='Copper Attic'\n            className='size-12 shrink-0 rounded-lg'\n          />\n          <div className='min-w-0 flex-1'>\n            <h3 className='truncate text-sm font-medium'>\n              Copper Attic, two nights\n            </h3>\n            <p\n              aria-live='polite'\n              className='text-muted-foreground text-xs tabular-nums'\n            >\n              {averageTextOf(average)}\n            </p>\n          </div>\n        </div>\n        {isSent ? (\n          <div\n            key='sent'\n            className='flex flex-col items-center gap-3 py-2 text-center'\n          >\n            <DrawnCheck tone='success' className='size-9' />\n            <p className='text-sm font-medium'>Your review is with the host</p>\n            <Rating label='Your average' value={average} readOnly />\n            {sentComment && (\n              <p className='text-muted-foreground text-[13px] text-pretty'>\n                {sentComment}\n              </p>\n            )}\n            <Button variant='outline' onClick={() => setIsSent(false)}>\n              Change my review\n            </Button>\n          </div>\n        ) : (\n          <div key='form' className='flex flex-col gap-4'>\n            <ul className='flex flex-col gap-1'>\n              {PARTS.map((part, index) => (\n                <li\n                  key={part}\n                  className='flex h-9 items-center justify-between gap-3'\n                >\n                  <span className='text-[13px]'>{part}</span>\n                  <div className='flex items-center gap-2'>\n                    <span className='text-muted-foreground text-xs tabular-nums'>\n                      {ratingTextOf(scores[index], 5)}\n                    </span>\n                    <Rating\n                      label={part}\n                      value={scores[index]}\n                      onValueChange={(next) =>\n                        setScores(scores.with(index, next))\n                      }\n                    />\n                  </div>\n                </li>\n              ))}\n            </ul>\n            <Textarea\n              className='min-h-20'\n              aria-label='Comment for the host'\n              placeholder='Anything the host should know'\n              value={comment}\n              onChange={(event) => setComment(event.target.value)}\n            />\n            <div className='flex items-center justify-between gap-3'>\n              <p className='text-muted-foreground text-xs tabular-nums'>\n                {leftTextOf(left)}\n              </p>\n              <Button disabled={left > 0} onClick={() => setIsSent(true)}>\n                Send the review\n              </Button>\n            </div>\n          </div>\n        )}\n      </AnimatedSize>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "rating"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-13",
+  "title": "Two-factor set-up",
+  "description": "A real QR code, the same key to type by hand, and a code to prove it works.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/copy-button.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/otp-field.json",
+    "https://ui.ndekocode.dev/r/qr-code.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-13.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  AuthCard,\n  AuthHead,\n  StepSwap,\n  SubmitButton,\n} from '@/registry/ndeko/ui/auth-card';\nimport { CopyButton } from '@/registry/ndeko/ui/copy-button';\nimport { QrCode } from '@/registry/ndeko/ui/qr-code';\n\nimport { CodeCheckField, useCodeCheck } from './_parts/code-check';\nimport { DoneStep } from './_parts/done-step';\nimport { PreviewNote } from './_parts/preview-note';\n\nconst PREVIEW_CODE = '135790';\n\nconst SETUP_KEY = 'K7QXM2VD5TRB4HWC';\n\nconst SETUP_KEY_LABEL = 'K7QX M2VD 5TRB 4HWC';\n\nconst SETUP_URI =\n  'otpauth://totp/Halden:zola.mbeki@halden.example?secret=K7QXM2VD5TRB4HWC&issuer=Halden';\n\nconst STEP_NUMBER =\n  'bg-foreground/[0.06] flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-medium tabular-nums';\n\ntype SetupStepProps = {\n  number: number;\n  title: string;\n  children: React.ReactNode;\n};\n\nfunction SetupStep({ number, title, children }: SetupStepProps) {\n  return (\n    <li className='flex gap-3'>\n      <span aria-hidden='true' className={STEP_NUMBER}>\n        {number}\n      </span>\n      <div className='flex min-w-0 flex-1 flex-col gap-3 pt-0.5'>\n        <h3 className='text-[13px] font-medium text-pretty'>{title}</h3>\n        {children}\n      </div>\n    </li>\n  );\n}\n\nexport default function AuthKit13() {\n  const [step, setStep] = useState<'set-up' | 'done'>('set-up');\n  const check = useCodeCheck(PREVIEW_CODE, () => setStep('done'));\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    check.submit();\n  }\n\n  function startOver() {\n    check.reset();\n    setStep('set-up');\n  }\n\n  return (\n    <AuthCard className='max-w-lg'>\n      <StepSwap stepKey={step}>\n        {step === 'done' && (\n          <DoneStep\n            title='Two-factor sign in is on'\n            action='Set up again'\n            onAction={startOver}\n          >\n            From now on we ask for a code from your app after your password.\n          </DoneStep>\n        )}\n        {step === 'set-up' && (\n          <>\n            <AuthHead title='Add an authenticator app'>\n              It shows a new code every thirty seconds, even offline.\n            </AuthHead>\n            <form noValidate onSubmit={submit} className='flex flex-col gap-6'>\n              <ol className='flex flex-col gap-6'>\n                <SetupStep\n                  number={1}\n                  title='Scan this code with your authenticator app'\n                >\n                  <div className='flex flex-col gap-4 sm:flex-row sm:items-center'>\n                    <QrCode\n                      value={SETUP_URI}\n                      label='QR code that adds Halden to your authenticator app'\n                      className='hairline-ring ring-border size-44 self-center'\n                    />\n                    <div className='flex min-w-0 flex-1 flex-col gap-2'>\n                      <p className='text-muted-foreground text-xs text-pretty'>\n                        No camera at hand? Type this key in the app instead.\n                      </p>\n                      <div className='bg-foreground/[0.04] flex items-center gap-2 rounded-lg py-1.5 pr-1.5 pl-3'>\n                        <code className='min-w-0 flex-1 font-mono text-xs break-words'>\n                          {SETUP_KEY_LABEL}\n                        </code>\n                        <CopyButton\n                          text={SETUP_KEY}\n                          label='Copy the setup key'\n                        />\n                      </div>\n                    </div>\n                  </div>\n                </SetupStep>\n                <SetupStep number={2} title='Type the code the app shows now'>\n                  <div className='max-w-80'>\n                    <CodeCheckField check={check} label='Six digit code' />\n                  </div>\n                </SetupStep>\n              </ol>\n              <SubmitButton\n                label='Turn on two-factor sign in'\n                workingLabel='Checking the code'\n                isWorking={check.isChecking}\n              />\n            </form>\n            <PreviewNote\n              text='The setup key is made up. The code this preview accepts is'\n              secret={PREVIEW_CODE}\n            />\n          </>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-13.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/code-check.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { CODE_LENGTH, CodeField } from './code-field';\nimport { useAfter } from './timing';\n\nconst CHECK_MS = 900;\n\nconst MISMATCH = 'That code does not match. Check it and try again';\n\nexport type CodeCheck = {\n  code: string;\n  error: string | null;\n  isChecking: boolean;\n  change: (text: string) => void;\n  complete: (text: string) => void;\n  submit: () => void;\n  reset: () => void;\n};\n\nexport function useCodeCheck(expected: string, onRight: () => void): CodeCheck {\n  const [code, setCode] = useState('');\n  const [error, setError] = useState<string | null>(null);\n  const [checking, setChecking] = useState<string | null>(null);\n  const isChecking = checking !== null;\n\n  useAfter(isChecking, CHECK_MS, () => {\n    setChecking(null);\n    if (checking === expected) {\n      onRight();\n      return;\n    }\n    setError(MISMATCH);\n  });\n\n  function change(text: string) {\n    setCode(text);\n    setError(null);\n  }\n\n  function submit() {\n    if (isChecking) {\n      return;\n    }\n    if (code.length !== CODE_LENGTH) {\n      setError(`Enter the ${CODE_LENGTH} digits`);\n      return;\n    }\n    setChecking(code);\n  }\n\n  function reset() {\n    setCode('');\n    setError(null);\n    setChecking(null);\n  }\n\n  return {\n    code,\n    error,\n    isChecking,\n    change,\n    complete: setChecking,\n    submit,\n    reset,\n  };\n}\n\ntype CodeCheckFieldProps = {\n  check: CodeCheck;\n  label: string;\n  autoFocus?: boolean;\n};\n\nexport function CodeCheckField({\n  check,\n  label,\n  autoFocus = false,\n}: CodeCheckFieldProps) {\n  return (\n    <CodeField\n      label={label}\n      value={check.code}\n      error={check.error}\n      readOnly={check.isChecking}\n      autoFocus={autoFocus}\n      onValueChange={check.change}\n      onValueComplete={check.complete}\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/code-check.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/code-field.tsx",
+      "content": "'use client';\n\nimport { Fragment } from 'react';\n\nimport { ErrorPresence } from '@/registry/ndeko/ui/auth-card';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport {\n  OTPField,\n  OTPFieldInput,\n  OTPFieldSeparator,\n} from '@/registry/ndeko/ui/otp-field';\n\nexport const CODE_LENGTH = 6;\n\nconst SEPARATOR_AFTER = 2;\n\nconst SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);\n\ntype CodeFieldProps = {\n  label: string;\n  value: string;\n  error: string | null;\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  onValueChange: (value: string) => void;\n  onValueComplete: (value: string) => void;\n};\n\nexport function CodeField({\n  label,\n  value,\n  error,\n  readOnly = false,\n  autoFocus = false,\n  onValueChange,\n  onValueComplete,\n}: CodeFieldProps) {\n  const hasError = error !== null;\n\n  return (\n    <Field invalid={hasError} className='gap-0'>\n      <FieldLabel className='mb-1.5'>{label}</FieldLabel>\n      <OTPField\n        length={CODE_LENGTH}\n        value={value}\n        autoComplete='one-time-code'\n        readOnly={readOnly}\n        onValueChange={(text) => onValueChange(text)}\n        onValueComplete={(text) => onValueComplete(text)}\n        className='justify-between gap-1.5 sm:gap-2'\n      >\n        {SLOTS.map((index) => (\n          <Fragment key={index}>\n            <OTPFieldInput\n              aria-label={`Digit ${index + 1} of ${CODE_LENGTH}`}\n              autoFocus={autoFocus && index === 0}\n              className='size-9 sm:size-11'\n            />\n            {index === SEPARATOR_AFTER && <OTPFieldSeparator />}\n          </Fragment>\n        ))}\n      </OTPField>\n      <ErrorPresence error={error} />\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/code-field.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/preview-note.tsx",
+      "content": "const NOTE =\n  'bg-foreground/[0.03] text-muted-foreground rounded-lg px-3 py-2 text-xs text-pretty';\n\ntype PreviewNoteProps = {\n  text: string;\n  secret?: string;\n};\n\nexport function PreviewNote({ text, secret }: PreviewNoteProps) {\n  return (\n    <p className={NOTE}>\n      {text}\n      {secret && (\n        <>\n          {' '}\n          <span className='text-foreground font-medium whitespace-nowrap tabular-nums'>\n            {secret}\n          </span>\n        </>\n      )}\n    </p>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/preview-note.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

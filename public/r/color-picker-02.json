@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-02",
+  "title": "Swatches by family",
+  "description": "Twenty four colors in four families, walked with the arrow keys.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/color-picker.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/color-picker/color-picker-02.tsx",
+      "content": "'use client';\n\nimport { useState, type KeyboardEvent } from 'react';\n\nimport { FolderIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { ColorSwatches, type Color } from '@/registry/ndeko/ui/color-picker';\n\nimport { CARD, colorOf } from './_parts/surface';\n\nconst FAMILIES = [\n  {\n    name: 'Calm',\n    colors: ['#0F766E', '#0E7490', '#0369A1', '#4338CA', '#64748B', '#57534E'],\n  },\n  {\n    name: 'Warm',\n    colors: ['#B91C1C', '#C2410C', '#B45309', '#A16207', '#9F1239', '#7C2D12'],\n  },\n  {\n    name: 'Bright',\n    colors: ['#EF4444', '#F59E0B', '#22C55E', '#06B6D4', '#6366F1', '#EC4899'],\n  },\n  {\n    name: 'Soft',\n    colors: ['#FCA5A5', '#FCD34D', '#86EFAC', '#67E8F9', '#A5B4FC', '#F9A8D4'],\n  },\n];\n\nconst EVERY_COLOR = FAMILIES.flatMap((family) => family.colors);\n\nconst FIRST_COLOR = colorOf('#0E7490');\n\nconst STEPS: Record<string, number> = {\n  ArrowRight: 1,\n  ArrowLeft: -1,\n  ArrowDown: 6,\n  ArrowUp: -6,\n};\n\nfunction familyOf(color: Color) {\n  const hex = color.hex();\n  const found = FAMILIES.find((family) => family.colors.includes(hex));\n  return found?.name ?? 'Custom';\n}\n\nfunction folderStyleOf(color: Color) {\n  const hex = color.hex();\n  return {\n    color: hex,\n    background: `color-mix(in oklab,${hex} 14%,transparent)`,\n  };\n}\n\nfunction movedOf(color: Color, step: number) {\n  const index = EVERY_COLOR.indexOf(color.hex());\n  const start = Math.max(index, 0);\n  const count = EVERY_COLOR.length;\n  const next = (start + step + count) % count;\n  return colorOf(EVERY_COLOR[next]);\n}\n\nexport default function ColorPicker02() {\n  const [color, setColor] = useState(FIRST_COLOR);\n\n  function pressKey(event: KeyboardEvent) {\n    const step = STEPS[event.key];\n    if (step === undefined) {\n      return;\n    }\n    event.preventDefault();\n    setColor(movedOf(color, step));\n  }\n\n  return (\n    <section\n      aria-label='Folder color'\n      className={cn(CARD, 'flex w-full max-w-xs flex-col gap-4 p-4')}\n    >\n      <div className='flex items-center gap-3'>\n        <span\n          className='flex size-10 items-center justify-center rounded-lg transition-colors duration-150'\n          style={folderStyleOf(color)}\n        >\n          <FolderIcon className='size-5' />\n        </span>\n        <div className='flex min-w-0 flex-col'>\n          <span className='truncate text-sm font-medium'>Invoices 2026</span>\n          <span\n            role='status'\n            className='text-muted-foreground text-xs tabular-nums'\n          >\n            {`${familyOf(color)}, ${color.hex()}`}\n          </span>\n        </div>\n      </div>\n      <div className='flex flex-col gap-3' onKeyDown={pressKey}>\n        {FAMILIES.map((family) => (\n          <div key={family.name} className='flex items-center gap-3'>\n            <span className='text-muted-foreground w-12 text-xs'>\n              {family.name}\n            </span>\n            <ColorSwatches\n              label={family.name}\n              colors={family.colors}\n              value={color}\n              onPick={setColor}\n            />\n          </div>\n        ))}\n      </div>\n      <p className='text-muted-foreground text-xs'>\n        Arrow keys move through the colors.\n      </p>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker/color-picker-02.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/color-picker/_parts/surface.ts",
+      "content": "import { Color } from '@/registry/ndeko/ui/color-picker';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,scale] duration-200 ease-(--ease-out-strong) starting:scale-95 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100';\n\nexport const CHIP = 'hairline-ring ring-foreground/15 shrink-0 rounded-md';\n\nexport function fillStyleOf(color: Color) {\n  return { background: color.css() };\n}\n\nexport function colorOf(text: string) {\n  return Color.parse(text) ?? new Color(0, 0, 0);\n}\n\nexport function ratioTextOf(ratio: number) {\n  const floored = Math.floor(ratio * 100) / 100;\n  return `${floored.toFixed(2)} to 1`;\n}\n\nexport function gradeOf(ratio: number) {\n  if (ratio >= 7) {\n    return 'AAA';\n  }\n  if (ratio >= 4.5) {\n    return 'AA';\n  }\n  if (ratio >= 3) {\n    return 'Large text only';\n  }\n  return 'Too low';\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker/_parts/surface.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "color-picker"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-14",
+  "title": "Backup codes",
+  "description": "Ten codes to copy, download or print, kept behind a confirmation that they are saved.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/checkbox.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/label.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-14.tsx",
+      "content": "'use client';\n\nimport { useId, useState } from 'react';\nimport { toast } from 'sonner';\n\nimport {\n  CopyIcon,\n  DownloadIcon,\n  LifeBuoyIcon,\n  PrinterIcon,\n  RefreshCwIcon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  AuthCard,\n  AuthHead,\n  AuthMark,\n  StepSwap,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Checkbox } from '@/registry/ndeko/ui/checkbox';\nimport { Label } from '@/registry/ndeko/ui/label';\n\nimport { downloadSheet, printSheet } from './_parts/code-sheet';\nimport { DoneStep } from './_parts/done-step';\nimport { StepAction } from './_parts/step-action';\n\nconst FILE_NAME = 'halden-backup-codes.txt';\n\nconst SHEET_TITLE = 'Halden backup codes. Each one works once.';\n\nconst CODE_SETS = [\n  [\n    '4k7m-x2pd',\n    '9tqr-h5wn',\n    'c3vb-8jfz',\n    'm6ya-2rkt',\n    'w8dn-q4hc',\n    '7pzx-v9me',\n    'f2jt-6kbs',\n    'h5gw-n3yr',\n    'r9cq-7xtd',\n    'b4sm-z8vp',\n  ],\n  [\n    't6wn-3qkz',\n    'x9fd-m7rb',\n    '2hvc-p4sy',\n    'j8kt-w5gn',\n    'q3zm-c6xd',\n    '5byr-9thf',\n    'n7pw-k2vj',\n    'g4sx-r8mq',\n    'd9ct-b3wz',\n    'v2hf-y6np',\n  ],\n];\n\ntype Step = 'codes' | 'replacing' | 'done';\n\nfunction sheetOf(codes: string[]) {\n  const lines = codes.join('\\n');\n  return `${SHEET_TITLE}\\n\\n${lines}\\n`;\n}\n\nasync function copySheet(sheet: string) {\n  try {\n    await navigator.clipboard.writeText(sheet);\n  } catch {\n    toast.error('Your browser refused the copy');\n    return;\n  }\n  toast.success('Codes copied');\n}\n\nexport default function AuthKit14() {\n  const checkboxId = useId();\n  const [step, setStep] = useState<Step>('codes');\n  const [set, setSet] = useState(0);\n  const [isSaved, setIsSaved] = useState(false);\n  const codes = CODE_SETS[set];\n  const sheet = sheetOf(codes);\n\n  function openCodes() {\n    setStep('codes');\n  }\n\n  function replace() {\n    const next = (set + 1) % CODE_SETS.length;\n    setSet(next);\n    setIsSaved(false);\n    setStep('codes');\n    toast.success('Ten new codes, the old ones no longer work');\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={step}>\n        {step === 'codes' && (\n          <>\n            <AuthHead\n              mark={\n                <AuthMark>\n                  <LifeBuoyIcon />\n                </AuthMark>\n              }\n              title='Save your backup codes'\n            >\n              One of these signs you in when your phone is lost. Each code works\n              once.\n            </AuthHead>\n            <ol\n              aria-label='Backup codes'\n              className='bg-foreground/[0.03] grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg px-4 py-4 text-center font-mono text-[13px]'\n            >\n              {codes.map((code) => (\n                <li key={code}>{code}</li>\n              ))}\n            </ol>\n            <div className='grid grid-cols-3 gap-2'>\n              <Button\n                type='button'\n                variant='outline'\n                onClick={() => copySheet(sheet)}\n              >\n                <CopyIcon />\n                Copy\n              </Button>\n              <Button\n                type='button'\n                variant='outline'\n                className='px-2'\n                onClick={() => downloadSheet(FILE_NAME, sheet)}\n              >\n                <DownloadIcon />\n                Download\n              </Button>\n              <Button\n                type='button'\n                variant='outline'\n                onClick={() => printSheet(sheet)}\n              >\n                <PrinterIcon />\n                Print\n              </Button>\n            </div>\n            <div className='flex items-start gap-2.5'>\n              <Checkbox\n                id={checkboxId}\n                checked={isSaved}\n                onCheckedChange={(next) => setIsSaved(next)}\n                className='mt-0.5'\n              />\n              <Label\n                htmlFor={checkboxId}\n                className='text-[13px] font-normal text-pretty'\n              >\n                I keep these codes somewhere other than this device\n              </Label>\n            </div>\n            <div className='flex flex-col gap-2'>\n              <Button\n                type='button'\n                size='lg'\n                className='w-full'\n                disabled={!isSaved}\n                onClick={() => setStep('done')}\n              >\n                Finish\n              </Button>\n              <StepAction isQuiet onAction={() => setStep('replacing')}>\n                <RefreshCwIcon />\n                Replace these codes\n              </StepAction>\n            </div>\n          </>\n        )}\n        {step === 'replacing' && (\n          <>\n            <AuthHead title='Replace all ten codes'>\n              The codes you saved or printed stop working right away.\n            </AuthHead>\n            <div className='flex flex-col gap-2'>\n              <Button\n                type='button'\n                variant='destructive'\n                size='lg'\n                className='w-full rounded-md'\n                onClick={replace}\n              >\n                Replace codes\n              </Button>\n              <StepAction isQuiet onAction={openCodes}>\n                Keep the current ones\n              </StepAction>\n            </div>\n          </>\n        )}\n        {step === 'done' && (\n          <DoneStep\n            title='Backup codes saved'\n            action='See the codes again'\n            onAction={openCodes}\n          >\n            We tell you when only two are left.\n          </DoneStep>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-14.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/code-sheet.ts",
+      "content": "export function downloadSheet(fileName: string, text: string) {\n  const file = new Blob([text], { type: 'text/plain;charset=utf-8' });\n  const url = URL.createObjectURL(file);\n  const link = document.createElement('a');\n  link.href = url;\n  link.download = fileName;\n  link.click();\n  setTimeout(() => URL.revokeObjectURL(url), 0);\n}\n\nexport function printSheet(text: string) {\n  const frame = document.createElement('iframe');\n  frame.setAttribute('aria-hidden', 'true');\n  frame.style.cssText = 'position:fixed;width:0;height:0;border:0';\n  document.body.append(frame);\n  const page = frame.contentDocument;\n  const view = frame.contentWindow;\n  if (!page || !view) {\n    frame.remove();\n    return;\n  }\n  const sheet = page.createElement('pre');\n  sheet.textContent = text;\n  page.body.append(sheet);\n  view.addEventListener('afterprint', () => frame.remove());\n  view.focus();\n  view.print();\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/code-sheet.ts"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

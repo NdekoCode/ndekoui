@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-01",
+  "title": "Color field",
+  "description": "A form field that shows the color and opens the full picker.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/color-picker.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/color-picker/color-picker-01.tsx",
+      "content": "'use client';\n\nimport { useId, useState } from 'react';\n\nimport { ChevronDownIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { ColorPicker } from '@/registry/ndeko/ui/color-picker';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\n\nimport { CHIP, colorOf, fillStyleOf } from './_parts/surface';\n\nconst SWATCHES = [\n  '#4F46E5',\n  '#0E7490',\n  '#15803D',\n  '#B45309',\n  '#BE123C',\n  '#7E22CE',\n  '#475569',\n];\n\nconst FIRST_COLOR = colorOf('#4F46E5');\n\nconst FIELD =\n  'bg-card hairline-ring ring-foreground/12 hover:bg-foreground/[0.02] focus-visible:ring-ring/30 flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-sm shadow-[0_1px_2px_rgb(0_0_0/0.05)] outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-[3px]';\n\nexport default function ColorPicker01() {\n  const labelId = useId();\n  const valueId = useId();\n  const [color, setColor] = useState(FIRST_COLOR);\n\n  return (\n    <div className='flex w-full max-w-xs flex-col gap-1.5'>\n      <span id={labelId} className='text-[13px] font-medium'>\n        Label color\n      </span>\n      <Popover>\n        <PopoverTrigger\n          className={FIELD}\n          aria-labelledby={`${labelId} ${valueId}`}\n        >\n          <span className={cn(CHIP, 'size-5')} style={fillStyleOf(color)} />\n          <span id={valueId} className='flex-1 truncate tabular-nums'>\n            {color.hex()}\n          </span>\n          <ChevronDownIcon className='text-muted-foreground size-4' />\n        </PopoverTrigger>\n        <PopoverContent className='w-72 p-3'>\n          <ColorPicker\n            value={color}\n            onValueChange={setColor}\n            swatches={SWATCHES}\n            showAlpha={false}\n          />\n        </PopoverContent>\n      </Popover>\n      <p className='text-muted-foreground text-xs'>\n        Used on the calendar and in the sidebar.\n      </p>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker/color-picker-01.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/color-picker/_parts/surface.ts",
+      "content": "import { Color } from '@/registry/ndeko/ui/color-picker';\n\nexport const CARD =\n  'bg-card hairline-ring ring-border rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const ENTER =\n  'transition-[opacity,scale] duration-200 ease-(--ease-out-strong) starting:scale-95 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100';\n\nexport const CHIP = 'hairline-ring ring-foreground/15 shrink-0 rounded-md';\n\nexport function fillStyleOf(color: Color) {\n  return { background: color.css() };\n}\n\nexport function colorOf(text: string) {\n  return Color.parse(text) ?? new Color(0, 0, 0);\n}\n\nexport function ratioTextOf(ratio: number) {\n  const floored = Math.floor(ratio * 100) / 100;\n  return `${floored.toFixed(2)} to 1`;\n}\n\nexport function gradeOf(ratio: number) {\n  if (ratio >= 7) {\n    return 'AAA';\n  }\n  if (ratio >= 4.5) {\n    return 'AA';\n  }\n  if (ratio >= 3) {\n    return 'Large text only';\n  }\n  return 'Too low';\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker/_parts/surface.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "color-picker"
+  ],
+  "type": "registry:component"
+}

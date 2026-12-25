@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tags-input-02",
+  "title": "Cook with what you have",
+  "description": "Name the ingredients and the dishes sort themselves by what is missing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/badge.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/empty-state.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/tags-input.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/words.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/tags-input/tags-input-02.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { RestaurantIcon } from '@/registry/ndeko/lib/icons';\nimport { countOf } from '@/registry/ndeko/lib/words';\nimport { Badge } from '@/registry/ndeko/ui/badge';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { EmptyState } from '@/registry/ndeko/ui/empty-state';\nimport { TagsInput } from '@/registry/ndeko/ui/tags-input';\n\nconst FRAME =\n  'bg-background hairline-ring ring-border flex w-full min-w-0 max-w-lg flex-col gap-1 rounded-2xl p-1';\n\nconst LIST =\n  'bg-card hairline-ring ring-border min-h-72 rounded-xl p-2 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\ntype Dish = {\n  name: string;\n  minutes: number;\n  needs: string[];\n};\n\nconst DISHES: Dish[] = [\n  {\n    name: 'Tomato and white bean stew',\n    minutes: 35,\n    needs: ['tomato', 'white beans', 'onion', 'garlic'],\n  },\n  {\n    name: 'Leek omelette',\n    minutes: 15,\n    needs: ['eggs', 'leek', 'butter'],\n  },\n  {\n    name: 'Lemon rice with peas',\n    minutes: 25,\n    needs: ['rice', 'lemon', 'peas', 'onion'],\n  },\n  {\n    name: 'Garlic mushrooms on toast',\n    minutes: 12,\n    needs: ['mushrooms', 'garlic', 'bread', 'butter'],\n  },\n  {\n    name: 'Chickpea salad',\n    minutes: 10,\n    needs: ['chickpeas', 'lemon', 'tomato', 'onion'],\n  },\n  {\n    name: 'Onion tart',\n    minutes: 55,\n    needs: ['onion', 'eggs', 'flour', 'butter'],\n  },\n];\n\nconst FIRST_HAVE = ['Onion', 'Garlic', 'Tomato'];\n\nconst PANTRY = [...new Set(DISHES.flatMap((dish) => dish.needs))];\n\ntype Match = {\n  dish: Dish;\n  missing: string[];\n};\n\nfunction matchOf(dish: Dish, have: string[]): Match {\n  const held = have.map((name) => name.toLowerCase());\n  const missing = dish.needs.filter((need) => !held.includes(need));\n  return { dish, missing };\n}\n\nfunction matchesOf(have: string[]) {\n  const matches = DISHES.map((dish) => matchOf(dish, have));\n  const started = matches.filter(\n    ({ dish, missing }) => missing.length < dish.needs.length\n  );\n  return started.sort(\n    (first, second) => first.missing.length - second.missing.length\n  );\n}\n\nfunction buyTextOf(missing: string[]) {\n  if (missing.length === 0) {\n    return 'You have everything';\n  }\n  return `Buy ${missing.join(', ')}`;\n}\n\nfunction toneOf(missing: string[]) {\n  if (missing.length === 0) {\n    return 'success';\n  }\n  return 'secondary';\n}\n\nfunction missingLabelOf(missing: string[]) {\n  if (missing.length === 0) {\n    return 'Ready';\n  }\n  return `${missing.length} missing`;\n}\n\nexport default function TagsInput02() {\n  const [have, setHave] = useState(FIRST_HAVE);\n  const matches = matchesOf(have);\n  const isEmpty = matches.length === 0;\n  const found = countOf(matches.length, 'dish', 'dishes');\n\n  return (\n    <section aria-label='Cook with what you have' className={FRAME}>\n      <div className='p-3'>\n        <TagsInput\n          label='What is in the kitchen'\n          placeholder='Add an ingredient'\n          value={have}\n          suggestions={PANTRY}\n          onValueChange={setHave}\n        />\n      </div>\n      <div className={LIST}>\n        <p\n          aria-live='polite'\n          className='text-muted-foreground px-2 py-1 text-xs tabular-nums'\n        >\n          {found} you can start\n        </p>\n        {isEmpty && (\n          <EmptyState\n            title='No dish uses these'\n            description='Try onion, eggs or lemon.'\n            icon={<RestaurantIcon />}\n          >\n            <Button variant='outline' onClick={() => setHave(FIRST_HAVE)}>\n              Start from the basics\n            </Button>\n          </EmptyState>\n        )}\n        <ul>\n          {matches.map(({ dish, missing }) => (\n            <li\n              key={dish.name}\n              className='flex items-center gap-3 px-2 py-2 transition-opacity duration-200 starting:opacity-0'\n            >\n              <div className='min-w-0 flex-1'>\n                <p className='truncate text-[13px] font-medium'>{dish.name}</p>\n                <p className='text-muted-foreground truncate text-xs'>\n                  {buyTextOf(missing)}\n                </p>\n              </div>\n              <span className='text-muted-foreground shrink-0 text-xs tabular-nums'>\n                {dish.minutes} min\n              </span>\n              <Badge variant={toneOf(missing)}>{missingLabelOf(missing)}</Badge>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "tags-input"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-20",
+  "title": "Session expired",
+  "description": "Signing back in happens over the page, and the unfinished draft stays underneath.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/chat-motion.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/inline-sheet.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/label.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/textarea.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-20.tsx",
+      "content": "'use client';\n\nimport { useId, useState } from 'react';\n\nimport { BoxIcon, ClockIcon, HistoryIcon } from '@/registry/ndeko/lib/icons';\nimport { AuthHead, SubmitButton } from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Field } from '@/registry/ndeko/ui/field';\nimport { InlineSheet } from '@/registry/ndeko/ui/inline-sheet';\nimport { Label } from '@/registry/ndeko/ui/label';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\nimport { Textarea } from '@/registry/ndeko/ui/textarea';\n\nimport { AccountChip } from './_parts/account-chip';\nimport { PasswordField } from './_parts/password-field';\nimport { PreviewNote } from './_parts/preview-note';\nimport { useAfter } from './_parts/timing';\n\nconst WORK_MS = 1000;\n\nconst FIRST_DRAFT =\n  'The clinic moves to Mountain Road in March. Patients keep their file number, and the night line stays open during the move.';\n\nconst STAGE =\n  'bg-background hairline-ring ring-border relative flex min-h-[34rem] w-full min-w-0 max-w-4xl flex-col overflow-hidden rounded-xl';\n\nconst MESSAGES = {\n  expired: 'Your session expired. Sign in to continue.',\n  working: 'Signing in',\n  restored: 'Signed in again. Your draft is still here.',\n};\n\ntype Session = keyof typeof MESSAGES;\n\nfunction stayOpen() {}\n\nexport default function AuthKit20() {\n  const draftId = useId();\n  const [session, setSession] = useState<Session>('expired');\n  const [draft, setDraft] = useState(FIRST_DRAFT);\n  const [password, setPassword] = useState('');\n  const [error, setError] = useState<string | null>(null);\n  const [round, setRound] = useState(0);\n  const isWorking = session === 'working';\n  const isRestored = session === 'restored';\n  const isLocked = !isRestored;\n\n  useAfter(isWorking, WORK_MS, () => setSession('restored'));\n\n  function changePassword(text: string) {\n    setPassword(text);\n    setError(null);\n  }\n\n  function submit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (password === '') {\n      setError('Enter your password');\n      return;\n    }\n    setError(null);\n    setSession('working');\n  }\n\n  function expire() {\n    setPassword('');\n    setRound(round + 1);\n    setSession('expired');\n  }\n\n  return (\n    <div className={STAGE}>\n      <header className='border-border flex h-14 shrink-0 items-center justify-between gap-3 border-b px-4'>\n        <span className='flex items-center gap-2 text-sm font-semibold'>\n          <BoxIcon className='size-4' />\n          Halden\n        </span>\n        <Button\n          type='button'\n          variant='outline'\n          disabled={isLocked}\n          onClick={expire}\n        >\n          <ClockIcon />\n          Expire again\n        </Button>\n      </header>\n      <div\n        inert={isLocked}\n        className='mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 p-4 sm:py-8'\n      >\n        <h2 className='text-lg font-semibold'>Note to patients</h2>\n        <Field className='gap-0'>\n          <Label htmlFor={draftId} className='mb-1.5'>\n            Draft\n          </Label>\n          <Textarea\n            id={draftId}\n            value={draft}\n            onChange={(event) => setDraft(event.target.value)}\n            className='min-h-40'\n          />\n        </Field>\n        {isRestored && (\n          <p className='text-muted-foreground flex items-center gap-2 text-[13px] transition-opacity duration-200 starting:opacity-0'>\n            <HistoryIcon className='size-4 shrink-0' />\n            Everything you typed before the session ended is still here.\n          </p>\n        )}\n      </div>\n      <InlineSheet\n        side='center'\n        isOpen={isLocked}\n        onClose={stayOpen}\n        label='Your session expired'\n        closeLabel='Sign in to continue'\n        closer='none'\n        panelClassName='max-w-sm'\n      >\n        <div className='flex flex-col gap-5 p-6'>\n          <AuthHead\n            mark={<StatusOrb tone='warning' glyph={<ClockIcon />} />}\n            title='Your session expired'\n          >\n            You were away for a while. Sign in and carry on where you stopped.\n          </AuthHead>\n          <AccountChip\n            name='Dr. Lena Okafor'\n            email='lena.okafor@halden.example'\n          />\n          <form noValidate onSubmit={submit} className='flex flex-col gap-4'>\n            <PasswordField\n              key={round}\n              label='Password'\n              value={password}\n              error={error}\n              autoComplete='current-password'\n              readOnly={isWorking}\n              autoFocus={round > 0}\n              onValueChange={changePassword}\n            />\n            <SubmitButton\n              label='Sign back in'\n              workingLabel='Signing in'\n              isWorking={isWorking}\n            />\n          </form>\n          <PreviewNote text='This preview accepts any password.' />\n        </div>\n      </InlineSheet>\n      <LiveRegion message={MESSAGES[session]} />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-20.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/account-chip.tsx",
+      "content": "import { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst CHIP =\n  'bg-foreground/[0.03] flex items-center gap-3 rounded-lg py-2 pr-2 pl-3';\n\ntype AccountChipProps = {\n  name: string;\n  email: string;\n  children?: React.ReactNode;\n};\n\nexport function AccountChip({ name, email, children }: AccountChipProps) {\n  return (\n    <div className={CHIP}>\n      <Avatar seed={email} />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{email}</span>\n      </span>\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/account-chip.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/password-field.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { EyeIcon, EyeOffIcon } from '@/registry/ndeko/lib/icons';\nimport { ErrorPresence } from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Swap } from '@/registry/ndeko/ui/chat-motion';\nimport { Field, FieldLabel } from '@/registry/ndeko/ui/field';\nimport { Input } from '@/registry/ndeko/ui/input';\n\nfunction revealOf(isRevealed: boolean) {\n  if (isRevealed) {\n    return { type: 'text', label: 'Hide password', glyph: <EyeOffIcon /> };\n  }\n  return { type: 'password', label: 'Show password', glyph: <EyeIcon /> };\n}\n\ntype PasswordFieldProps = {\n  label: string;\n  value: string;\n  error: string | null;\n  autoComplete: 'current-password' | 'new-password';\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  aside?: React.ReactNode;\n  onValueChange: (value: string) => void;\n  children?: React.ReactNode;\n};\n\nexport function PasswordField({\n  label,\n  value,\n  error,\n  autoComplete,\n  readOnly = false,\n  autoFocus = false,\n  aside,\n  onValueChange,\n  children,\n}: PasswordFieldProps) {\n  const [isRevealed, setIsRevealed] = useState(false);\n  const reveal = revealOf(isRevealed);\n  const hasError = error !== null;\n\n  return (\n    <Field invalid={hasError} className='gap-0'>\n      <div className='mb-1.5 flex items-center justify-between gap-3'>\n        <FieldLabel>{label}</FieldLabel>\n        {aside}\n      </div>\n      <div className='relative'>\n        <Input\n          type={reveal.type}\n          autoComplete={autoComplete}\n          autoCapitalize='none'\n          spellCheck={false}\n          readOnly={readOnly}\n          autoFocus={autoFocus}\n          value={value}\n          onValueChange={(text) => onValueChange(text)}\n          className='pr-10'\n        />\n        <Button\n          type='button'\n          variant='ghost'\n          size='icon-sm'\n          aria-label={reveal.label}\n          aria-pressed={isRevealed}\n          onClick={() => setIsRevealed(!isRevealed)}\n          className='text-muted-foreground absolute top-1/2 right-0.5 -translate-y-1/2'\n        >\n          <Swap swapKey={String(isRevealed)}>{reveal.glyph}</Swap>\n        </Button>\n      </div>\n      <ErrorPresence error={error} />\n      {children}\n    </Field>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/password-field.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/preview-note.tsx",
+      "content": "const NOTE =\n  'bg-foreground/[0.03] text-muted-foreground rounded-lg px-3 py-2 text-xs text-pretty';\n\ntype PreviewNoteProps = {\n  text: string;\n  secret?: string;\n};\n\nexport function PreviewNote({ text, secret }: PreviewNoteProps) {\n  return (\n    <p className={NOTE}>\n      {text}\n      {secret && (\n        <>\n          {' '}\n          <span className='text-foreground font-medium whitespace-nowrap tabular-nums'>\n            {secret}\n          </span>\n        </>\n      )}\n    </p>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/preview-note.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

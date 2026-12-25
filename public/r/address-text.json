@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "address-text",
+  "title": "Address text",
+  "description": "A long address shortened in the middle, with a copy button and the full text on focus.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/copy-button.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/ui/address-text.tsx",
+      "content": "import { cn } from '@/registry/ndeko/lib/utils';\nimport { CopyButton } from '@/registry/ndeko/ui/copy-button';\n\nconst ADDRESS = 'inline-flex max-w-full min-w-0 items-center gap-1';\n\nconst VALUE =\n  'group/value focus-visible:ring-ring/25 min-w-0 rounded-sm px-1 font-mono text-[13px] break-all outline-none focus-visible:ring-[3px]';\n\nconst SHORT = 'whitespace-nowrap group-focus/value:hidden';\n\nconst FULL = 'hidden group-focus/value:inline';\n\nconst HEAD = 8;\n\nconst TAIL = 6;\n\nexport function shortAddressOf(address: string) {\n  const characters = Array.from(address);\n  const shortest = HEAD + TAIL + 1;\n  if (characters.length <= shortest) {\n    return address;\n  }\n  const head = characters.slice(0, HEAD).join('');\n  const tail = characters.slice(-TAIL).join('');\n  return `${head}…${tail}`;\n}\n\nexport type AddressTextProps = {\n  value: string;\n  /** What the copy button does, as an action: \"Copy address\". */\n  copyLabel?: string;\n  isCopyable?: boolean;\n  className?: string;\n};\n\n/** An address cut in its middle, shown whole while it has the focus. */\nexport function AddressText({\n  value,\n  copyLabel = 'Copy address',\n  isCopyable = true,\n  className,\n}: AddressTextProps) {\n  return (\n    <span data-slot='address-text' className={cn(ADDRESS, className)}>\n      <span tabIndex={0} className={VALUE}>\n        <span className='sr-only'>{value}</span>\n        <span aria-hidden='true' className={SHORT}>\n          {shortAddressOf(value)}\n        </span>\n        <span aria-hidden='true' className={FULL}>\n          {value}\n        </span>\n      </span>\n      {isCopyable && <CopyButton text={value} label={copyLabel} />}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "type": "registry:ui"
+}

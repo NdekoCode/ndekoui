@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-03",
+  "title": "Days of the week",
+  "description": "Several days in view, and the details of the one you pick.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/badge.json",
+    "https://ui.ndekocode.dev/r/carousel.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/carousel/carousel-03.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { Badge } from '@/registry/ndeko/ui/badge';\nimport {\n  Carousel,\n  CarouselArrows,\n  CarouselContent,\n  CarouselItem,\n} from '@/registry/ndeko/ui/carousel';\n\nconst CARD =\n  'bg-background hairline-ring ring-border w-full min-w-0 max-w-2xl rounded-2xl p-4';\n\nconst DAY =\n  'bg-card hairline-ring ring-border focus-visible:ring-ring flex w-full cursor-pointer flex-col items-start gap-2 rounded-xl p-3 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[background-color,scale] duration-150 outline-none active:scale-[0.98] focus-visible:ring-2';\n\nconst DAY_ON = 'bg-primary/[0.08] ring-primary/50';\n\nconst PEEK = 2.4;\n\nconst OUTINGS = [\n  {\n    day: 'Mon 4',\n    title: 'Dawn bird walk',\n    detail:\n      'Meet at the weir at 5:40. Two hours, flat ground, bring binoculars if you have some.',\n    places: 6,\n  },\n  {\n    day: 'Tue 5',\n    title: 'Bread from the wood oven',\n    detail: 'Shape a loaf at 14:00, take it home warm at 17:00.',\n    places: 2,\n  },\n  {\n    day: 'Wed 6',\n    title: 'Rowing for beginners',\n    detail: 'Life jackets are there. You will get wet up to the knees.',\n    places: 0,\n  },\n  {\n    day: 'Thu 7',\n    title: 'Map reading',\n    detail: 'Three hours in the hills with a paper map and no phone.',\n    places: 9,\n  },\n  {\n    day: 'Fri 8',\n    title: 'Moth evening',\n    detail: 'A lamp, a white sheet and a biologist. Starts at 21:30.',\n    places: 14,\n  },\n  {\n    day: 'Sat 9',\n    title: 'Long ridge hike',\n    detail: 'Eighteen kilometres, 700 metres up. Good shoes only.',\n    places: 1,\n  },\n  {\n    day: 'Sun 10',\n    title: 'Quiet morning swim',\n    detail: 'The lake is at 17 degrees. Soup afterwards.',\n    places: 5,\n  },\n];\n\nfunction placesTextOf(places: number) {\n  if (places === 0) {\n    return 'Full';\n  }\n  if (places === 1) {\n    return '1 place left';\n  }\n  return `${places} places left`;\n}\n\nfunction placesToneOf(places: number) {\n  if (places === 0) {\n    return 'secondary';\n  }\n  if (places <= 2) {\n    return 'warning';\n  }\n  return 'success';\n}\n\nexport default function Carousel03() {\n  const [picked, setPicked] = useState(0);\n  const { day, title, detail } = OUTINGS[picked];\n\n  return (\n    <section aria-label='Outings of the week' className={CARD}>\n      <Carousel aria-label='Days' slidesPerView={PEEK} className='rounded-xl'>\n        <div className='flex items-center justify-between gap-3 pb-3'>\n          <h3 className='text-sm font-medium'>This week at the lodge</h3>\n          <CarouselArrows />\n        </div>\n        <CarouselContent>\n          {OUTINGS.map((outing, index) => {\n            const isPicked = index === picked;\n            return (\n              <CarouselItem key={outing.day} className='p-1'>\n                <button\n                  type='button'\n                  aria-pressed={isPicked}\n                  className={cn(DAY, isPicked && DAY_ON)}\n                  onClick={() => setPicked(index)}\n                >\n                  <span className='text-muted-foreground text-xs tabular-nums'>\n                    {outing.day}\n                  </span>\n                  <span className='line-clamp-2 min-h-10 text-[13px] leading-5 font-medium'>\n                    {outing.title}\n                  </span>\n                  <Badge variant={placesToneOf(outing.places)}>\n                    {placesTextOf(outing.places)}\n                  </Badge>\n                </button>\n              </CarouselItem>\n            );\n          })}\n        </CarouselContent>\n      </Carousel>\n      <div aria-live='polite' className='px-1 pt-3'>\n        <p className='text-[13px] font-medium'>{`${day}, ${title}`}</p>\n        <p className='text-muted-foreground min-h-10 text-[13px] text-pretty'>\n          {detail}\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "carousel"
+  ],
+  "type": "registry:component"
+}

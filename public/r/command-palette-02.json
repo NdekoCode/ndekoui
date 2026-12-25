@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-02",
+  "title": "Nested pages",
+  "description": "An order changed from the palette, one page per question, with a trail and a key to step back.",
+  "dependencies": [
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/command.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/kbd.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/command-palette/command-palette-02.tsx",
+      "content": "'use client';\n\nimport { Command } from 'cmdk';\nimport { useState } from 'react';\n\nimport {\n  ArrowLeftIcon,\n  CalendarIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CircleDashedIcon,\n  UserRoundIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  CommandEmpty,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from '@/registry/ndeko/ui/command';\nimport { Kbd } from '@/registry/ndeko/ui/kbd';\n\nimport { keepEnter } from './_parts/keep-enter';\nimport { FOOT, HINT, INNER, PALETTE } from './_parts/looks';\n\nconst CRUMB =\n  'bg-foreground/[0.06] flex h-6 items-center rounded-md px-2 text-xs font-medium transition-[opacity,translate] duration-200 ease-(--ease-out-strong) starting:-translate-x-1 starting:opacity-0 motion-reduce:transition-opacity';\n\nconst FACT = 'flex items-center justify-between gap-3 text-[13px]';\n\nconst VALUE = 'font-medium transition-opacity duration-200 starting:opacity-0';\n\nconst PAGES = [\n  {\n    id: 'baker',\n    title: 'Give to',\n    prompt: 'Find a baker',\n    icon: UserRoundIcon,\n    choices: ['Ines Varga', 'Milo Brandt', 'Suri Okafor', 'Tove Lindahl'],\n  },\n  {\n    id: 'stage',\n    title: 'Change the stage',\n    prompt: 'Pick a stage',\n    icon: CircleDashedIcon,\n    choices: ['Waiting', 'In the oven', 'Packed', 'Handed over'],\n  },\n  {\n    id: 'day',\n    title: 'Move to',\n    prompt: 'Pick a day',\n    icon: CalendarIcon,\n    choices: ['Today', 'Tomorrow', 'Friday', 'Next week'],\n  },\n] as const;\n\ntype PageId = (typeof PAGES)[number]['id'];\n\nconst FIRST_VALUES: Record<PageId, string> = {\n  baker: 'Milo Brandt',\n  stage: 'Waiting',\n  day: 'Friday',\n};\n\nexport default function CommandPalette02() {\n  const [pageId, setPageId] = useState<PageId | null>(null);\n  const [query, setQuery] = useState('');\n  const [values, setValues] = useState(FIRST_VALUES);\n  const page = PAGES.find(({ id }) => id === pageId);\n\n  function openPage(id: PageId | null) {\n    setPageId(id);\n    setQuery('');\n  }\n\n  function choose(id: PageId, choice: string) {\n    setValues({ ...values, [id]: choice });\n    openPage(null);\n  }\n\n  function pressKey(event: React.KeyboardEvent) {\n    const isErasingNothing = event.key === 'Backspace' && query === '';\n    const goesBack = event.key === 'Escape' || isErasingNothing;\n    if (goesBack && page) {\n      event.preventDefault();\n      event.stopPropagation();\n      openPage(null);\n    }\n  }\n\n  return (\n    <section\n      aria-label='Order with a palette'\n      className='flex w-full max-w-md flex-col gap-3'\n    >\n      <div className='bg-card hairline-ring ring-border flex flex-col gap-2 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]'>\n        <h3 className='text-sm font-medium'>Order 1042, 40 rye loaves</h3>\n        <dl className='flex flex-col gap-1.5' aria-live='polite'>\n          {PAGES.map(({ id, title }) => (\n            <div key={id} className={FACT}>\n              <dt className='text-muted-foreground'>{title}</dt>\n              <dd>\n                <span key={values[id]} className={VALUE}>\n                  {values[id]}\n                </span>\n              </dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n      <div className={PALETTE} onKeyDown={pressKey}>\n        <Command label='Change the order' className={INNER}>\n          <div className='flex h-9 items-center gap-1 px-2 pt-2'>\n            {page && (\n              <Button\n                variant='ghost'\n                size='icon-sm'\n                aria-label='Back to the order'\n                onKeyDown={keepEnter}\n                onClick={() => openPage(null)}\n              >\n                <ArrowLeftIcon />\n              </Button>\n            )}\n            <span className='text-muted-foreground px-1 text-xs'>\n              Order 1042\n            </span>\n            {page && (\n              <span key={page.id} className={CRUMB}>\n                {page.title}\n              </span>\n            )}\n          </div>\n          <CommandInput\n            placeholder={page?.prompt ?? 'What should change?'}\n            aria-label='Search a change'\n            value={query}\n            onValueChange={setQuery}\n          />\n          <CommandList className='h-44'>\n            <CommandEmpty>Nothing here has that name</CommandEmpty>\n            {!page &&\n              PAGES.map(({ id, title, icon: Icon }) => (\n                <CommandItem\n                  key={id}\n                  value={title}\n                  onSelect={() => openPage(id)}\n                >\n                  <Icon />\n                  <span className='flex-1 truncate'>{title}</span>\n                  <span className='text-muted-foreground text-xs'>\n                    {values[id]}\n                  </span>\n                  <ChevronRightIcon />\n                </CommandItem>\n              ))}\n            {page?.choices.map((choice) => (\n              <CommandItem\n                key={choice}\n                value={choice}\n                onSelect={() => choose(page.id, choice)}\n              >\n                <span className='flex-1 truncate'>{choice}</span>\n                {values[page.id] === choice && (\n                  <CheckIcon className='text-primary-ink' />\n                )}\n              </CommandItem>\n            ))}\n          </CommandList>\n          <div className={FOOT}>\n            <span className={HINT}>\n              <Kbd>Enter</Kbd>\n              choose\n            </span>\n            <span className={HINT}>\n              <Kbd>Backspace</Kbd>\n              go back\n            </span>\n          </div>\n        </Command>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette/command-palette-02.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/command-palette/_parts/keep-enter.ts",
+      "content": "// NOTE: cmdk runs the lit item on every Enter it sees, so a button inside the palette keeps its own.\nexport function keepEnter(event: React.KeyboardEvent) {\n  if (event.key === 'Enter') {\n    event.stopPropagation();\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette/_parts/keep-enter.ts"
+    },
+    {
+      "path": "registry/ndeko/components/command-palette/_parts/looks.ts",
+      "content": "export const PALETTE = 'surface-raised w-full overflow-hidden rounded-xl';\n\nexport const INNER =\n  'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden **:data-[slot=command-input-wrapper]:h-11';\n\nexport const FOOT =\n  'hairline-t border-border text-muted-foreground flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-xs';\n\nexport const HINT = 'flex items-center gap-1.5';\n",
+      "type": "registry:component",
+      "target": "components/command-palette/_parts/looks.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "command-palette"
+  ],
+  "type": "registry:component"
+}

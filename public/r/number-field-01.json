@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field-01",
+  "title": "Quote lines",
+  "description": "Quantities and prices with a total that updates as you type.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/empty-state.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/input.json",
+    "https://ui.ndekocode.dev/r/number-field.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/number-field/number-field-01.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { PlusIcon, ReceiptIcon, XIcon } from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { EmptyState } from '@/registry/ndeko/ui/empty-state';\nimport { Input } from '@/registry/ndeko/ui/input';\nimport {\n  NumberField,\n  type NumberFormatOptions,\n} from '@/registry/ndeko/ui/number-field';\n\ntype Line = {\n  id: number;\n  label: string;\n  hours: number;\n  rate: number;\n};\n\nconst CARD =\n  'bg-background hairline-ring ring-border w-full min-w-0 max-w-2xl rounded-2xl p-1';\n\nconst SHEET =\n  'bg-card hairline-ring ring-border flex flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst LINE =\n  'grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-2 sm:grid-cols-[1fr_7.5rem_8.5rem_5.5rem_auto]';\n\nconst TAX = 0.2;\n\nconst PRICE_FORMAT: NumberFormatOptions = {\n  style: 'currency',\n  currency: 'USD',\n  maximumFractionDigits: 0,\n};\n\nconst FIRST_LINES: Line[] = [\n  { id: 1, label: 'Survey of the roof', hours: 3.5, rate: 80 },\n  { id: 2, label: 'Gutter repair', hours: 6, rate: 65 },\n];\n\nfunction withOneMore(lines: Line[]): Line[] {\n  const ids = lines.map((line) => line.id);\n  const highest = Math.max(0, ...ids);\n  return [...lines, { id: highest + 1, label: '', hours: 1, rate: 65 }];\n}\n\nfunction moneyOf(amount: number) {\n  return `$${amount.toFixed(2)}`;\n}\n\nfunction subtotalOf(lines: Line[]) {\n  let total = 0;\n  for (const line of lines) {\n    total += line.hours * line.rate;\n  }\n  return total;\n}\n\nexport default function NumberField01() {\n  const [lines, setLines] = useState(FIRST_LINES);\n  const subtotal = subtotalOf(lines);\n  const tax = subtotal * TAX;\n  const isEmpty = lines.length === 0;\n\n  const edit = (id: number, change: Partial<Line>) => {\n    setLines((current) =>\n      current.map((line) => {\n        if (line.id !== id) {\n          return line;\n        }\n        return { ...line, ...change };\n      })\n    );\n  };\n\n  const remove = (id: number) => {\n    setLines((current) => current.filter((line) => line.id !== id));\n  };\n\n  return (\n    <section aria-label='Quote' className={CARD}>\n      <div className={SHEET}>\n        <h3 className='text-sm font-medium'>Quote for 12 Harrow Lane</h3>\n        {isEmpty && (\n          <EmptyState\n            title='This quote has no line'\n            description='Add the first task to see a total.'\n            icon={<ReceiptIcon />}\n          />\n        )}\n        {lines.map((line) => (\n          <div key={line.id} className={LINE}>\n            <Input\n              className='max-sm:col-span-2'\n              aria-label='Task'\n              placeholder='Name the task'\n              value={line.label}\n              onValueChange={(label) => edit(line.id, { label })}\n            />\n            <NumberField\n              label='Hours'\n              value={line.hours}\n              min={0}\n              max={200}\n              step={0.5}\n              onValueChange={(next) => edit(line.id, { hours: next ?? 0 })}\n            />\n            <NumberField\n              label='Rate'\n              value={line.rate}\n              min={0}\n              max={500}\n              step={5}\n              format={PRICE_FORMAT}\n              onValueChange={(next) => edit(line.id, { rate: next ?? 0 })}\n            />\n            <p className='flex h-8 items-center text-[13px] tabular-nums sm:justify-end'>\n              {moneyOf(line.hours * line.rate)}\n            </p>\n            <Button\n              variant='ghost'\n              size='icon'\n              className='justify-self-end'\n              aria-label={`Remove the line ${line.label}`}\n              onClick={() => remove(line.id)}\n            >\n              <XIcon />\n            </Button>\n          </div>\n        ))}\n        <Button\n          variant='outline'\n          className='w-fit'\n          onClick={() => setLines(withOneMore)}\n        >\n          <PlusIcon />\n          Add a line\n        </Button>\n      </div>\n      <dl className='ms-auto grid w-full max-w-60 min-w-0 grid-cols-2 gap-y-1 px-4 py-3 text-[13px] tabular-nums'>\n        <dt className='text-muted-foreground'>Subtotal</dt>\n        <dd className='text-right'>{moneyOf(subtotal)}</dd>\n        <dt className='text-muted-foreground'>Tax, 20%</dt>\n        <dd className='text-right'>{moneyOf(tax)}</dd>\n        <dt className='font-medium'>Total</dt>\n        <dd aria-live='polite' className='text-right font-medium'>\n          {moneyOf(subtotal + tax)}\n        </dd>\n      </dl>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "number-field"
+  ],
+  "type": "registry:component"
+}

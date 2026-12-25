@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-10",
+  "title": "Sign out confirmation",
+  "description": "Signing out asks first when drafts are waiting on this computer.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/alert-dialog.json",
+    "https://ui.ndekocode.dev/r/avatar.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/dropdown-menu.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/user-menu/user-menu-10.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  ChevronsUpDownIcon,\n  FileTextIcon,\n  LogInIcon,\n  LogOutIcon,\n  SettingsIcon,\n} from '@/registry/ndeko/lib/icons';\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from '@/registry/ndeko/ui/alert-dialog';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from '@/registry/ndeko/ui/dropdown-menu';\n\nimport {\n  FACE_CHEVRON,\n  FACE_TRIGGER,\n  Face,\n  FaceStage,\n  notice,\n} from './_parts/face';\n\nconst DRAFTS = 2;\n\nconst SIGNED_OUT =\n  'flex flex-col items-center gap-3 px-3 py-5 text-center transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none';\n\nexport default function UserMenu10() {\n  const [isAsking, setIsAsking] = useState(false);\n  const [isSignedIn, setIsSignedIn] = useState(true);\n\n  return (\n    <FaceStage>\n      {isSignedIn && (\n        <DropdownMenu>\n          <DropdownMenuTrigger className={FACE_TRIGGER}>\n            <Face name='Rosa Lind' hint={`${DRAFTS} drafts waiting`} />\n            <ChevronsUpDownIcon className={FACE_CHEVRON} />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent className='w-61'>\n            <DropdownMenuItem onClick={notice('Your drafts would open here')}>\n              <FileTextIcon />\n              Drafts\n              <DropdownMenuShortcut>{DRAFTS}</DropdownMenuShortcut>\n            </DropdownMenuItem>\n            <DropdownMenuItem\n              onClick={notice('The preferences would open here')}\n            >\n              <SettingsIcon />\n              Preferences\n            </DropdownMenuItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem onClick={() => setIsAsking(true)}>\n              <LogOutIcon />\n              Sign out\n            </DropdownMenuItem>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      )}\n      {!isSignedIn && (\n        <div className={SIGNED_OUT}>\n          <p className='text-[13px] font-medium'>You are signed out</p>\n          <Button variant='outline' onClick={() => setIsSignedIn(true)}>\n            <LogInIcon />\n            Sign back in\n          </Button>\n        </div>\n      )}\n      <AlertDialog open={isAsking} onOpenChange={(next) => setIsAsking(next)}>\n        <AlertDialogContent>\n          <AlertDialogHeader>\n            <AlertDialogTitle>Sign out of Halden</AlertDialogTitle>\n            <AlertDialogDescription>\n              {DRAFTS} drafts are not sent yet. They stay on this computer until\n              you come back.\n            </AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel>Stay signed in</AlertDialogCancel>\n            <AlertDialogAction onClick={() => setIsSignedIn(false)}>\n              Sign out\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </FaceStage>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/user-menu-10.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/user-menu/_parts/face.tsx",
+      "content": "'use client';\n\nimport { toast } from 'sonner';\n\nimport { Avatar } from '@/registry/ndeko/ui/avatar';\n\nconst STAGE =\n  'bg-card hairline-ring ring-border w-full min-w-0 max-w-64 rounded-xl p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nexport const FACE_TRIGGER =\n  'hover:bg-foreground/5 data-popup-open:bg-foreground/5 focus-visible:ring-ring/25 flex h-11 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left outline-none transition-colors duration-150 focus-visible:ring-[3px]';\n\nexport const FACE_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function notice(text: string) {\n  return () => {\n    toast(text);\n  };\n}\n\ntype FaceStageProps = {\n  children: React.ReactNode;\n};\n\nexport function FaceStage({ children }: FaceStageProps) {\n  return <div className={STAGE}>{children}</div>;\n}\n\ntype FaceProps = {\n  name: string;\n  hint: string;\n  children?: React.ReactNode;\n};\n\nexport function Face({ name, hint, children }: FaceProps) {\n  return (\n    <>\n      <span className='relative flex shrink-0'>\n        <Avatar className='size-7' seed={name} />\n        {children}\n      </span>\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu/_parts/face.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "user-menu"
+  ],
+  "type": "registry:component"
+}

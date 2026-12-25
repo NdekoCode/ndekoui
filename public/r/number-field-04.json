@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field-04",
+  "title": "Stock transfer",
+  "description": "Move items between two stores without going below zero.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/number-field.json",
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/number-field/number-field-04.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\nimport { toast } from 'sonner';\n\nimport { ArrowRightIcon } from '@/registry/ndeko/lib/icons';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { NumberField } from '@/registry/ndeko/ui/number-field';\n\ntype Stock = {\n  depot: number;\n  shop: number;\n};\n\ntype StockSideProps = {\n  name: string;\n  now: number;\n  next: number;\n  limit: number;\n};\n\nconst CARD =\n  'bg-card hairline-ring ring-border flex w-full min-w-0 max-w-md flex-col gap-4 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';\n\nconst SIDE = 'bg-foreground/[0.03] min-w-0 flex-1 rounded-lg p-3';\n\nconst FILL =\n  'bg-primary block h-full w-full origin-left rounded-full transition-transform duration-200 ease-(--ease-out-strong) motion-reduce:transition-none';\n\nconst FIRST_STOCK: Stock = { depot: 140, shop: 22 };\n\nconst SHOP_LIMIT = 80;\n\nconst PACK = 6;\n\nconst FIRST_COUNT = 24;\n\nfunction problemOf(stock: Stock, count: number) {\n  const room = Math.max(SHOP_LIMIT - stock.shop, 0);\n  if (count > stock.depot) {\n    return `The depot only has ${stock.depot} jars.`;\n  }\n  if (count > room) {\n    return `The shop shelf has room for ${room} more.`;\n  }\n  return undefined;\n}\n\nfunction packsTextOf(count: number) {\n  const packs = Math.floor(count / PACK);\n  if (packs === 0) {\n    return 'Sent in packs of 6.';\n  }\n  if (packs === 1) {\n    return '1 pack of 6.';\n  }\n  return `${packs} packs of 6.`;\n}\n\nfunction stockAfter(stock: Stock, count: number): Stock {\n  return { depot: stock.depot - count, shop: stock.shop + count };\n}\n\nfunction nextStockOf(stock: Stock, count: number, isImpossible: boolean) {\n  if (isImpossible) {\n    return stock;\n  }\n  return stockAfter(stock, count);\n}\n\nfunction fillStyleOf(count: number, limit: number) {\n  const share = Math.min(count / limit, 1);\n  return { transform: `scaleX(${share})` };\n}\n\nfunction StockSide({ name, now, next, limit }: StockSideProps) {\n  return (\n    <div className={SIDE}>\n      <p className='text-muted-foreground truncate text-xs'>{name}</p>\n      <p className='text-lg font-semibold tabular-nums'>{next}</p>\n      <div className='bg-foreground/[0.08] my-1.5 h-1 overflow-hidden rounded-full'>\n        <span className={FILL} style={fillStyleOf(next, limit)} />\n      </div>\n      <p className='text-muted-foreground text-xs tabular-nums'>\n        {`Now ${now} of ${limit}`}\n      </p>\n    </div>\n  );\n}\n\nexport default function NumberField04() {\n  const [stock, setStock] = useState(FIRST_STOCK);\n  const [wanted, setWanted] = useState(FIRST_COUNT);\n  const count = Math.max(Math.floor(wanted), 0);\n  const problem = problemOf(stock, count);\n  const hasProblem = problem !== undefined;\n  const isBlocked = hasProblem || count === 0;\n  const next = nextStockOf(stock, count, hasProblem);\n\n  const send = () => {\n    setStock(stockAfter(stock, count));\n    setWanted(0);\n    toast.success(`${count} jars on the way to the shop`, {\n      action: { label: 'Bring them back', onClick: () => setStock(stock) },\n    });\n  };\n\n  return (\n    <section aria-label='Move stock' className={CARD}>\n      <h3 className='text-sm font-medium'>Move plum jam to the shop</h3>\n      <div className='flex items-center gap-2'>\n        <StockSide\n          name='Depot'\n          now={stock.depot}\n          next={next.depot}\n          limit={FIRST_STOCK.depot}\n        />\n        <ArrowRightIcon className='text-muted-foreground size-4 shrink-0' />\n        <StockSide\n          name='Shop on Quay 2'\n          now={stock.shop}\n          next={next.shop}\n          limit={SHOP_LIMIT}\n        />\n      </div>\n      <NumberField\n        label='Jars to move'\n        description={packsTextOf(count)}\n        error={problem}\n        value={wanted}\n        min={0}\n        step={PACK}\n        onValueChange={(value) => setWanted(value ?? 0)}\n      />\n      <Button disabled={isBlocked} onClick={send}>\n        {`Move ${count} jars`}\n      </Button>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "components",
+    "number-field"
+  ],
+  "type": "registry:component"
+}

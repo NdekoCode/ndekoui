@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-kit-24",
+  "title": "Hold to verify",
+  "description": "Press and hold to pass the check, with a question for people who cannot hold a button.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/auth-card.json",
+    "https://ui.ndekocode.dev/r/button.json",
+    "https://ui.ndekocode.dev/r/field.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/status-orb.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/use-prefers-reduced-motion.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/auth-kit/auth-kit-24.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';\nimport { BotIcon, HandIcon } from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport {\n  AuthCard,\n  AuthHead,\n  AuthMark,\n  ErrorPresence,\n  StepSwap,\n} from '@/registry/ndeko/ui/auth-card';\nimport { Button } from '@/registry/ndeko/ui/button';\nimport { Field } from '@/registry/ndeko/ui/field';\n\nimport { DoneStep } from './_parts/done-step';\nimport { StepAction } from './_parts/step-action';\nimport { useAfter } from './_parts/timing';\n\nconst HOLD_MS = 2000;\n\nconst HOLD_KEYS = [' ', 'Enter'];\n\nconst EARLY = 'Almost. Keep holding until the button is full';\n\nconst ANSWERS = ['Harbor', 'Heron', 'Hammer'];\n\nconst RIGHT_ANSWER = 'Heron';\n\nconst HOLD_BUTTON =\n  'h-12 w-full touch-manipulation select-none [-webkit-touch-callout:none]';\n\nconst FILL_LAYER =\n  'bg-primary text-primary-foreground pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-[inherit]';\n\nconst FILL_BY_CLIP =\n  '[clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-200 ease-(--ease-out-strong) group-data-filled/button:[clip-path:inset(0)] group-data-filled/button:duration-2000 group-data-filled/button:ease-linear';\n\nconst FILL_BY_FADE =\n  'opacity-0 transition-opacity duration-200 ease-(--ease-out-strong) group-data-filled/button:opacity-100 group-data-filled/button:duration-2000 group-data-filled/button:ease-linear';\n\ntype Step = 'hold' | 'question' | 'verified';\n\nfunction fillMotionOf(shouldReduceMotion: boolean) {\n  if (shouldReduceMotion) {\n    return FILL_BY_FADE;\n  }\n  return FILL_BY_CLIP;\n}\n\ntype HoldButtonProps = {\n  onHeld: () => void;\n  onEarly: () => void;\n};\n\nfunction HoldButton({ onHeld, onEarly }: HoldButtonProps) {\n  const [isHolding, setIsHolding] = useState(false);\n  const shouldReduceMotion = usePrefersReducedMotion();\n  const fillMotion = fillMotionOf(shouldReduceMotion);\n\n  useAfter(isHolding, HOLD_MS, () => {\n    setIsHolding(false);\n    onHeld();\n  });\n\n  function release() {\n    if (!isHolding) {\n      return;\n    }\n    setIsHolding(false);\n    onEarly();\n  }\n\n  function pressPointer(event: React.PointerEvent) {\n    if (event.button === 0) {\n      setIsHolding(true);\n    }\n  }\n\n  function pressKey(event: React.KeyboardEvent) {\n    if (!HOLD_KEYS.includes(event.key)) {\n      return;\n    }\n    event.preventDefault();\n    if (event.repeat) {\n      return;\n    }\n    setIsHolding(true);\n  }\n\n  function releaseKey(event: React.KeyboardEvent) {\n    if (HOLD_KEYS.includes(event.key)) {\n      release();\n    }\n  }\n\n  return (\n    <Button\n      type='button'\n      variant='outline'\n      size='lg'\n      className={HOLD_BUTTON}\n      data-filled={isHolding || undefined}\n      onPointerDown={pressPointer}\n      onPointerUp={release}\n      onPointerLeave={release}\n      onPointerCancel={release}\n      onKeyDown={pressKey}\n      onKeyUp={releaseKey}\n      onBlur={release}\n      onContextMenu={(event) => event.preventDefault()}\n    >\n      <span className='flex items-center justify-center gap-2'>\n        <HandIcon />\n        Press and hold\n      </span>\n      <span aria-hidden='true' className={cn(FILL_LAYER, fillMotion)}>\n        <HandIcon />\n        Press and hold\n      </span>\n    </Button>\n  );\n}\n\nexport default function AuthKit24() {\n  const [step, setStep] = useState<Step>('hold');\n  const [problem, setProblem] = useState<string | null>(null);\n\n  function open(next: Step) {\n    setProblem(null);\n    setStep(next);\n  }\n\n  function pick(answer: string) {\n    if (answer === RIGHT_ANSWER) {\n      open('verified');\n      return;\n    }\n    setProblem(`${answer} is not a bird. Pick another word`);\n  }\n\n  return (\n    <AuthCard>\n      <StepSwap stepKey={step}>\n        {step === 'hold' && (\n          <>\n            <AuthHead\n              mark={\n                <AuthMark>\n                  <BotIcon />\n                </AuthMark>\n              }\n              title='One quick check'\n            >\n              Hold the button for two seconds. A finger, a mouse, the space bar\n              or Enter all work.\n            </AuthHead>\n            <div>\n              <HoldButton\n                onHeld={() => open('verified')}\n                onEarly={() => setProblem(EARLY)}\n              />\n              <Field role='status'>\n                <ErrorPresence error={problem} />\n              </Field>\n            </div>\n            <StepAction isQuiet onAction={() => open('question')}>\n              I cannot hold a button\n            </StepAction>\n          </>\n        )}\n        {step === 'question' && (\n          <>\n            <AuthHead title='Which one is a bird'>\n              Pick one word instead of holding the button.\n            </AuthHead>\n            <div>\n              <div\n                role='group'\n                aria-label='Answers'\n                className='grid gap-2 sm:grid-cols-3'\n              >\n                {ANSWERS.map((answer) => (\n                  <Button\n                    key={answer}\n                    type='button'\n                    variant='outline'\n                    size='lg'\n                    onClick={() => pick(answer)}\n                  >\n                    {answer}\n                  </Button>\n                ))}\n              </div>\n              <Field role='status'>\n                <ErrorPresence error={problem} />\n              </Field>\n            </div>\n            <StepAction isQuiet onAction={() => open('hold')}>\n              Back to the button\n            </StepAction>\n          </>\n        )}\n        {step === 'verified' && (\n          <DoneStep\n            title='Thank you, you are through'\n            action='Check again'\n            onAction={() => open('hold')}\n          >\n            We look at how the check was done, never at who you are.\n          </DoneStep>\n        )}\n      </StepSwap>\n    </AuthCard>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/auth-kit-24.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/done-step.tsx",
+      "content": "import { AuthHead } from '@/registry/ndeko/ui/auth-card';\nimport { StatusOrb } from '@/registry/ndeko/ui/status-orb';\n\nimport { StepAction } from './step-action';\n\ntype DoneStepProps = {\n  title: string;\n  action: string;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function DoneStep({ title, action, onAction, children }: DoneStepProps) {\n  return (\n    <>\n      <div role='status'>\n        <AuthHead mark={<StatusOrb tone='success' />} title={title}>\n          {children}\n        </AuthHead>\n      </div>\n      <StepAction onAction={onAction}>{action}</StepAction>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/done-step.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/step-action.tsx",
+      "content": "import { Button } from '@/registry/ndeko/ui/button';\n\nfunction variantOf(isQuiet: boolean) {\n  if (isQuiet) {\n    return 'ghost';\n  }\n  return 'outline';\n}\n\ntype StepActionProps = {\n  isQuiet?: boolean;\n  disabled?: boolean;\n  onAction: () => void;\n  children: React.ReactNode;\n};\n\nexport function StepAction({\n  isQuiet = false,\n  disabled = false,\n  onAction,\n  children,\n}: StepActionProps) {\n  return (\n    <Button\n      type='button'\n      variant={variantOf(isQuiet)}\n      size='lg'\n      disabled={disabled}\n      className='w-full'\n      onClick={() => onAction()}\n    >\n      {children}\n    </Button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/step-action.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/auth-kit/_parts/timing.ts",
+      "content": "'use client';\n\nimport { useEffect, useEffectEvent } from 'react';\n\nexport function useAfter(\n  isRunning: boolean,\n  delayMs: number,\n  finish: () => void\n) {\n  const onFinish = useEffectEvent(finish);\n\n  useEffect(() => {\n    if (!isRunning) {\n      return;\n    }\n    const timer = setTimeout(() => onFinish(), delayMs);\n    return () => clearTimeout(timer);\n  }, [isRunning, delayMs]);\n}\n",
+      "type": "registry:component",
+      "target": "components/auth-kit/_parts/timing.ts"
+    }
+  ],
+  "categories": [
+    "components",
+    "auth-kit"
+  ],
+  "type": "registry:component"
+}

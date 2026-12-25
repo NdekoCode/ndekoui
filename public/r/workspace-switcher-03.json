@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher-03",
+  "title": "Organisations and projects",
+  "description": "Two panes, the organisation on the left and its projects on the right.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/company-mark.json",
+    "https://ui.ndekocode.dev/r/icons.json",
+    "https://ui.ndekocode.dev/r/live-region.json",
+    "https://ui.ndekocode.dev/r/popover.json",
+    "https://ui.ndekocode.dev/r/theme.json",
+    "https://ui.ndekocode.dev/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ndeko/components/workspace-switcher/workspace-switcher-03.tsx",
+      "content": "'use client';\n\nimport { useState } from 'react';\n\nimport {\n  CheckIcon,\n  ChevronRightIcon,\n  ChevronsUpDownIcon,\n} from '@/registry/ndeko/lib/icons';\nimport { cn } from '@/registry/ndeko/lib/utils';\nimport { CompanyMark } from '@/registry/ndeko/ui/company-mark';\nimport { LiveRegion } from '@/registry/ndeko/ui/live-region';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/registry/ndeko/ui/popover';\n\nimport {\n  SWITCH_CHEVRON,\n  SWITCH_TRIGGER,\n  WorkspaceFace,\n  countText,\n} from './_parts/workspace';\n\ntype Organisation = {\n  name: string;\n  projects: string[];\n};\n\nconst ORGANISATIONS: Organisation[] = [\n  {\n    name: 'Halden',\n    projects: ['Online store', 'Warehouse app', 'Brand site', 'Price engine'],\n  },\n  { name: 'Harbor Freight Co', projects: ['Parcel tracking', 'Driver app'] },\n  { name: 'Kestrel Studio', projects: ['Portfolio'] },\n  { name: 'Side projects', projects: [] },\n];\n\nconst PANES = 'grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]';\n\nconst PANE = 'flex max-h-72 min-h-52 flex-col gap-px overflow-y-auto p-1.5';\n\nconst HEADING = 'text-muted-foreground px-2 py-1.5 text-xs font-medium';\n\nconst ROW =\n  'hover:bg-foreground/5 focus-visible:ring-ring/25 aria-pressed:bg-foreground/[0.07] flex h-8 w-full shrink-0 items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] [&_svg]:text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0';\n\nconst NO_PROJECT =\n  'text-muted-foreground flex flex-1 items-center justify-center px-3 text-center text-xs text-balance';\n\nexport default function WorkspaceSwitcher03() {\n  const [isOpen, setIsOpen] = useState(false);\n  const [shown, setShown] = useState(ORGANISATIONS[0]);\n  const [owner, setOwner] = useState(ORGANISATIONS[0]);\n  const [project, setProject] = useState('Warehouse app');\n  const projectCount = shown.projects.length;\n\n  function followOpen(next: boolean) {\n    setIsOpen(next);\n    if (next) {\n      setShown(owner);\n    }\n  }\n\n  function choose(name: string) {\n    setProject(name);\n    setOwner(shown);\n    setIsOpen(false);\n  }\n\n  return (\n    <div className='w-full max-w-72'>\n      <Popover open={isOpen} onOpenChange={(next) => followOpen(next)}>\n        <PopoverTrigger className={SWITCH_TRIGGER}>\n          <WorkspaceFace name={project} hint={owner.name} />\n          <ChevronsUpDownIcon className={SWITCH_CHEVRON} />\n        </PopoverTrigger>\n        <PopoverContent\n          align='start'\n          className='w-[min(26rem,calc(100vw-2rem))] p-0'\n        >\n          <div className={PANES}>\n            <div role='group' aria-label='Organisations' className={PANE}>\n              <p className={HEADING}>Organisations</p>\n              {ORGANISATIONS.map((option) => (\n                <button\n                  key={option.name}\n                  type='button'\n                  aria-pressed={shown === option}\n                  className={ROW}\n                  onClick={() => setShown(option)}\n                >\n                  <CompanyMark\n                    seed={option.name}\n                    className='size-4 rounded-[4px]'\n                  />\n                  <span className='min-w-0 flex-1 truncate'>{option.name}</span>\n                  <ChevronRightIcon />\n                </button>\n              ))}\n            </div>\n            <div\n              role='group'\n              aria-label={`Projects of ${shown.name}`}\n              className={cn(PANE, 'bg-foreground/[0.03]')}\n            >\n              <p className={HEADING}>\n                {countText(projectCount, 'project', 'projects')}\n              </p>\n              {shown.projects.map((option) => (\n                <button\n                  key={`${shown.name}-${option}`}\n                  type='button'\n                  aria-pressed={project === option}\n                  className={ROW}\n                  onClick={() => choose(option)}\n                >\n                  <span className='min-w-0 flex-1 truncate'>{option}</span>\n                  {project === option && <CheckIcon />}\n                </button>\n              ))}\n              {projectCount === 0 && (\n                <p className={NO_PROJECT}>\n                  This organisation has no project yet\n                </p>\n              )}\n            </div>\n          </div>\n        </PopoverContent>\n      </Popover>\n      <LiveRegion message={`${project} in ${owner.name} is open`} />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/workspace-switcher-03.tsx"
+    },
+    {
+      "path": "registry/ndeko/components/workspace-switcher/_parts/workspace.tsx",
+      "content": "import { CompanyMark } from '@/registry/ndeko/ui/company-mark';\n\nexport const SWITCH_TRIGGER =\n  'bg-card hairline-ring ring-border hover:bg-foreground/[0.02] data-popup-open:bg-foreground/[0.03] focus-visible:ring-ring flex h-12 w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04)] outline-none transition-[background-color,box-shadow] duration-150 focus-visible:ring-2';\n\nexport const SWITCH_CHEVRON = 'text-muted-foreground size-3.5 shrink-0';\n\nexport function countText(count: number, one: string, many: string) {\n  if (count === 1) {\n    return `1 ${one}`;\n  }\n  return `${count} ${many}`;\n}\n\ntype WorkspaceFaceProps = {\n  name: string;\n  hint: string;\n};\n\nexport function WorkspaceFace({ name, hint }: WorkspaceFaceProps) {\n  return (\n    <>\n      <CompanyMark seed={name} className='size-7 rounded-md' />\n      <span className='flex min-w-0 flex-1 flex-col'>\n        <span className='truncate text-[13px] font-medium'>{name}</span>\n        <span className='text-muted-foreground truncate text-xs'>{hint}</span>\n      </span>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher/_parts/workspace.tsx"
+    }
+  ],
+  "categories": [
+    "components",
+    "workspace-switcher"
+  ],
+  "type": "registry:component"
+}
