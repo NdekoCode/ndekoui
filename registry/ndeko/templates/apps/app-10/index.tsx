@@ -82,10 +82,14 @@ export default function App10() {
   }, [isStreaming]);
 
   function handleKeys(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (isEscapeInside(event)) {
-      setStudio(escape);
-      keepFocus();
+    if (!isEscapeInside(event)) {
+      return;
     }
+    // NOTE: the open sheet closes itself, so the same key must not also stop the answer behind it.
+    if (!isSideOpen) {
+      setStudio(escape);
+    }
+    keepFocus();
   }
 
   function closeSide() {
