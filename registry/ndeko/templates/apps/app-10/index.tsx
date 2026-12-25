@@ -85,8 +85,10 @@ export default function App10() {
     if (!isEscapeInside(event)) {
       return;
     }
-    // NOTE: the open sheet closes itself, so the same key must not also stop the answer behind it.
-    if (!isSideOpen) {
+    // NOTE: the sheet may have closed itself on this key already, which must not also stop the answer behind it.
+    if (isSideOpen) {
+      closeSide();
+    } else {
       setStudio(escape);
     }
     keepFocus();
