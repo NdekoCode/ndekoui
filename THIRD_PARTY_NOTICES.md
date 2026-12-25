@@ -130,6 +130,20 @@ The coloured marks in `public/brands` (VS Code, Lovable, npm, pnpm, yarn and bun
 
 The land grid in `components/core/dotted-map-points.ts` is generated once by `scripts/generate-dotted-map.ts` from the countries data that ships with dotted-map (<https://github.com/NTag/dotted-map>, MIT).
 
+## Sounds and photographs of the examples
+
+The recordings of `public/audio` are dedicated to the public domain under CC0 1.0 and were shortened: "Drops", "Parallel Universe" and "Road In The Forest" by Andrewkn, "Piano Minimalist" by nome_diva, "frozen fjords only guitar" by mareproduction and "Real Chill Beat" by Seth_Makes_Sounds, all from [Freesound](https://freesound.org). So are the two voice messages, "Woman Leaving a Phone Message" by Sample_Me and "a girl describing love tiredly" by buggly. The chapter of "Three Men in a Boat" by Jerome K. Jerome is read by Nick Bulka for [LibriVox](https://librivox.org), in the public domain.
+
+Covers in `public/images/albums`, from [Wikimedia Commons](https://commons.wikimedia.org): `salt-road` by Z3lvs, `low-tide` by an unnamed author and `glasshouse-hours` by Nagarjunan A under CC0 1.0, `paper-lanterns` by the National Park Service in the public domain.
+
+In `public/images/samples`, eight photographs come from [StockSnap](https://stocksnap.io) under CC0 1.0: `attic` by Breather, `bath` by Authentic Stock, `bedroom` by Mary Whitney, `kitchen` by Jordan Sanchez, `living` by Joshua Ness, `loft` by Jay Mantri, `studio` by Dan Gold and `terrace` by Tarren Bailey.
+
+The others come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license), not under the MIT License of this project: `barn` by Philipp Reiner, `boat` by Wes Carr, `cabin` by Alexander Shustov, `desk` by Craig Garner, `farmhouse` by Chris Adams, `ferry` by Fré Sonneveld, `fog` by Michal Kubicek, `hands` by Alejandro Escamilla, `hut` by Matteo Minelli, `lantern` by Matthew Skinner, `machines` by Florian Klauer, `marigold` by Rick Waalders, `orchard` by Rula Sibai, `rain` by Riley Briggs, `river` by Paul Jarvis, `road` by Alex Talmon, `snow` by Sylwia Bartyzel and `train` by Tiago Gerken. They illustrate the site only: no installed item contains them.
+
+In `public/images/samples`, these photographs come from Unsplash under the same license: `typewriter` by Sergey Zolkin, `mug` by Shyamanta Baruah, `clock` by petradr, `watch` by Sonja Langford, `reader` by James Tarbotton, `scarf` by Eli DeFaria, `raincoat` by Jordan Sanchez, `backpack` by Steven Lewis, `berries` by Devin Rajaram, `canoe` by Roberto Nickson, `fern` by John French, `salt` by Roger Burkhard, `kiln` by Sebastian Boguszewicz and `slip` by Matthew Wiebe.
+
+The marks of `public/images/agents` belong to their owners and name the model a sample agent runs on.
+
 ## Dependencies
 
 These are installed as packages and keep their own licences:
