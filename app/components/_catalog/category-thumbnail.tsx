@@ -1024,56 +1024,1102 @@ function LoadingThumb() {
   );
 }
 
+const AUTH_KIT_SLOTS = [1, 2, 3, 4, 5, 6];
+
+const TRADING_CANDLES = [
+  'border-success bg-card block w-2 rounded-[2px] border-[1.5px] h-5 mb-3',
+  'bg-destructive block w-2 rounded-[2px] h-7 mb-2',
+  'border-success bg-card block w-2 rounded-[2px] border-[1.5px] h-4 mb-5',
+  'border-success bg-card block w-2 rounded-[2px] border-[1.5px] h-8 mb-4',
+  'bg-destructive block w-2 rounded-[2px] h-5 mb-7',
+  'border-success bg-card block w-2 rounded-[2px] border-[1.5px] h-9 mb-6',
+  'border-success bg-card block w-2 rounded-[2px] border-[1.5px] h-6 mb-9',
+];
+
+function AiStudioThumb() {
+  return (
+    <div className='flex w-36 flex-col gap-2'>
+      <div className='grid grid-cols-2 gap-1.5'>
+        <div className={cn(RAISED, 'flex flex-col gap-1.5 p-2')}>
+          <div className='flex items-center gap-1'>
+            <SeriesDot slot={1} />
+            <StrongLine className='w-8' />
+          </div>
+          <Line className='w-12' />
+          <Line className='w-9' />
+        </div>
+        <div className={cn(RAISED, 'flex flex-col gap-1.5 p-2')}>
+          <div className='flex items-center gap-1'>
+            <SeriesDot slot={3} />
+            <StrongLine className='w-8' />
+          </div>
+          <Line className='w-10' />
+          <Line className='w-12' />
+        </div>
+      </div>
+      <div className='relative flex h-4 items-center'>
+        <span className='bg-foreground/10 block h-1 w-full rounded-full' />
+        <span className='bg-primary absolute left-0 block h-1 w-20 rounded-full' />
+        <span className='bg-card hairline-ring ring-foreground/20 absolute left-[4.6rem] block size-3.5 rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.14)]' />
+      </div>
+    </div>
+  );
+}
+
+function AssistantThumb() {
+  return (
+    <div className='relative h-24 w-40'>
+      <div className='flex flex-col gap-2 pt-1'>
+        <StrongLine className='w-16' />
+        <Line className='w-24' />
+        <Line className='w-20' />
+        <Line className='w-24' />
+      </div>
+      <div
+        className={cn(
+          RAISED,
+          'absolute right-0 bottom-0 flex w-24 flex-col gap-2 p-2'
+        )}
+      >
+        <div className='flex items-center gap-1.5'>
+          <Orb color='var(--series-1)' />
+          <StrongLine className='w-10' />
+        </div>
+        <span className='bg-primary/15 ms-auto block h-3 w-12 rounded-md rounded-br-xs' />
+        <Line className='w-16' />
+      </div>
+    </div>
+  );
+}
+
+function AudioPlayerThumb() {
+  return (
+    <div className='surface-raised flex w-36 flex-col gap-2 rounded-lg p-2'>
+      <div className='flex items-center gap-2'>
+        <MeshTile seed='low-tide' className='size-7 rounded-md' />
+        <div className='flex flex-1 flex-col gap-1.5'>
+          <StrongLine className='w-12' />
+          <Line className='w-8' />
+        </div>
+        <span className='bg-primary block size-5 rounded-full' />
+      </div>
+      <div className='flex h-5 items-center justify-between'>
+        <span className='bg-primary block h-2 w-1 rounded-full' />
+        <span className='bg-primary block h-4 w-1 rounded-full' />
+        <span className='bg-primary block h-3 w-1 rounded-full' />
+        <span className='bg-primary block h-5 w-1 rounded-full' />
+        <span className='bg-primary block h-3 w-1 rounded-full' />
+        <span className='bg-foreground/20 block h-4 w-1 rounded-full' />
+        <span className='bg-foreground/20 block h-2 w-1 rounded-full' />
+        <span className='bg-foreground/20 block h-5 w-1 rounded-full' />
+        <span className='bg-foreground/20 block h-3 w-1 rounded-full' />
+        <span className='bg-foreground/20 block h-2 w-1 rounded-full' />
+      </div>
+    </div>
+  );
+}
+
+function AuthKitThumb() {
+  return (
+    <div
+      className={cn(
+        RAISED,
+        'flex w-36 flex-col items-center gap-2 rounded-xl p-3'
+      )}
+    >
+      <span className='keycap-3d block size-5 rounded-md' />
+      <StrongLine className='w-16' />
+      <div className='flex w-full justify-between'>
+        {AUTH_KIT_SLOTS.map((slot) => (
+          <span
+            key={slot}
+            className='bg-card hairline-ring ring-foreground/15 block h-5 w-4 rounded-[4px]'
+          />
+        ))}
+      </div>
+      <span className={cn(PRIMARY_PILL, 'h-4 w-full rounded-md')} />
+    </div>
+  );
+}
+
+function AvatarGeneratorThumb() {
+  return (
+    <div className='flex items-center gap-2'>
+      <Avatar seed='Mira Solberg' className='size-8' />
+      <Avatar seed='Wen Zhao' className='size-11' />
+      <Avatar seed='Noor Haddad' className='size-8' />
+    </div>
+  );
+}
+
+function CarouselThumb() {
+  return (
+    <div className='flex w-40 flex-col items-center gap-2'>
+      <span className='flex w-full items-center justify-center gap-1.5'>
+        <span className='bg-foreground/[0.06] block h-12 w-6 rounded-md' />
+        <span className='bg-card hairline-ring ring-border flex h-16 w-20 items-end rounded-lg p-2'>
+          <span className='bg-foreground/25 block h-1.5 w-10 rounded-full' />
+        </span>
+        <span className='bg-foreground/[0.06] block h-12 w-6 rounded-md' />
+      </span>
+      <span className='flex gap-1'>
+        <span className='bg-foreground/20 block size-1.5 rounded-full' />
+        <span className='bg-foreground block size-1.5 rounded-full' />
+        <span className='bg-foreground/20 block size-1.5 rounded-full' />
+      </span>
+    </div>
+  );
+}
+
+function CascaderThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-40 overflow-hidden')}>
+      <div className='hairline-r border-border flex flex-1 flex-col gap-1.5 p-1.5'>
+        <Line className='ml-1 w-7' />
+        <div className='bg-foreground/[0.07] flex h-4 items-center justify-between rounded-xs px-1'>
+          <StrongLine className='w-6' />
+          <ChevronRightIcon className='size-2.5' />
+        </div>
+        <Line className='ml-1 w-5' />
+        <Line className='ml-1 w-8' />
+      </div>
+      <div className='flex flex-1 flex-col gap-1.5 p-1.5'>
+        <Line className='ml-1 w-8' />
+        <Line className='ml-1 w-6' />
+        <div className='bg-primary/12 flex h-4 items-center justify-between rounded-xs px-1'>
+          <StrongLine className='w-7' />
+          <CheckIcon className='text-primary-ink size-2.5' />
+        </div>
+        <Line className='ml-1 w-7' />
+      </div>
+    </div>
+  );
+}
+
+function ColorPickerThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-28 flex-col gap-2 p-2')}>
+      <div className='from-card to-primary relative h-10 rounded-md bg-linear-to-r'>
+        <span className='absolute top-2 right-3 block size-2.5 rounded-full border-2 border-white shadow-sm' />
+      </div>
+      <div className='flex gap-1.5'>
+        <SeriesDot slot={1} />
+        <SeriesDot slot={2} />
+        <SeriesDot slot={3} />
+        <SeriesDot slot={4} />
+        <SeriesDot slot={5} />
+      </div>
+    </div>
+  );
+}
+
+function CommandPaletteThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-40 flex-col gap-1.5 p-2')}>
+      <div className='hairline-b border-border flex h-5 items-center gap-1.5 pb-1.5'>
+        <SearchIcon className='text-muted-foreground size-3' />
+        <StrongLine className='w-12' />
+      </div>
+      <div className='bg-primary/12 flex h-5 items-center gap-2 rounded-md px-1.5'>
+        <span className='bg-primary/60 block size-2.5 rounded-xs' />
+        <StrongLine className='w-14' />
+      </div>
+      <div className='flex h-4 items-center gap-2 px-1.5'>
+        <span className='bg-foreground/15 block size-2.5 rounded-xs' />
+        <Line className='w-10' />
+      </div>
+      <div className='flex h-4 items-center gap-2 px-1.5'>
+        <span className='bg-foreground/15 block size-2.5 rounded-xs' />
+        <Line className='w-16' />
+      </div>
+    </div>
+  );
+}
+
+function ContextMenuThumb() {
+  return (
+    <div className='relative h-24 w-36'>
+      <span className='bg-card hairline-ring ring-border absolute start-0 top-0 flex h-20 w-28 flex-col gap-2 rounded-lg p-2.5'>
+        <span className='bg-foreground/25 block h-1.5 w-12 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-20 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-16 rounded-full' />
+      </span>
+      <span className='surface-raised absolute end-0 bottom-0 flex w-20 flex-col gap-1 rounded-lg p-1.5'>
+        <span className='bg-foreground/[0.06] flex h-4 items-center rounded-sm px-1'>
+          <span className='bg-foreground/25 block h-1.5 w-10 rounded-full' />
+        </span>
+        <span className='flex h-4 items-center px-1'>
+          <span className='bg-foreground/10 block h-1.5 w-12 rounded-full' />
+        </span>
+        <span className='flex h-4 items-center px-1'>
+          <span className='bg-foreground/10 block h-1.5 w-8 rounded-full' />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function CryptoThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-36 flex-col gap-2.5 rounded-xl p-3')}>
+      <div className='flex items-center justify-between'>
+        <StrongLine className='h-2.5 w-14' />
+        <Line className='w-6' />
+      </div>
+      <svg
+        viewBox='0 0 120 28'
+        aria-hidden='true'
+        className='text-primary h-7 w-full'
+      >
+        <path
+          d='M2 24 20 18 38 21 58 11 78 14 98 6 118 3'
+          fill='none'
+          stroke='currentColor'
+          strokeWidth='2'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+        />
+      </svg>
+      <div className='flex items-center gap-2'>
+        <SeriesDot slot={1} />
+        <Line className='w-12' />
+        <StrongLine className='ms-auto w-6' />
+      </div>
+      <div className='flex items-center gap-2'>
+        <SeriesDot slot={2} />
+        <Line className='w-9' />
+        <StrongLine className='ms-auto w-8' />
+      </div>
+    </div>
+  );
+}
+
+function DataGridThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-40 flex-col overflow-hidden')}>
+      <div className='bg-foreground/[0.03] hairline-b border-border flex h-5 items-center gap-3 px-2'>
+        <StrongLine className='w-10' />
+        <StrongLine className='w-6' />
+        <StrongLine className='ms-auto w-7' />
+      </div>
+      <div className='hairline-b border-border flex h-5 items-center gap-3 px-2'>
+        <Line className='w-12' />
+        <Line className='w-6' />
+        <Line className='ms-auto w-5' />
+      </div>
+      <div className='bg-primary/10 hairline-b border-border flex h-5 items-center gap-3 px-2'>
+        <Line className='w-9' />
+        <Line className='w-7' />
+        <span className='ring-primary bg-card ms-auto block h-3 w-8 rounded-xs ring-2' />
+      </div>
+      <div className='flex h-5 items-center gap-3 px-2'>
+        <Line className='w-11' />
+        <Line className='w-5' />
+        <Line className='ms-auto w-6' />
+      </div>
+    </div>
+  );
+}
+
+function DiffViewerThumb() {
+  return (
+    <div className={cn(RAISED, 'grid w-40 grid-cols-2 overflow-hidden')}>
+      <div className='hairline-r border-border flex flex-col'>
+        <div className='flex h-5 items-center px-2'>
+          <Line className='w-10' />
+        </div>
+        <div className='bg-destructive/12 flex h-5 items-center px-2'>
+          <StrongLine className='w-12' />
+        </div>
+        <div className='flex h-5 items-center px-2'>
+          <Line className='w-8' />
+        </div>
+        <div className='flex h-5 items-center px-2'>
+          <Line className='w-11' />
+        </div>
+      </div>
+      <div className='flex flex-col'>
+        <div className='flex h-5 items-center px-2'>
+          <Line className='w-10' />
+        </div>
+        <div className='bg-success/15 flex h-5 items-center px-2'>
+          <StrongLine className='w-14' />
+        </div>
+        <div className='bg-success/15 flex h-5 items-center px-2'>
+          <StrongLine className='w-9' />
+        </div>
+        <div className='flex h-5 items-center px-2'>
+          <Line className='w-11' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DockThumb() {
+  return (
+    <div className='flex h-24 w-40 flex-col items-center justify-end'>
+      <div className={cn(RAISED, 'flex items-end gap-1.5 rounded-xl p-1.5')}>
+        <span className='bg-foreground/10 block size-5 rounded-md' />
+        <span className='bg-chart-2/40 block size-6 rounded-md' />
+        <span className='bg-primary block size-9 rounded-lg' />
+        <span className='bg-chart-3/40 block size-6 rounded-md' />
+        <span className='bg-foreground/10 block size-5 rounded-md' />
+      </div>
+    </div>
+  );
+}
+
+function DrawerThumb() {
+  return (
+    <div className='bg-foreground/[0.06] relative flex h-28 w-24 items-end overflow-hidden rounded-xl p-1'>
+      <span className='bg-card hairline-ring ring-border flex w-full flex-col items-center gap-2 rounded-lg p-2'>
+        <span className='bg-foreground/20 block h-1 w-6 rounded-full' />
+        <span className='flex w-full flex-col gap-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-10 rounded-full' />
+          <span className='bg-foreground/10 block h-1.5 w-14 rounded-full' />
+        </span>
+        <span className='bg-primary block h-4 w-full rounded-md' />
+      </span>
+    </div>
+  );
+}
+
+function EditorThumb() {
+  return (
+    <div className='flex w-36 flex-col items-start gap-1.5'>
+      <div className={cn(RAISED, 'flex items-center gap-1.5 px-1.5 py-1')}>
+        <span className='bg-foreground/40 block h-2.5 w-1 rounded-full' />
+        <span className='bg-foreground/25 block h-2.5 w-0.5 rotate-12 rounded-full' />
+        <span className='bg-primary block size-2.5 rounded-[3px]' />
+      </div>
+      <StrongLine className='w-20' />
+      <div className='flex items-center gap-1'>
+        <Line className='w-8' />
+        <span className='bg-primary/25 block h-2.5 w-14 rounded-[2px]' />
+        <Line className='w-6' />
+      </div>
+      <Line className='w-28' />
+      <Line className='w-16' />
+    </div>
+  );
+}
+
+function EmojiPickerThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-32 flex-col gap-2 p-2')}>
+      <div className='bg-foreground/[0.05] flex h-5 items-center gap-1 rounded-md px-1.5'>
+        <SearchIcon className='text-muted-foreground size-3' />
+        <Line className='w-10' />
+      </div>
+      <div className='grid grid-cols-5 justify-items-center gap-1.5'>
+        <Orb color='var(--series-1)' />
+        <Orb color='var(--series-2)' />
+        <Orb color='var(--series-3)' />
+        <Orb color='var(--series-4)' />
+        <Orb color='var(--series-5)' />
+        <Orb color='var(--series-3)' />
+        <Orb color='var(--series-5)' />
+        <Orb color='var(--series-1)' />
+        <Orb color='var(--series-4)' />
+        <Orb color='var(--series-2)' />
+      </div>
+    </div>
+  );
+}
+
+function GanttThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border relative flex h-24 w-40 flex-col justify-center gap-2 overflow-hidden rounded-lg px-2'>
+      <span className='bg-primary absolute inset-y-0 start-20 block w-px' />
+      <span
+        style={{
+          background: 'color-mix(in oklab, var(--series-4) 45%, var(--card))',
+        }}
+        className='relative block h-3 w-14 rounded-sm'
+      />
+      <span
+        style={{
+          background: 'color-mix(in oklab, var(--series-1) 45%, var(--card))',
+        }}
+        className='relative ms-8 block h-3 w-16 rounded-sm'
+      />
+      <span
+        style={{
+          background: 'color-mix(in oklab, var(--series-2) 45%, var(--card))',
+        }}
+        className='relative ms-18 block h-3 w-12 rounded-sm'
+      />
+      <span
+        style={{ background: 'var(--series-2)' }}
+        className='relative ms-30 block size-2.5 rotate-45 rounded-[2px]'
+      />
+    </div>
+  );
+}
+
+function KanbanThumb() {
+  return (
+    <div className='flex h-24 w-40 items-stretch gap-1.5'>
+      <span className='bg-foreground/[0.04] flex flex-1 flex-col gap-1 rounded-md p-1'>
+        <span className='flex items-center gap-1 px-0.5'>
+          <span
+            style={{ background: 'var(--series-3)' }}
+            className='block size-1.5 shrink-0 rounded-full'
+          />
+          <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+        </span>
+        <span className='bg-card hairline-ring ring-border flex flex-col gap-1 rounded-md p-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-6 rounded-full' />
+        </span>
+        <span className='bg-card hairline-ring ring-border flex flex-col gap-1 rounded-md p-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-5 rounded-full' />
+        </span>
+      </span>
+      <span className='bg-primary/10 relative flex flex-1 flex-col gap-1 rounded-md p-1'>
+        <span className='flex items-center gap-1 px-0.5'>
+          <span
+            style={{ background: 'var(--series-1)' }}
+            className='block size-1.5 shrink-0 rounded-full'
+          />
+          <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+        </span>
+        <span className='bg-card hairline-ring ring-border flex flex-col gap-1 rounded-md p-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-6 rounded-full' />
+        </span>
+        <span className='surface-raised flex w-11 -rotate-3 rounded-md p-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-7 rounded-full' />
+        </span>
+      </span>
+      <span className='bg-foreground/[0.04] flex flex-1 flex-col gap-1 rounded-md p-1'>
+        <span className='flex items-center gap-1 px-0.5'>
+          <span
+            style={{ background: 'var(--series-2)' }}
+            className='block size-1.5 shrink-0 rounded-full'
+          />
+          <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+        </span>
+        <span className='bg-card hairline-ring ring-border flex flex-col gap-1 rounded-md p-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-5 rounded-full' />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function MenubarThumb() {
+  return (
+    <div className='flex w-36 flex-col gap-1.5'>
+      <span className='bg-card hairline-ring ring-border flex h-7 items-center gap-1 rounded-lg px-1.5'>
+        <span className='bg-foreground/[0.08] flex h-4 items-center rounded-sm px-1.5'>
+          <span className='bg-foreground/25 block h-1.5 w-5 rounded-full' />
+        </span>
+        <span className='flex px-1.5'>
+          <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+        </span>
+        <span className='flex px-1.5'>
+          <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+        </span>
+      </span>
+      <span className='surface-raised flex w-20 flex-col gap-2 rounded-lg p-2'>
+        <span className='flex justify-between'>
+          <span className='bg-foreground/25 block h-1.5 w-8 rounded-full' />
+          <span className='bg-foreground/10 block h-1.5 w-3 rounded-full' />
+        </span>
+        <span className='flex justify-between'>
+          <span className='bg-foreground/10 block h-1.5 w-10 rounded-full' />
+          <span className='bg-foreground/10 block h-1.5 w-3 rounded-full' />
+        </span>
+        <span className='flex justify-between'>
+          <span className='bg-foreground/10 block h-1.5 w-7 rounded-full' />
+          <span className='bg-foreground/10 block h-1.5 w-3 rounded-full' />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function NotesThumb() {
+  return (
+    <div className='flex items-start gap-2'>
+      <div
+        className={cn(RAISED, 'flex h-16 w-16 -rotate-3 flex-col gap-1.5 p-2')}
+      >
+        <StrongLine className='w-8' />
+        <Line className='w-10' />
+        <Line className='w-7' />
+      </div>
+      <div
+        className={cn(
+          RAISED,
+          'mt-2 flex h-16 w-16 rotate-2 flex-col gap-1.5 p-2'
+        )}
+      >
+        <StrongLine className='w-6' />
+        <div className='flex items-center gap-1'>
+          <MiniCheck checked={true} />
+          <Line className='w-6' />
+        </div>
+        <div className='flex items-center gap-1'>
+          <MiniCheck checked={false} />
+          <Line className='w-7' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NumberFieldThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border flex h-9 w-32 items-center rounded-lg'>
+      <span className='hairline-r border-border flex h-full w-8 items-center justify-center'>
+        <span className='bg-foreground/50 block h-px w-2.5' />
+      </span>
+      <span className='flex-1 text-center text-sm font-medium tabular-nums'>
+        24
+      </span>
+      <span className='hairline-l border-border relative flex h-full w-8 items-center justify-center'>
+        <span className='bg-foreground/50 absolute block h-px w-2.5' />
+        <span className='bg-foreground/50 absolute block h-2.5 w-px' />
+      </span>
+    </div>
+  );
+}
+
+function PaymentThumb() {
+  return (
+    <div className='flex w-36 flex-col gap-2'>
+      <div className='bg-primary flex h-18 flex-col justify-between rounded-lg p-2.5'>
+        <span className='block h-3 w-4 rounded-[3px] bg-white/30' />
+        <div className='flex gap-1.5'>
+          <span className='block h-1.5 w-5 rounded-full bg-white/50' />
+          <span className='block h-1.5 w-5 rounded-full bg-white/50' />
+          <span className='block h-1.5 w-5 rounded-full bg-white/50' />
+          <span className='block h-1.5 w-5 rounded-full bg-white/80' />
+        </div>
+      </div>
+      <div className='grid grid-cols-2 gap-2'>
+        <div className={FIELD}>
+          <Line className='w-8' />
+        </div>
+        <div className={FIELD}>
+          <Line className='w-5' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PhoneInputThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border flex h-9 w-36 items-center gap-2 rounded-lg px-2.5'>
+      <span className='bg-foreground/[0.06] text-muted-foreground rounded-sm px-1 text-xs tabular-nums'>
+        +33
+      </span>
+      <span className='text-xs font-medium tabular-nums'>6 12 34</span>
+      <span className='bg-primary block h-3.5 w-px' />
+    </div>
+  );
+}
+
+function QueryBuilderThumb() {
+  return (
+    <div className='flex w-40 flex-col gap-1.5'>
+      <div className='flex items-center gap-1.5'>
+        <span className='bg-primary/12 text-primary-ink flex h-4 items-center rounded-full px-1.5'>
+          <StrongLine className='w-4' />
+        </span>
+        <Line className='w-14' />
+      </div>
+      <div className='border-border ml-2 flex flex-col gap-1.5 border-l pl-2.5'>
+        <div
+          className={cn(
+            RAISED,
+            'flex h-5 items-center gap-1.5 rounded-md px-1.5'
+          )}
+        >
+          <StrongLine className='w-7' />
+          <Line className='w-4' />
+          <StrongLine className='w-9' />
+        </div>
+        <div
+          className={cn(
+            RAISED,
+            'flex h-5 items-center gap-1.5 rounded-md px-1.5'
+          )}
+        >
+          <StrongLine className='w-9' />
+          <Line className='w-4' />
+          <StrongLine className='w-5' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuestionnaireThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-36 flex-col gap-2 p-3')}>
+      <div className='bg-foreground/10 h-1 w-full overflow-hidden rounded-full'>
+        <span className='bg-primary block h-full w-3/5 rounded-full' />
+      </div>
+      <StrongLine className='w-20' />
+      <div className='bg-primary/12 ring-primary flex h-5 items-center gap-1.5 rounded-md px-1.5 ring-1'>
+        <MiniCheck checked={true} />
+        <StrongLine className='w-12' />
+      </div>
+      <div className='hairline-ring ring-border flex h-5 items-center gap-1.5 rounded-md px-1.5'>
+        <MiniCheck checked={false} />
+        <Line className='w-14' />
+      </div>
+    </div>
+  );
+}
+
+function RatingThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border flex flex-col items-center gap-2.5 rounded-xl px-4 py-3'>
+      <span className='flex gap-1'>
+        <svg
+          viewBox='0 0 16 16'
+          fill='currentColor'
+          className='text-primary size-5'
+        >
+          <path d='M8 1.6l2 4.2 4.6.6-3.4 3.1.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.4 6 5.8z' />
+        </svg>
+        <svg
+          viewBox='0 0 16 16'
+          fill='currentColor'
+          className='text-primary size-5'
+        >
+          <path d='M8 1.6l2 4.2 4.6.6-3.4 3.1.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.4 6 5.8z' />
+        </svg>
+        <svg
+          viewBox='0 0 16 16'
+          fill='currentColor'
+          className='text-primary size-5'
+        >
+          <path d='M8 1.6l2 4.2 4.6.6-3.4 3.1.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.4 6 5.8z' />
+        </svg>
+        <svg
+          viewBox='0 0 16 16'
+          fill='currentColor'
+          className='text-primary size-5'
+        >
+          <path d='M8 1.6l2 4.2 4.6.6-3.4 3.1.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.4 6 5.8z' />
+        </svg>
+        <svg
+          viewBox='0 0 16 16'
+          fill='currentColor'
+          className='text-foreground/15 size-5'
+        >
+          <path d='M8 1.6l2 4.2 4.6.6-3.4 3.1.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.4 6 5.8z' />
+        </svg>
+      </span>
+      <span className='bg-foreground/10 block h-1.5 w-16 rounded-full' />
+    </div>
+  );
+}
+
+function ResizableThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border flex h-24 w-36 overflow-hidden rounded-lg'>
+      <span className='flex w-12 flex-col gap-1.5 p-2'>
+        <span className='bg-foreground/25 block h-1.5 w-6 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-8 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-5 rounded-full' />
+      </span>
+      <span className='bg-primary relative flex w-px items-center justify-center'>
+        <span className='bg-card hairline-ring ring-primary absolute block h-5 w-1.5 rounded-full' />
+      </span>
+      <span className='bg-foreground/[0.03] flex flex-1 flex-col gap-1.5 p-2'>
+        <span className='bg-foreground/25 block h-1.5 w-12 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-16 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-14 rounded-full' />
+        <span className='bg-foreground/10 block h-1.5 w-9 rounded-full' />
+      </span>
+    </div>
+  );
+}
+
+function ScrollspyThumb() {
+  return (
+    <div className='flex w-40 gap-4'>
+      <div className='border-border flex flex-col gap-2.5 border-l pl-2.5'>
+        <Line className='w-8' />
+        <span className='bg-primary -ml-3 block h-2 w-0.5 rounded-full' />
+        <Line className='w-9' />
+        <Line className='w-6' />
+      </div>
+      <div className='flex flex-1 flex-col gap-2'>
+        <StrongLine className='w-14' />
+        <Line className='w-full' />
+        <Line className='w-16' />
+        <StrongLine className='mt-1 w-10' />
+        <Line className='w-full' />
+        <Line className='w-12' />
+      </div>
+    </div>
+  );
+}
+
+function SidebarThumb() {
+  return (
+    <div className={cn(RAISED, 'flex h-24 w-40 overflow-hidden')}>
+      <div className='bg-foreground/[0.04] flex w-14 flex-col gap-1.5 p-2'>
+        <span className='chip-3d mb-1 block size-3.5 rounded-[4px] [--chip:var(--primary)]' />
+        <span className='bg-foreground/[0.08] -mx-1 flex h-3.5 items-center rounded-[4px] px-1'>
+          <StrongLine className='w-7' />
+        </span>
+        <Line className='w-8' />
+        <Line className='w-6' />
+        <span className='mt-auto flex items-center gap-1'>
+          <span className='bg-foreground/15 block size-3 rounded-full' />
+          <Line className='w-5' />
+        </span>
+      </div>
+      <div className='flex flex-1 flex-col gap-2 p-2.5'>
+        <StrongLine className='w-10' />
+        <Line className='w-full' />
+        <Line className='w-14' />
+        <Line className='w-16' />
+      </div>
+    </div>
+  );
+}
+
+function SignatureThumb() {
+  return (
+    <div className='flex w-32 flex-col gap-2'>
+      <svg
+        viewBox='0 0 120 40'
+        fill='none'
+        className='text-foreground/70 border-foreground/15 w-full border-b'
+      >
+        <path
+          d='M6 30C14 6 24 2 22 18S10 36 18 30 34 12 38 16 32 32 42 26 54 14 56 20 58 32 70 24 84 16 114 22'
+          stroke='currentColor'
+          strokeWidth='2'
+          strokeLinecap='round'
+        />
+      </svg>
+      <div className='flex items-center justify-between'>
+        <Line className='w-14' />
+        <span className={cn(PRIMARY_PILL, 'w-10')} />
+      </div>
+    </div>
+  );
+}
+
+function SortableThumb() {
+  return (
+    <div className='flex w-32 flex-col gap-1.5'>
+      <span className='bg-card hairline-ring ring-border flex h-7 items-center gap-2 rounded-md px-2'>
+        <span
+          style={{ background: 'var(--series-1)' }}
+          className='block size-2 shrink-0 rounded-full'
+        />
+        <span className='bg-foreground/10 block h-1.5 w-14 rounded-full' />
+      </span>
+      <span className='surface-raised flex h-7 translate-x-2 -rotate-2 items-center gap-2 rounded-md px-2'>
+        <span
+          style={{ background: 'var(--series-2)' }}
+          className='block size-2 shrink-0 rounded-full'
+        />
+        <span className='bg-foreground/25 block h-1.5 w-16 rounded-full' />
+      </span>
+      <span className='bg-card hairline-ring ring-border flex h-7 items-center gap-2 rounded-md px-2'>
+        <span
+          style={{ background: 'var(--series-4)' }}
+          className='block size-2 shrink-0 rounded-full'
+        />
+        <span className='bg-foreground/10 block h-1.5 w-12 rounded-full' />
+      </span>
+    </div>
+  );
+}
+
+function TagsInputThumb() {
+  return (
+    <div className='bg-card hairline-ring ring-border flex w-36 flex-wrap items-center gap-1 rounded-lg p-2'>
+      <span className='bg-foreground/[0.06] flex h-5 items-center rounded-sm px-1.5'>
+        <span className='bg-foreground/25 block h-1.5 w-8 rounded-full' />
+      </span>
+      <span className='bg-foreground/[0.06] flex h-5 items-center rounded-sm px-1.5'>
+        <span className='bg-foreground/25 block h-1.5 w-5 rounded-full' />
+      </span>
+      <span className='bg-foreground/[0.06] flex h-5 items-center rounded-sm px-1.5'>
+        <span className='bg-foreground/25 block h-1.5 w-10 rounded-full' />
+      </span>
+      <span className='bg-primary block h-3.5 w-px' />
+    </div>
+  );
+}
+
+function TimePickerThumb() {
+  return (
+    <div className='surface-raised relative flex h-24 w-24 items-center justify-center gap-3 rounded-xl text-xs tabular-nums'>
+      <span className='bg-foreground/[0.06] absolute inset-x-1.5 block h-6 rounded-md' />
+      <span className='relative flex flex-col items-center gap-2'>
+        <span className='text-muted-foreground/60'>08</span>
+        <span className='font-medium'>09</span>
+        <span className='text-muted-foreground/60'>10</span>
+      </span>
+      <span className='relative flex flex-col items-center gap-2'>
+        <span className='text-muted-foreground/60'>15</span>
+        <span className='font-medium'>30</span>
+        <span className='text-muted-foreground/60'>45</span>
+      </span>
+    </div>
+  );
+}
+
+function TourThumb() {
+  return (
+    <div className='relative h-24 w-40'>
+      <div
+        className={cn(
+          RAISED,
+          'absolute inset-x-0 top-0 flex h-16 gap-2 p-2 opacity-60'
+        )}
+      >
+        <Line className='w-8' />
+        <Line className='w-12' />
+      </div>
+      <span className='bg-card ring-primary absolute top-1.5 right-2 flex h-5 w-10 items-center justify-center rounded-md ring-2'>
+        <StrongLine className='w-6' />
+      </span>
+      <div
+        className={cn(
+          RAISED,
+          'absolute right-2 bottom-0 flex w-24 flex-col gap-1.5 p-2'
+        )}
+      >
+        <StrongLine className='w-12' />
+        <Line className='w-full' />
+        <div className='flex items-center justify-between'>
+          <div className='flex gap-0.5'>
+            <span className='bg-primary block size-1 rounded-full' />
+            <span className='bg-foreground/20 block size-1 rounded-full' />
+            <span className='bg-foreground/20 block size-1 rounded-full' />
+          </div>
+          <span className='bg-primary block h-2.5 w-6 rounded-xs' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TraceThumb() {
+  return (
+    <div className='flex w-40 flex-col gap-2'>
+      <div className='flex items-center gap-2'>
+        <Line className='w-8' />
+        <span className='block h-2.5 w-28 rounded-xs' style={seriesFill(1)} />
+      </div>
+      <div className='flex items-center gap-2'>
+        <Line className='w-8' />
+        <span
+          className='ml-1 block h-2.5 w-10 rounded-xs'
+          style={seriesFill(2)}
+        />
+      </div>
+      <div className='flex items-center gap-2'>
+        <Line className='w-8' />
+        <span
+          className='ml-9 block h-2.5 w-14 rounded-xs'
+          style={seriesFill(3)}
+        />
+      </div>
+      <div className='flex items-center gap-2'>
+        <Line className='w-8' />
+        <span
+          className='ml-23 block h-2.5 w-5 rounded-xs'
+          style={seriesFill(4)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TradingThumb() {
+  return (
+    <div
+      className={cn(RAISED, 'relative flex w-36 flex-col gap-2 rounded-xl p-3')}
+    >
+      <div className='flex items-center justify-between'>
+        <StrongLine className='w-10' />
+        <span className='bg-success/15 block h-3 w-7 rounded-[4px]' />
+      </div>
+      <div className='relative flex h-16 items-end justify-between'>
+        {TRADING_CANDLES.map((candle) => (
+          <span key={candle} className={candle} />
+        ))}
+        <span className='border-primary/60 absolute inset-x-0 top-4 border-t border-dashed' />
+      </div>
+    </div>
+  );
+}
+
+function UserMenuThumb() {
+  return (
+    <div className='flex flex-col items-start gap-1.5'>
+      <div className={cn(RAISED, 'flex w-36 items-center gap-2 p-1.5')}>
+        <Avatar seed='Naomi Adler' className='size-5' />
+        <span className='flex flex-1 flex-col gap-1'>
+          <StrongLine className='w-12' />
+          <Line className='w-8' />
+        </span>
+        <ChevronsUpDownIcon className='text-muted-foreground size-3' />
+      </div>
+      <div className={cn(RAISED, 'flex w-36 flex-col gap-1 p-1')}>
+        <div className='bg-foreground/5 flex h-4 items-center justify-between rounded-[4px] px-1.5'>
+          <Line className='w-12' />
+          <span className='bg-success block size-1.5 rounded-full' />
+        </div>
+        <div className='flex h-4 items-center px-1.5'>
+          <Line className='w-16' />
+        </div>
+        <div className='flex h-4 items-center px-1.5'>
+          <Line className='w-9' />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoPlayerThumb() {
+  return (
+    <div className='surface-raised flex w-36 flex-col gap-2 rounded-lg p-1.5'>
+      <div className='relative h-16 overflow-hidden rounded-md'>
+        <MeshTile seed='first-ferry' className='size-full rounded-md' />
+        <span className='bg-card absolute top-1/2 left-1/2 block size-6 -translate-x-1/2 -translate-y-1/2 rounded-full' />
+      </div>
+      <div className='flex h-1 gap-0.5'>
+        <span className='bg-primary block w-10 rounded-full' />
+        <span className='bg-foreground/15 block flex-1 rounded-full' />
+        <span className='bg-foreground/15 block w-6 rounded-full' />
+      </div>
+      <div className='flex items-center justify-between'>
+        <StrongLine className='w-12' />
+        <Line className='w-6' />
+      </div>
+    </div>
+  );
+}
+
+function WorkspaceSwitcherThumb() {
+  return (
+    <div className={cn(RAISED, 'flex w-36 flex-col gap-1 p-1')}>
+      <div className='bg-foreground/5 flex h-6 items-center gap-2 rounded-[5px] px-1.5'>
+        <MeshTile seed='Halden' className='size-4 rounded-[4px]' />
+        <StrongLine className='w-12' />
+        <span className='text-foreground ms-auto [&_svg]:size-3'>
+          <CheckIcon />
+        </span>
+      </div>
+      <div className='flex h-6 items-center gap-2 px-1.5'>
+        <MeshTile seed='Harbor Freight Co' className='size-4 rounded-[4px]' />
+        <Line className='w-16' />
+      </div>
+      <div className='flex h-6 items-center gap-2 px-1.5'>
+        <MeshTile seed='Side projects' className='size-4 rounded-[4px]' />
+        <Line className='w-10' />
+      </div>
+    </div>
+  );
+}
+
 const THUMBNAILS: Record<string, () => React.ReactNode> = {
   accordion: AccordionThumb,
   activity: ActivityThumb,
   agent: AgentThumb,
+  'ai-studio': AiStudioThumb,
   alert: AlertThumb,
   answer: AnswerThumb,
   aside: AsideThumb,
-  background: BackgroundThumb,
+  assistant: AssistantThumb,
+  'audio-player': AudioPlayerThumb,
+  'auth-kit': AuthKitThumb,
   avatar: AvatarThumb,
+  'avatar-generator': AvatarGeneratorThumb,
+  background: BackgroundThumb,
   badge: BadgeThumb,
   banner: BannerThumb,
   breadcrumb: BreadcrumbThumb,
   button: ButtonThumb,
   'calendar-date-picker': DatePickerThumb,
   card: CardThumb,
+  carousel: CarouselThumb,
+  cascader: CascaderThumb,
   chart: ChartThumb,
   checkbox: CheckboxThumb,
+  'color-picker': ColorPickerThumb,
+  'command-palette': CommandPaletteThumb,
   comment: CommentThumb,
+  'context-menu': ContextMenuThumb,
+  crypto: CryptoThumb,
+  'data-grid': DataGridThumb,
   dialog: DialogThumb,
+  'diff-viewer': DiffViewerThumb,
+  dock: DockThumb,
+  drawer: DrawerThumb,
   dropdown: DropdownThumb,
+  editor: EditorThumb,
   effect: EffectThumb,
+  'emoji-picker': EmojiPickerThumb,
   'event-calendar': EventCalendarThumb,
   'file-upload': FileUploadThumb,
+  gantt: GanttThumb,
   illustration: IllustrationThumb,
   'image-cropper': ImageCropperThumb,
   input: InputThumb,
+  kanban: KanbanThumb,
   loading: LoadingThumb,
+  menubar: MenubarThumb,
   modal: ModalThumb,
   navbar: NavbarThumb,
+  notes: NotesThumb,
   notification: NotificationThumb,
+  'number-field': NumberFieldThumb,
   pagination: PaginationThumb,
+  payment: PaymentThumb,
+  'phone-input': PhoneInputThumb,
   popover: PopoverThumb,
   prompt: PromptThumb,
+  'query-builder': QueryBuilderThumb,
+  questionnaire: QuestionnaireThumb,
   radio: RadioThumb,
+  rating: RatingThumb,
+  resizable: ResizableThumb,
   review: ReviewThumb,
   run: RunThumb,
+  scrollspy: ScrollspyThumb,
   select: SelectThumb,
+  sidebar: SidebarThumb,
+  signature: SignatureThumb,
   slider: SliderThumb,
+  sortable: SortableThumb,
   stepper: StepperThumb,
   subtask: SubtaskThumb,
   switch: SwitchThumb,
   table: TableThumb,
   tabs: TabsThumb,
+  'tags-input': TagsInputThumb,
   teams: TeamsThumb,
   'text-effect': TextEffectThumb,
   textarea: TextareaThumb,
+  'time-picker': TimePickerThumb,
   timeline: TimelineThumb,
   tooltip: TooltipThumb,
+  tour: TourThumb,
+  trace: TraceThumb,
+  trading: TradingThumb,
   tree: TreeThumb,
+  'user-menu': UserMenuThumb,
+  'video-player': VideoPlayerThumb,
   voice: VoiceThumb,
+  'workspace-switcher': WorkspaceSwitcherThumb,
 };
 
 export function CategoryThumbnail({ slug }: { slug: string }) {
