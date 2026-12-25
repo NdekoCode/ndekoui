@@ -339,7 +339,7 @@ export const catalog: CatalogCategory[] = [
   },
   {
     slug: 'ai-studio',
-    name: 'Ai studio',
+    name: 'AI studio',
     entries: [
       {
         name: 'ai-studio-01',
@@ -8896,7 +8896,7 @@ export const catalog: CatalogCategory[] = [
   },
   {
     slug: 'tour',
-    name: 'Tour',
+    name: 'Product tour',
     entries: [
       {
         name: 'tour-01',

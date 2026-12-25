@@ -443,7 +443,7 @@ export const groups: BundleGroup[] = [
   },
   {
     slug: 'ai-studio',
-    name: 'Ai studio',
+    name: 'AI studio',
     entries: [
       {
         name: 'ai-studio-block-01',
