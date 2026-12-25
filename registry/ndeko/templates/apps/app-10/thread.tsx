@@ -129,7 +129,10 @@ function Conversation({
         ))}
         {studio.stream && (
           <p className='text-sm leading-relaxed'>
-            {streamedTextOf(studio)} <StreamCaret />
+            {streamedTextOf(studio)}{' '}
+            <span className='relative'>
+              <StreamCaret />
+            </span>
           </p>
         )}
       </ChatContainerContent>
