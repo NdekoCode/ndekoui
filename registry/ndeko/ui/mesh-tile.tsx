@@ -35,6 +35,8 @@ export function MeshTile({
   return (
     <span
       aria-hidden='true'
+      data-slot='mesh-tile'
+      data-seed={seed}
       style={styleOf(seed, color)}
       className={cn(
         'mesh-fill hairline-ring inline-block shrink-0 ring-black/10 ring-inset',

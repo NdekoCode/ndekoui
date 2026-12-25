@@ -37,6 +37,7 @@ function Avatar({ className, seed, style, ...props }: AvatarProps) {
   return (
     <AvatarPrimitive.Root
       data-slot='avatar'
+      data-seed={seed}
       style={styleWithMesh(seed, style)}
       className={cn(
         'text-muted-foreground hairline-ring ring-foreground/10 relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full align-middle text-xs font-medium select-none',
