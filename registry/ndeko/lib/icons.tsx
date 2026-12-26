@@ -354,6 +354,10 @@ import {
   UserBlock01Icon as UserBlockGlyph,
   UserSettings01Icon as UserSettingsGlyph,
   UserShield01Icon as UserShieldGlyph,
+  Building02Icon as OfficeBuildingGlyph,
+  Message01Icon as MessageGlyph,
+  UserCheck01Icon as UserCheckGlyph,
+  UserMultipleIcon as UserMultipleGlyph,
 } from '@hugeicons/core-free-icons';
 import {
   HugeiconsIcon,
@@ -1369,4 +1373,20 @@ export const UserSettingsIcon = /* @__PURE__ */ createIcon(
 export const UserShieldIcon = /* @__PURE__ */ createIcon(
   UserShieldGlyph,
   'UserShieldIcon'
+);
+export const OfficeBuildingIcon = /* @__PURE__ */ createIcon(
+  OfficeBuildingGlyph,
+  'OfficeBuildingIcon'
+);
+export const MessageIcon = /* @__PURE__ */ createIcon(
+  MessageGlyph,
+  'MessageIcon'
+);
+export const UserCheckIcon = /* @__PURE__ */ createIcon(
+  UserCheckGlyph,
+  'UserCheckIcon'
+);
+export const UserMultipleIcon = /* @__PURE__ */ createIcon(
+  UserMultipleGlyph,
+  'UserMultipleIcon'
 );

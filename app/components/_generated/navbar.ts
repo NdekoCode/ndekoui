@@ -21,6 +21,7 @@ import Navbar17 from '@/registry/ndeko/components/navbar/navbar-17';
 import Navbar18 from '@/registry/ndeko/components/navbar/navbar-18';
 import Navbar19 from '@/registry/ndeko/components/navbar/navbar-19';
 import Navbar20 from '@/registry/ndeko/components/navbar/navbar-20';
+import Navbar21 from '@/registry/ndeko/components/navbar/navbar-21';
 
 export const previews: Record<string, ComponentType> = {
   'navbar-01': Navbar01,
@@ -43,4 +44,5 @@ export const previews: Record<string, ComponentType> = {
   'navbar-18': Navbar18,
   'navbar-19': Navbar19,
   'navbar-20': Navbar20,
+  'navbar-21': Navbar21,
 };

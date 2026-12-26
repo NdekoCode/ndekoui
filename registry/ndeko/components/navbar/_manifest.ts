@@ -141,4 +141,11 @@ export const manifest: ComponentManifest = [
     description:
       'Section links with a travelling underline, status badges and a power switch.',
   },
+  {
+    name: 'navbar-21',
+    source: 'ndeko',
+    title: 'Navbar with picture panels',
+    description:
+      'Three menus open wide panels of picture cards; the bar draws in and turns to glass as the page scrolls, and folds into a drawer on a phone.',
+  },
 ];
