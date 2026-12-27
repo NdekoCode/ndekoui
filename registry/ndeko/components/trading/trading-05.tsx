@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 
-import { TimerIcon, TriangleAlertIcon } from '@/registry/ndeko/lib/icons';
+import { TriangleAlertIcon } from '@/registry/ndeko/lib/icons';
 import { StepSwap } from '@/registry/ndeko/ui/auth-card';
 import { Badge } from '@/registry/ndeko/ui/badge';
 import { Button } from '@/registry/ndeko/ui/button';
@@ -11,6 +11,7 @@ import { DrawnCheck } from '@/registry/ndeko/ui/drawn-check';
 import { LiveRegion } from '@/registry/ndeko/ui/live-region';
 import { figureOf, moneyOf } from '@/registry/ndeko/ui/sparkline';
 import { Spinner } from '@/registry/ndeko/ui/spinner';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { HoldButton } from './_parts/hold-button';
 import { centsOf, listingOf } from './_parts/market';
@@ -39,12 +40,6 @@ const SHELL =
 const CARD =
   'bg-card hairline-ring ring-border rounded-xl p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';
 
-const CLOCK_TRACK =
-  'bg-foreground/[0.06] relative block h-1 w-full overflow-hidden rounded-full';
-
-const CLOCK_FILL =
-  'bg-foreground/30 absolute inset-0 origin-left rounded-full transition-transform duration-1000 ease-linear motion-reduce:transition-none';
-
 const FIRST_ORDER: Order = {
   symbol: LISTING.symbol,
   side: 'buy',
@@ -67,11 +62,6 @@ function secondsWordsOf(seconds: number) {
     return '1 second';
   }
   return `${seconds} seconds`;
-}
-
-function clockStyleOf(seconds: number) {
-  const share = seconds / QUOTE_SECONDS;
-  return { transform: `scaleX(${share.toFixed(3)})` };
 }
 
 function sentFrom(stage: Stage): Stage {
@@ -137,15 +127,10 @@ export default function Trading05() {
     review: (
       <>
         <OrderFacts order={order} />
-        <div className='flex flex-col gap-1.5'>
-          <p className='text-muted-foreground flex items-center gap-1.5 text-xs tabular-nums'>
-            <TimerIcon className='size-3.5' />
-            {`Price held for ${secondsWordsOf(seconds)}`}
-          </p>
-          <span aria-hidden='true' className={CLOCK_TRACK}>
-            <span className={CLOCK_FILL} style={clockStyleOf(seconds)} />
-          </span>
-        </div>
+        <p className='text-muted-foreground flex items-center gap-1.5 text-xs tabular-nums'>
+          <TimerRing share={seconds / QUOTE_SECONDS} seconds={1} />
+          {`Price held for ${secondsWordsOf(seconds)}`}
+        </p>
         <HoldButton
           label='Hold to place the order'
           onComplete={() => setStage(sentFrom)}
