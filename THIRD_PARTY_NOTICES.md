@@ -172,7 +172,7 @@ In `public/images/samples`, these photographs come from Unsplash under the same 
 
 The scenes 04 and 06 of `public/images/scenes`, by Z3lvs under CC0 1.0, and the scene 07, by the National Park Service in the public domain, come from [Wikimedia Commons](https://commons.wikimedia.org).
 
-The site also shows media that are not in this repository and load from `rs.ndekocode.dev`: the clips of the video players, the other scenes, six album covers and most portraits come from [Mixkit](https://mixkit.co) under its [Stock Video Free License](https://mixkit.co/license/), and eight portraits come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license), by Roksolana Zasiadko, Alexander Shustov, Benjamin Combs, hieu le, Lechon Kirb, Abigail Keenan, Gonzalo Poblete and Matthew Wiebe. The names and roles shown beside the portraits are invented.
+The site also shows media that are not in this repository and are copied in when it is built: the clips of the video players, the other scenes, six album covers and most portraits come from [Mixkit](https://mixkit.co) under its [Stock Video Free License](https://mixkit.co/license/), and eight portraits come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license), by Roksolana Zasiadko, Alexander Shustov, Benjamin Combs, hieu le, Lechon Kirb, Abigail Keenan, Gonzalo Poblete and Matthew Wiebe. The names and roles shown beside the portraits are invented.
 
 The marks of `public/images/agents` belong to their owners and name the model a sample agent runs on.
 

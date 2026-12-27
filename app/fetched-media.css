@@ -1,28 +1,27 @@
-/* Photos of the people named in the examples, and covers of their music. The names are invented. The files are
-   served by the site of the Rust edition and are not in this repository, since their licence does not cover handing
-   them out. */
+/* Photos of the people named in the examples, and covers of their music. The names are invented. The files come from
+   scripts/fetch-media.mjs at build time and are not in this repository. */
 [data-slot='mesh-tile'][data-seed='Harbour Lights Out'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/harbour-lights-out.jpg');
+  background-image: url('/media/albums/harbour-lights-out.jpg');
 }
 
 [data-slot='mesh-tile'][data-seed='Orchard Radio'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/orchard-radio.jpg');
+  background-image: url('/media/albums/orchard-radio.jpg');
 }
 
 [data-slot='mesh-tile'][data-seed='Static Bloom'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/static-bloom.jpg');
+  background-image: url('/media/albums/static-bloom.jpg');
 }
 
 [data-slot='cover-art'][data-seed='harbour'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/harbour-light.jpg');
+  background-image: url('/media/albums/harbour-light.jpg');
 }
 
 [data-slot='cover-art'][data-seed='columns'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/seven-chimneys.jpg');
+  background-image: url('/media/albums/seven-chimneys.jpg');
 }
 
 [data-slot='cover-art'][data-seed='orchard'] {
-  background-image: url('https://rs.ndekocode.dev/images/albums/orchard-in-march.jpg');
+  background-image: url('/media/albums/orchard-in-march.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -39,7 +38,7 @@
   [data-seed='Samir Qureshi'],
   [data-seed='mateo']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/amani-kasongo.jpg');
+  background-image: url('/media/people/amani-kasongo.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -53,7 +52,7 @@
   [data-seed='Nadia Cole'],
   [data-seed='Yuna Castell']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/amara-okafor.jpg');
+  background-image: url('/media/people/amara-okafor.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -67,7 +66,7 @@
   [data-seed='Sarah Chen'],
   [data-seed='zola.mbeki@halden.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/anna-novak.jpg');
+  background-image: url('/media/people/anna-novak.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -82,7 +81,7 @@
   [data-seed='Priya Lindholm'],
   [data-seed='Yuki Sato']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/hana-kobayashi.jpg');
+  background-image: url('/media/people/hana-kobayashi.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -99,7 +98,7 @@
   [data-seed='Reuben Kalala'],
   [data-seed='Théo Laurent']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/ilan-brook.jpg');
+  background-image: url('/media/people/ilan-brook.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -113,7 +112,7 @@
   [data-seed='Sylvie Kasongo'],
   [data-seed='Tove Amsel']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/ines-valcourt.jpg');
+  background-image: url('/media/people/ines-valcourt.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -128,7 +127,7 @@
   [data-seed='Rosa Lindgren'],
   [data-seed='Yara Nasser']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/ines-varga.jpg');
+  background-image: url('/media/people/ines-varga.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -145,7 +144,7 @@
   [data-seed='Samuel Okoye'],
   [data-seed='Tomas Lindqvist']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/jonas-weber.jpg');
+  background-image: url('/media/people/jonas-weber.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -162,7 +161,7 @@
   [data-seed='Tomas Achebe'],
   [data-seed='Tomas Verrill']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/jordan-hayes.jpg');
+  background-image: url('/media/people/jordan-hayes.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -179,7 +178,7 @@
   [data-seed='Tomas Reyes'],
   [data-seed='Yusuf Demir']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/keith-kennedy.jpg');
+  background-image: url('/media/people/keith-kennedy.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -193,7 +192,7 @@
   [data-seed='Noor Halabi'],
   [data-seed='Rosa Lind']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/kelly-king.jpg');
+  background-image: url('/media/people/kelly-king.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -209,7 +208,7 @@
   [data-seed='Ravi Castellan'],
   [data-seed='Trésor Bahati']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/kenji-watanabe.jpg');
+  background-image: url('/media/people/kenji-watanabe.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -226,7 +225,7 @@
   [data-seed='Tobias Lind'],
   [data-seed='Wen Zhao']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/kofi-asante.jpg');
+  background-image: url('/media/people/kofi-asante.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -240,7 +239,7 @@
   [data-seed='imani.keza@fernhollow.example'],
   [data-seed='nadia@fernhollow.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/lina-haddad.jpg');
+  background-image: url('/media/people/lina-haddad.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -256,7 +255,7 @@
   [data-seed='Tomas Brandt'],
   [data-seed='Tomas Wrenbury']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/lucas-moreau.jpg');
+  background-image: url('/media/people/lucas-moreau.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -273,7 +272,7 @@
   [data-seed='Tomas Reyle'],
   [data-seed='joel.banza@fernhollow.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/m1.jpg');
+  background-image: url('/media/people/m1.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -290,7 +289,7 @@
   [data-seed='Tomas Rivera'],
   [data-seed='Tomás Rivera']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/m3.jpg');
+  background-image: url('/media/people/m3.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -307,7 +306,7 @@
   [data-seed='Xavier Guerra'],
   [data-seed='lucas']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/m4.jpg');
+  background-image: url('/media/people/m4.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -324,7 +323,7 @@
   [data-seed='Theo Marsh'],
   [data-seed='theo.marchand@halden.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/mateo-silva.jpg');
+  background-image: url('/media/people/mateo-silva.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -339,7 +338,7 @@
   [data-seed='Saoirse Quinn'],
   [data-seed='nadia@tarnandash.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/mei-lin.jpg');
+  background-image: url('/media/people/mei-lin.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -353,7 +352,7 @@
   [data-seed='Rosa Quintal'],
   [data-seed='Wren Castile']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/mira-holm.jpg');
+  background-image: url('/media/people/mira-holm.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -367,7 +366,7 @@
   [data-seed='Odile Marchetti'],
   [data-seed='Pia Lund']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/naomi-adler.jpg');
+  background-image: url('/media/people/naomi-adler.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -384,7 +383,7 @@
   [data-seed='Tomas Lind'],
   [data-seed='Tunde Bakare']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/noor-haddad.jpg');
+  background-image: url('/media/people/noor-haddad.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -398,7 +397,7 @@
   [data-seed='Priya Raman'],
   [data-seed='Tove Lindahl']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/priya-raman.jpg');
+  background-image: url('/media/people/priya-raman.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -412,7 +411,7 @@
   [data-seed='Yuki Tanabe'],
   [data-seed='Zola Mbeki']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/priya-sandhill.jpg');
+  background-image: url('/media/people/priya-sandhill.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -426,7 +425,7 @@
   [data-seed='Yara Conti'],
   [data-seed='Zoe Hart']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/sana-iqbal.jpg');
+  background-image: url('/media/people/sana-iqbal.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -441,7 +440,7 @@
   [data-seed='lena.okafor@halden.example'],
   [data-seed='nadia.osei@postbox.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w1.jpg');
+  background-image: url('/media/people/w1.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -455,7 +454,7 @@
   [data-seed='Linda Green'],
   [data-seed='Nerys Calloway']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w11.jpg');
+  background-image: url('/media/people/w11.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -469,7 +468,7 @@
   [data-seed='Lise Berg'],
   [data-seed='Luna Wyen']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w2.jpg');
+  background-image: url('/media/people/w2.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -483,7 +482,7 @@
   [data-seed='Odalys Pemberwick'],
   [data-seed='priya']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w3.jpg');
+  background-image: url('/media/people/w3.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -498,7 +497,7 @@
   [data-seed='Wanjiru Kamau'],
   [data-seed='mireille@fernhollow.example']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w4.jpg');
+  background-image: url('/media/people/w4.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -512,7 +511,7 @@
   [data-seed='Pia Nakagawa'],
   [data-seed='Tamsin Okoro']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w5.jpg');
+  background-image: url('/media/people/w5.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -527,7 +526,7 @@
   [data-seed='Suri Okafor'],
   [data-seed='amara']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w6.jpg');
+  background-image: url('/media/people/w6.jpg');
 }
 
 :is([data-slot='avatar'], [data-slot='mesh-tile']):is(
@@ -542,5 +541,5 @@
   [data-seed='Rachel Ngoy'],
   [data-seed='Sofia Lindqvist']
 ) {
-  background-image: url('https://rs.ndekocode.dev/images/people/w9.jpg');
+  background-image: url('/media/people/w9.jpg');
 }

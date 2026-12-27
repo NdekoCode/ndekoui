@@ -62,24 +62,27 @@ function movedTemplateRedirects() {
   return redirects;
 }
 
-// Clips and scenes whose licence does not cover handing the files out, so they are not in this repository.
-const MEDIA_HOST = 'https://rs.ndekocode.dev';
+const MEDIA_FOLDER = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  'public/media'
+);
 
-const REMOTE_MEDIA = [
-  '/videos/:file',
-  '/images/scenes/:file(scene-0[12358].svg)',
-];
+const FETCHED_SCENES = '/images/scenes/:file(scene-0[12358].svg)';
 
-function mediaRedirects() {
-  return REMOTE_MEDIA.map((source) => {
-    const address = source.replace(/\(.*\)$/, '');
-    return {
-      source,
-      destination: `${MEDIA_HOST}${address}`,
-      permanent: false,
-    };
-  });
+// Without the files of `scripts/fetch-media.mjs`, the examples keep the drawings of this repository.
+function mediaRewrites() {
+  if (!fs.existsSync(MEDIA_FOLDER)) {
+    return [];
+  }
+  return [
+    { source: '/videos/:file', destination: '/media/videos/:file' },
+    { source: FETCHED_SCENES, destination: '/media/scenes/:file' },
+  ];
 }
+
+const MEDIA_CACHE = [
+  { key: 'Cache-Control', value: 'public, max-age=2592000' },
+];
 
 /*
  * Sent with every response, static files included. Framing stays allowed for the site itself, because
@@ -104,10 +107,17 @@ const nextConfig = {
     '/mcp': ['./public/r/**/*.json', './docs/DESIGN-SYSTEM.md'],
   },
   async redirects() {
-    return [...movedTemplateRedirects(), ...mediaRedirects()];
+    return movedTemplateRedirects();
+  },
+  async rewrites() {
+    return { beforeFiles: mediaRewrites() };
   },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      { source: '/media/:path*', headers: MEDIA_CACHE },
+      { source: '/videos/:path*', headers: MEDIA_CACHE },
+    ];
   },
 };
 
