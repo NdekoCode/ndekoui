@@ -17,6 +17,7 @@ import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 import { Swap } from '@/registry/ndeko/ui/chat-motion';
 import { LiveRegion } from '@/registry/ndeko/ui/live-region';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { delayWhile } from './_parts/delay';
 import { degreesOf, rounded } from './_parts/geometry';
@@ -436,36 +437,33 @@ function finishHeld(stage: HTMLElement) {
   }
 }
 
-type ChapterFillProps = {
+type ChapterRingProps = {
   durationMs: number;
   isRunning: boolean;
   onDone: () => void;
 };
 
-const EMPTY_BAR = 'scaleX(0)';
-
-const FULL_BAR = 'scaleX(1)';
+const FILL_KEYFRAMES = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
 
 /**
- * The bar of the chapter that plays is also its clock: it fills once over the length of the chapter
- * and its end starts the next one. Paused, it holds its place and nothing else keeps time. The empty
- * bar is an inline transform, the property the animation writes: a scale utility would multiply
- * with it and keep the bar empty.
+ * The ring around Pause is also the clock of the chapter: it fills once over the length of the chapter
+ * and its end starts the next one. Paused, it holds its place and nothing else keeps time.
  */
-function ChapterFill({ durationMs, isRunning, onDone }: ChapterFillProps) {
-  const barRef = useRef<HTMLSpanElement>(null);
+function ChapterRing({ durationMs, isRunning, onDone }: ChapterRingProps) {
+  const arcRef = useRef<SVGCircleElement>(null);
   const fillRef = useRef<Animation | null>(null);
   const finish = useEffectEvent(onDone);
 
   useEffect(() => {
-    const bar = barRef.current;
-    if (!bar) {
+    const arc = arcRef.current;
+    if (!arc) {
       return;
     }
-    const fill = bar.animate(
-      [{ transform: EMPTY_BAR }, { transform: FULL_BAR }],
-      { duration: durationMs, easing: 'linear', fill: 'forwards' }
-    );
+    const fill = arc.animate(FILL_KEYFRAMES, {
+      duration: durationMs,
+      easing: 'linear',
+      fill: 'forwards',
+    });
     fill.pause();
     fill.onfinish = () => finish();
     fillRef.current = fill;
@@ -489,10 +487,11 @@ function ChapterFill({ durationMs, isRunning, onDone }: ChapterFillProps) {
   }, [isRunning]);
 
   return (
-    <span
-      ref={barRef}
-      style={{ transform: EMPTY_BAR }}
-      className='bg-primary absolute inset-0 origin-left rounded-full'
+    <TimerRing
+      size='around'
+      share={0}
+      arcRef={arcRef}
+      className='text-primary'
     />
   );
 }
@@ -787,21 +786,23 @@ export function VectorSearch({
             size='icon-sm'
             aria-label={playLabelOf(isPaused)}
             onClick={togglePause}
-            className='shrink-0'
+            className='rounded-full'
           >
+            <ChapterRing
+              key={`${chapter}-${round}`}
+              durationMs={current.durationMs}
+              isRunning={isRunning}
+              onDone={advance}
+            />
             <Swap swapKey={playLabelOf(isPaused)}>
-              {isPaused && <PlayIcon />}
-              {!isPaused && <PauseIcon />}
+              {isPaused && <PlayIcon className='size-3' />}
+              {!isPaused && <PauseIcon className='size-3' />}
             </Swap>
           </Button>
         )}
         <ol className='grid min-w-0 flex-1 grid-cols-5 gap-1.5'>
           {CHAPTERS.map((item, index) => {
             const isCurrent = index === chapter;
-            const isPast = index < chapter;
-            const isHeldFull = isCurrent && isStill;
-            const isFull = isPast || isHeldFull;
-            const isTiming = isCurrent && !isStill;
 
             return (
               <li key={item.id} className='min-w-0'>
@@ -811,22 +812,9 @@ export function VectorSearch({
                   aria-label={stepLabelOf(item, index)}
                   data-current={isCurrent}
                   onClick={() => jumpTo(index)}
-                  className='group/step text-muted-foreground hover:text-foreground data-[current=true]:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex w-full cursor-pointer flex-col gap-1.5 rounded-md py-1 text-start text-[11px] leading-4 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                  className='text-muted-foreground hover:text-foreground data-[current=true]:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex w-full cursor-pointer rounded-md py-1 text-start text-[11px] leading-4 font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                 >
                   <span className='truncate'>{item.label}</span>
-                  <span className='bg-foreground/10 group-hover/step:bg-foreground/15 relative block h-0.5 overflow-hidden rounded-full transition-colors duration-150'>
-                    {isFull && (
-                      <span className='bg-primary absolute inset-0 rounded-full' />
-                    )}
-                    {isTiming && (
-                      <ChapterFill
-                        key={round}
-                        durationMs={item.durationMs}
-                        isRunning={isRunning}
-                        onDone={advance}
-                      />
-                    )}
-                  </span>
                 </button>
               </li>
             );
