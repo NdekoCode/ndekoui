@@ -2,10 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, type RefObject } from 'react';
 
-const FILL: Keyframe[] = [
-  { transform: 'scaleX(0)' },
-  { transform: 'scaleX(1)' },
-];
+const FILL: Keyframe[] = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
 
 type SlideClockOptions = {
   /** A new key starts a new fill: the slide changed. */
@@ -18,10 +15,10 @@ type SlideClockOptions = {
 };
 
 /**
- * The time a slide has left is the fill of its bar: a Web Animation on the compositor, so a slide
- * that waits costs no script at all, and a held one costs nothing. Its end moves the carousel on.
+ * The time a slide has left is the ring around the pause key: a Web Animation, so a slide that
+ * waits costs no script at all, and a held one costs nothing. Its end moves the carousel on.
  */
-export function useSlideClock<Fill extends HTMLElement>(
+export function useSlideClock<Fill extends Element>(
   fillRef: RefObject<Fill | null>,
   { slideKey, isRotating, isRunning, durationMs, onEnd }: SlideClockOptions
 ) {

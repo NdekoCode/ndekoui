@@ -108,7 +108,7 @@ export default function Testimonials02() {
   const [isFocusHeld, setIsFocusHeld] = useState(false);
   const [message, setMessage] = useState('');
   const stageRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLSpanElement>(null);
+  const fillRef = useRef<SVGCircleElement>(null);
   const idBase = useId();
   const shouldReduceMotion = usePrefersReducedMotion();
   const isInView = useInView(stageRef, { amount: 0.3 });
