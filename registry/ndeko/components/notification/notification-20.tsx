@@ -6,9 +6,12 @@ import { toast } from 'sonner';
 import { XIcon } from '@/registry/ndeko/lib/icons';
 import { Button } from '@/registry/ndeko/ui/button';
 import { StatusOrb } from '@/registry/ndeko/ui/status-orb';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 const TOAST_DURATION_MS = 5000;
 const TICK_MS = 100;
+
+const TICK_SECONDS = TICK_MS / 1000;
 
 type ToastId = string | number;
 
@@ -62,7 +65,6 @@ function TimedToast({ toastId }: { toastId: ToastId }) {
 
   const remainingMs = useRemainingTime(isPaused, close);
   const remainingShare = remainingMs / TOAST_DURATION_MS;
-  const barStyle = { transform: `scaleX(${remainingShare})` };
 
   function pauseOnHover() {
     setIsHovered(true);
@@ -104,24 +106,21 @@ function TimedToast({ toastId }: { toastId: ToastId }) {
             Undo changes
           </Button>
         </div>
-        <div
-          aria-hidden='true'
-          className='bg-foreground/10 h-1 overflow-hidden rounded-full'
-        >
-          <div
-            style={barStyle}
-            className='bg-success h-full origin-left rounded-full transition-transform duration-100 ease-linear'
-          />
-        </div>
       </div>
       <Button
         variant='ghost'
         size='icon-sm'
         aria-label='Dismiss notification'
-        className='text-muted-foreground -me-1.5 -mt-1.5'
+        className='text-muted-foreground -me-1.5 -mt-1.5 rounded-full'
         onClick={close}
       >
-        <XIcon />
+        <TimerRing
+          size='around'
+          share={remainingShare}
+          seconds={TICK_SECONDS}
+          className='text-success'
+        />
+        <XIcon className='size-3.5' />
       </Button>
     </div>
   );
