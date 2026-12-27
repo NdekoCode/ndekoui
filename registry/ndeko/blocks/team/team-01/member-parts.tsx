@@ -32,7 +32,7 @@ import {
 
 /** One column template for the labels, every member card and every invitation, so the dividers line up from xl. */
 export const MEMBER_GRID =
-  'grid grid-cols-3 xl:grid-cols-[minmax(13rem,1fr)_minmax(15rem,1.7fr)_7.5rem_7.5rem_8.5rem_3rem]';
+  'grid grid-cols-2 min-[30rem]:grid-cols-3 xl:grid-cols-[minmax(13rem,1fr)_minmax(15rem,1.7fr)_7.5rem_7.5rem_8.5rem_3rem]';
 
 export const MEMBER_CARD_HEIGHT = 'xl:min-h-[84px]';
 

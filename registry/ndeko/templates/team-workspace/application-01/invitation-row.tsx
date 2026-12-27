@@ -47,7 +47,7 @@ export function InvitationRow({
         'hairline-border border-foreground/20 rounded-xl border-dashed'
       )}
     >
-      <div className='col-span-3 flex min-w-0 items-center gap-3 px-4 py-3 xl:col-span-1'>
+      <div className='col-span-full flex min-w-0 items-center gap-3 px-4 py-3 xl:col-span-1'>
         <span className='keycap-3d text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-full'>
           <MailIcon className='size-4' />
         </span>
@@ -58,7 +58,7 @@ export function InvitationRow({
           </p>
         </div>
       </div>
-      <div className='xl:hairline-l border-foreground/20 col-span-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-dashed px-4 pb-3 xl:col-span-5 xl:py-3'>
+      <div className='xl:hairline-l border-foreground/20 col-span-full flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-dashed px-4 pb-3 xl:col-span-5 xl:py-3'>
         <span className='text-muted-foreground relative inline-flex text-xs'>
           <AnimatePresence mode='popLayout' initial={false}>
             <motion.span

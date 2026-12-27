@@ -460,7 +460,7 @@ export function MemberCard({ member, openTasks, actions }: MemberCardProps) {
         member.isCurrentUser && OWN_CARD
       )}
     >
-      <div className='col-span-3 flex min-w-0 items-center gap-3 py-3 pr-12 pl-4 xl:col-span-1 xl:pr-4'>
+      <div className='col-span-full flex min-w-0 items-center gap-3 py-3 pr-12 pl-4 xl:col-span-1 xl:pr-4'>
         <PresenceAvatar member={member} />
         <div className='flex min-w-0 flex-col gap-0.5'>
           <p className='flex min-w-0 items-center gap-2 text-[13px] font-medium'>
@@ -477,7 +477,7 @@ export function MemberCard({ member, openTasks, actions }: MemberCardProps) {
           </p>
         </div>
       </div>
-      <div className='xl:hairline-l border-border col-span-3 flex min-w-0 items-center px-4 pb-3 xl:col-span-1 xl:py-3'>
+      <div className='xl:hairline-l border-border col-span-full flex min-w-0 items-center px-4 pb-3 xl:col-span-1 xl:py-3'>
         <TaskCell member={member} openTasks={openTasks} actions={actions} />
       </div>
       <div className='xl:hairline-l border-border flex flex-col justify-center gap-1 px-4 py-3 xl:items-center'>
@@ -500,7 +500,7 @@ export function MemberCard({ member, openTasks, actions }: MemberCardProps) {
           </span>
         )}
       </div>
-      <div className='xl:hairline-l border-border flex flex-col justify-center gap-1 px-4 py-3 xl:items-center'>
+      <div className='xl:hairline-l border-border flex flex-col justify-center gap-1 px-4 py-3 max-[30rem]:col-span-full max-[30rem]:flex-row max-[30rem]:items-center max-[30rem]:justify-between max-[30rem]:pt-0 xl:items-center'>
         <span className={FIGURE_LABEL}>Total today</span>
         <button
           type='button'

@@ -285,7 +285,7 @@ export function InvitationRow({
         'hairline-border border-foreground/20 rounded-xl border-dashed'
       )}
     >
-      <div className='col-span-3 flex min-w-0 items-center gap-3 px-4 py-3 xl:col-span-1'>
+      <div className='col-span-full flex min-w-0 items-center gap-3 px-4 py-3 xl:col-span-1'>
         <PendingAvatar />
         <div className='flex min-w-0 flex-col gap-0.5'>
           <p className='truncate text-[13px] font-medium'>{invitation.email}</p>
@@ -294,7 +294,7 @@ export function InvitationRow({
           </p>
         </div>
       </div>
-      <div className='xl:hairline-l border-foreground/20 col-span-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-dashed px-4 pb-3 xl:col-span-5 xl:py-3'>
+      <div className='xl:hairline-l border-foreground/20 col-span-full flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-dashed px-4 pb-3 xl:col-span-5 xl:py-3'>
         <Chip color='var(--warning)'>
           <ClockIcon strokeWidth={2.25} />
           Pending
