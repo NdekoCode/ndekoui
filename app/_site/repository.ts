@@ -1,5 +1,7 @@
 export const REPOSITORY_URL = 'https://github.com/NdekoCode/ndekoui';
 
+export const SPONSOR_URL = 'https://github.com/sponsors/NdekoCode';
+
 const REPOSITORY_API_URL = 'https://api.github.com/repos/NdekoCode/ndekoui';
 
 /*

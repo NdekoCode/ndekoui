@@ -6,13 +6,14 @@ import { NdekoUILLogo } from '@/components/website/icons/ndekoui-logo';
 import {
   ArrowUpRightIcon,
   GithubIcon,
+  HeartIcon,
   LinkedinBrandIcon,
   TwitterXIcon,
 } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
-import { REPOSITORY_URL } from './repository';
+import { REPOSITORY_URL, SPONSOR_URL } from './repository';
 
 const COLUMN_SIZE = 6;
 
@@ -154,16 +155,27 @@ export function SiteFooter() {
               installed with the shadcn CLI or through MCP.
             </p>
           </div>
-          <Button
-            variant='outline'
-            size='icon'
-            nativeButton={false}
-            aria-label='ndekoui on GitHub'
-            role='link'
-            render={<a href={REPOSITORY_URL} />}
-          >
-            <GithubIcon />
-          </Button>
+          <div className='flex items-center gap-2'>
+            <Button
+              variant='outline'
+              nativeButton={false}
+              role='link'
+              render={<a href={SPONSOR_URL} />}
+            >
+              <HeartIcon />
+              Sponsor
+            </Button>
+            <Button
+              variant='outline'
+              size='icon'
+              nativeButton={false}
+              aria-label='ndekoui on GitHub'
+              role='link'
+              render={<a href={REPOSITORY_URL} />}
+            >
+              <GithubIcon />
+            </Button>
+          </div>
         </div>
         <div className='grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5'>
           <FooterColumn title='Library' links={LIBRARY_LINKS} />
