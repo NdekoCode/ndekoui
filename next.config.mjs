@@ -62,6 +62,25 @@ function movedTemplateRedirects() {
   return redirects;
 }
 
+// Clips and scenes whose licence does not cover handing the files out, so they are not in this repository.
+const MEDIA_HOST = 'https://rs.ndekocode.dev';
+
+const REMOTE_MEDIA = [
+  '/videos/:file',
+  '/images/scenes/:file(scene-0[12358].svg)',
+];
+
+function mediaRedirects() {
+  return REMOTE_MEDIA.map((source) => {
+    const address = source.replace(/\(.*\)$/, '');
+    return {
+      source,
+      destination: `${MEDIA_HOST}${address}`,
+      permanent: false,
+    };
+  });
+}
+
 /*
  * Sent with every response, static files included. Framing stays allowed for the site itself, because
  * block previews and the presentation view load their pages in an iframe of the same origin.
@@ -85,7 +104,7 @@ const nextConfig = {
     '/mcp': ['./public/r/**/*.json', './docs/DESIGN-SYSTEM.md'],
   },
   async redirects() {
-    return movedTemplateRedirects();
+    return [...movedTemplateRedirects(), ...mediaRedirects()];
   },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];
