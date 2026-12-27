@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useInView } from 'motion/react';
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { useDocumentVisible } from '@/registry/ndeko/hooks/use-agent-run';
 import { useKeptHeight } from '@/registry/ndeko/hooks/use-kept-height';
@@ -21,6 +21,7 @@ import { Button } from '@/registry/ndeko/ui/button';
 import { Swap } from '@/registry/ndeko/ui/chat-motion';
 import { CompanyMark } from '@/registry/ndeko/ui/company-mark';
 import { LiveRegion } from '@/registry/ndeko/ui/live-region';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { wrapIndex } from './_parts/deck';
 import { isKeyboardArrival, isOnControl, sideStepOf } from './_parts/keys';
@@ -37,29 +38,28 @@ export type StoryQuote = {
 
 const DEFAULT_DURATION_MS = 6000;
 
-const FILL_KEYFRAMES = [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }];
+const FILL_KEYFRAMES = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
 
-const EMPTY: CSSProperties = { transform: 'scaleX(0)' };
-
-const FILL = 'bg-foreground block h-full origin-left rounded-full';
+const DOT =
+  'bg-foreground/15 data-[current=true]:bg-foreground size-1.5 rounded-full transition-colors duration-150';
 
 const SIDE_HINT = [
   'text-muted-foreground pointer-events-none absolute inset-y-0 flex items-center opacity-0',
   'transition-opacity duration-150 group-hover/story:opacity-100 group-focus-visible/story:opacity-100',
 ].join(' ');
 
-type ActiveFillProps = {
+type StoryRingProps = {
   durationMs: number;
   isRunning: boolean;
   onDone: () => void;
 };
 
 /**
- * The segment of the quote on screen. The browser fills it by itself, so the clock of the story
+ * The ring around Pause, for the quote on screen. The browser fills it by itself, so the clock of the story
  * costs no render: it is paused and resumed where it stopped, and it says when it is full.
  */
-function ActiveFill({ durationMs, isRunning, onDone }: ActiveFillProps) {
-  const barRef = useRef<HTMLSpanElement>(null);
+function StoryRing({ durationMs, isRunning, onDone }: StoryRingProps) {
+  const arcRef = useRef<SVGCircleElement>(null);
   const fillRef = useRef<Animation | null>(null);
   const onDoneRef = useRef(onDone);
 
@@ -68,11 +68,11 @@ function ActiveFill({ durationMs, isRunning, onDone }: ActiveFillProps) {
   });
 
   useEffect(() => {
-    const bar = barRef.current;
-    if (!bar) {
+    const arc = arcRef.current;
+    if (!arc) {
       return;
     }
-    const fill = bar.animate(FILL_KEYFRAMES, {
+    const fill = arc.animate(FILL_KEYFRAMES, {
       duration: durationMs,
       easing: 'linear',
       fill: 'forwards',
@@ -98,44 +98,13 @@ function ActiveFill({ durationMs, isRunning, onDone }: ActiveFillProps) {
     fill.pause();
   }, [isRunning, durationMs]);
 
-  return <span ref={barRef} style={EMPTY} className={FILL} />;
-}
-
-type StorySegmentProps = {
-  position: number;
-  activePosition: number;
-  /** Nothing fills by itself: the segment of the quote on screen is drawn full. */
-  isStill: boolean;
-  durationMs: number;
-  isRunning: boolean;
-  onDone: () => void;
-};
-
-function StorySegment({
-  position,
-  activePosition,
-  isStill,
-  durationMs,
-  isRunning,
-  onDone,
-}: StorySegmentProps) {
-  const isActive = position === activePosition;
-  const isPast = position < activePosition;
-  const isHeldFull = isActive && isStill;
-  const isFull = isPast || isHeldFull;
-  const isFilling = isActive && !isStill;
-
   return (
-    <span className='bg-foreground/10 block h-1 flex-1 overflow-hidden rounded-full'>
-      {isFull && <span className={FILL} />}
-      {isFilling && (
-        <ActiveFill
-          durationMs={durationMs}
-          isRunning={isRunning}
-          onDone={onDone}
-        />
-      )}
-    </span>
+    <TimerRing
+      size='around'
+      share={0}
+      arcRef={arcRef}
+      className='text-foreground'
+    />
   );
 }
 
@@ -299,11 +268,17 @@ export function StoryQuotes({
             size='icon-sm'
             aria-label={pauseLabelOf(isPaused)}
             onClick={togglePause}
-            className='text-muted-foreground -me-1.5'
+            className='text-muted-foreground -me-1.5 rounded-full'
           >
+            <StoryRing
+              key={quote.id}
+              durationMs={durationMs}
+              isRunning={isRunning}
+              onDone={advance}
+            />
             <Swap swapKey={String(isPaused)}>
-              {isPaused && <PlayIcon />}
-              {!isPaused && <PauseIcon />}
+              {isPaused && <PlayIcon className='size-3' />}
+              {!isPaused && <PauseIcon className='size-3' />}
             </Swap>
           </Button>
         )}
@@ -336,16 +311,12 @@ export function StoryQuotes({
           </motion.figure>
         </AnimatePresence>
       </div>
-      <div aria-hidden='true' className='flex gap-1'>
+      <div aria-hidden='true' className='flex gap-1.5'>
         {quotes.map((candidate, position) => (
-          <StorySegment
+          <span
             key={candidate.id}
-            position={position}
-            activePosition={activeIndex}
-            isStill={shouldReduceMotion}
-            durationMs={durationMs}
-            isRunning={isRunning}
-            onDone={advance}
+            data-current={position === activeIndex}
+            className={DOT}
           />
         ))}
       </div>
