@@ -170,6 +170,10 @@ The others come from [Unsplash](https://unsplash.com) under the [Unsplash Licens
 
 In `public/images/samples`, these photographs come from Unsplash under the same license: `typewriter` by Sergey Zolkin, `mug` by Shyamanta Baruah, `clock` by petradr, `watch` by Sonja Langford, `reader` by James Tarbotton, `scarf` by Eli DeFaria, `raincoat` by Jordan Sanchez, `backpack` by Steven Lewis, `berries` by Devin Rajaram, `canoe` by Roberto Nickson, `fern` by John French, `salt` by Roger Burkhard, `kiln` by Sebastian Boguszewicz and `slip` by Matthew Wiebe.
 
+The scenes 04 and 06 of `public/images/scenes`, by Z3lvs under CC0 1.0, and the scene 07, by the National Park Service in the public domain, come from [Wikimedia Commons](https://commons.wikimedia.org).
+
+The site also shows media that are not in this repository and load from `rs.ndekocode.dev`: the clips of the video players, the other scenes, six album covers and most portraits come from [Mixkit](https://mixkit.co) under its [Stock Video Free License](https://mixkit.co/license/), and eight portraits come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license), by Roksolana Zasiadko, Alexander Shustov, Benjamin Combs, hieu le, Lechon Kirb, Abigail Keenan, Gonzalo Poblete and Matthew Wiebe. The names and roles shown beside the portraits are invented.
+
 The marks of `public/images/agents` belong to their owners and name the model a sample agent runs on.
 
 ## Dependencies
