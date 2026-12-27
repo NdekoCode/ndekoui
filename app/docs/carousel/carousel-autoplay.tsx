@@ -4,7 +4,6 @@ import {
   CarouselContent,
   CarouselIndicator,
   CarouselItem,
-  CarouselProgress,
 } from '@/components/core/carousel';
 
 const SLIDES = [
@@ -55,7 +54,6 @@ export function CarouselAutoplay() {
         <div className='mt-2 flex items-center gap-3 p-1'>
           <CarouselAutoplayToggle />
           <CarouselIndicator variant='travel' className='static w-auto' />
-          <CarouselProgress type='autoplay' className='ml-auto w-20' />
         </div>
       </Carousel>
     </div>

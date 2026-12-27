@@ -58,7 +58,7 @@ We can use `index` and `onIndexChange` to create custom indicators for the carou
 
 ### Autoplay and loop
 
-`autoplay` moves to the next slide every `autoplayDelay` milliseconds and returns to the first after the last. It pauses while the pointer is over the carousel, while a keyboard user is inside it, while a slide is dragged and while the tab is hidden. `CarouselAutoplayToggle` gives a lasting pause, and `CarouselProgress type='autoplay'` shows the time left. With `loop`, the arrows and the arrow keys wrap around too. The dots use `variant='travel'`: one dot slides to the new position.
+`autoplay` moves to the next slide every `autoplayDelay` milliseconds and returns to the first after the last. It pauses while the pointer is over the carousel, while a keyboard user is inside it, while a slide is dragged and while the tab is hidden. `CarouselAutoplayToggle` gives a lasting pause, and the ring around it fills over the time of each slide. With `loop`, the arrows and the arrow keys wrap around too. The dots use `variant='travel'`: one dot slides to the new position.
 
 <ComponentCodePreview
   component={<CarouselAutoplay />}
@@ -169,11 +169,10 @@ For a strip that keeps moving, use [Infinite Slider](/docs/infinite-slider): it 
 
 ### CarouselProgress
 
-| Prop           | Type                       | Default      | Description                                                    |
-| :------------- | :------------------------- | :----------- | :------------------------------------------------------------- |
-| `type`         | `'position' \| 'autoplay'` | `'position'` | The position among the slides, or the time left on this slide. |
-| `className`    | `string`                   |              | Optional CSS class for the track.                              |
-| `classNameBar` | `string`                   |              | Optional CSS class for the bar.                                |
+| Prop           | Type     | Default | Description                       |
+| :------------- | :------- | :------ | :-------------------------------- |
+| `className`    | `string` |         | Optional CSS class for the track. |
+| `classNameBar` | `string` |         | Optional CSS class for the bar.   |
 
 ### CarouselAutoplayToggle
 
