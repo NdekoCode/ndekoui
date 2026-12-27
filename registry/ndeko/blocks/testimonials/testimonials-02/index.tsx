@@ -238,7 +238,7 @@ export default function Testimonials02() {
               role='tabpanel'
               aria-roledescription='slide'
               aria-labelledby={activeTabId}
-              className='grid *:col-start-1 *:row-start-1'
+              className='grid grid-cols-1 *:col-start-1 *:row-start-1'
             >
               {SLIDES.map((slide) => (
                 <div key={slide.id} aria-hidden='true' className='invisible'>
