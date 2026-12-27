@@ -2701,7 +2701,7 @@ export const groups: BundleGroup[] = [
         name: 'testimonials-02',
         title: 'Quote carousel',
         description:
-          'One sample quote at a time: the bar under the current quote fills while it waits and the next one slides in from the side it comes from, held under the pointer, by keyboard focus and off screen, with Pause, arrows and keyed dots.',
+          'One sample quote at a time: the ring around Pause fills while the quote waits and the next one slides in from the side it comes from, held under the pointer, by keyboard focus and off screen, with Pause, arrows and keyed dots.',
         files: [
           'index.tsx',
           'carousel-controls.tsx',

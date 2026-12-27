@@ -52,6 +52,7 @@ import {
   ReplayButtonDemo,
   SegmentsDemo,
   SettleDemo,
+  TimerRingDemo,
 } from './_demos/ai-live';
 import { SelectedMarkDemo, TreeDemo } from './_demos/data-display-live';
 import {
@@ -258,6 +259,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { name: 'json-view', width: 'compact', Demo: JsonViewDemo },
       { name: 'call-status', width: 'compact', Demo: CallStatusDemo },
       { name: 'replay-button', width: 'compact', Demo: ReplayButtonDemo },
+      { name: 'timer-ring', width: 'compact', Demo: TimerRingDemo },
       { name: 'level-bars', width: 'compact', Demo: LevelBarsDemo },
       { name: 'brand-tile', width: 'compact', Demo: BrandTileDemo },
       { name: 'letter-tile', width: 'compact', Demo: LetterTileDemo },

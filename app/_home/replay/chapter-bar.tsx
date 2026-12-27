@@ -1,12 +1,7 @@
-import type { CSSProperties } from 'react';
-
 import { cn } from '@/registry/ndeko/lib/utils';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { type Chapter, CHAPTERS, chapterProgressOf } from './replay-script';
-
-function fillStyleOf(progress: number): CSSProperties {
-  return { transform: `scaleX(${progress})` };
-}
 
 function currentOf(isActive: boolean) {
   if (isActive) {
@@ -47,21 +42,16 @@ function ChapterButton({
         type='button'
         aria-current={currentOf(isActive)}
         onClick={seekToChapter}
-        className='group focus-visible:ring-ring/50 flex w-full flex-col gap-3 rounded-md text-left outline-none focus-visible:ring-[3px]'
+        className='group focus-visible:ring-ring/50 flex w-full rounded-md text-left outline-none focus-visible:ring-[3px]'
       >
-        <span className='bg-foreground/10 block h-0.5 w-full overflow-hidden rounded-full'>
-          <span
-            style={fillStyleOf(progress)}
-            className='bg-primary block h-full origin-left rounded-full'
-          />
-        </span>
         <span className='flex flex-col gap-1'>
           <span
             className={cn(
-              'flex items-baseline gap-2 text-sm font-medium transition-colors duration-150',
+              'flex items-center gap-2 text-sm font-medium transition-colors duration-150',
               !isActive && 'text-muted-foreground group-hover:text-foreground'
             )}
           >
+            <TimerRing share={progress} className='text-primary' />
             <span className='text-muted-foreground font-mono text-xs tabular-nums'>
               {numberOf(index)}
             </span>

@@ -60,6 +60,7 @@ import {
 import { Segments, type Segment } from '@/registry/ndeko/ui/segments';
 import { Textarea } from '@/registry/ndeko/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/ndeko/ui/toggle-group';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { focusLater } from './_parts/focus-later';
 import { RelativeTime } from './_parts/relative-time';
@@ -98,6 +99,8 @@ type ListEntry =
   | { kind: 'undo'; key: string; pending: PendingForget };
 
 const UNDO_MS = 5000;
+
+const UNDO_SECONDS = UNDO_MS / 1000;
 
 const RECENT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -595,14 +598,19 @@ function UndoLine({
         size='sm'
         onClick={() => onUndo(pending.key)}
         data-undo={pending.key}
-        className='relative shrink-0 overflow-hidden'
+        className='shrink-0'
       >
-        <RotateCcwIcon />
+        <span className='relative grid size-5 place-items-center'>
+          <TimerRing
+            size='around'
+            share={0}
+            from={1}
+            seconds={UNDO_SECONDS}
+            className='text-muted-foreground'
+          />
+          <RotateCcwIcon className='size-2.5' />
+        </span>
         Undo
-        <span
-          aria-hidden='true'
-          className='bg-foreground/25 absolute inset-x-2 bottom-1 h-px origin-left scale-x-0 transition-transform duration-[5000ms] ease-linear starting:scale-x-100'
-        />
       </Button>
     </div>
   );

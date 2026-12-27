@@ -37,7 +37,7 @@ function sketchedSamples(count: number, seed: number) {
 function barStyleOf(sample: number) {
   const level = Math.min(1, Math.max(FLOOR, sample));
   const percent = level * 100;
-  return { height: `${percent}%` };
+  return { height: `${percent.toFixed(2)}%` };
 }
 
 function barToneOf(index: number, played: number, hovered: number) {

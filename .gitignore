@@ -16,6 +16,9 @@
 # production
 /build
 
+# sample media copied by scripts/fetch-media.mjs
+/public/media
+
 # misc
 .DS_Store
 *.pem

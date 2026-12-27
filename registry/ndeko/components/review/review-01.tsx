@@ -41,6 +41,7 @@ import { Textarea } from '@/registry/ndeko/ui/textarea';
 import { ClockGate } from '@/registry/ndeko/ui/live-duration';
 import { LiveRegion } from '@/registry/ndeko/ui/live-region';
 import { MorphButton, type MorphState } from '@/registry/ndeko/ui/morph-button';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 import {
   risePresenceOf,
   rowPresenceOf,
@@ -203,14 +204,18 @@ function TraceRow({
               size='sm'
               onClick={() => onUndo?.(entry.request.id)}
               aria-label={`Undo the decision on ${entry.request.title}`}
-              className='relative overflow-hidden'
             >
-              <RotateCcwIcon />
+              <span className='relative grid size-5 place-items-center'>
+                <TimerRing
+                  size='around'
+                  share={0}
+                  from={1}
+                  seconds={UNDO_SECONDS}
+                  className='text-muted-foreground'
+                />
+                <RotateCcwIcon className='size-2.5' />
+              </span>
               Undo
-              <span
-                aria-hidden='true'
-                className='bg-foreground/25 absolute inset-x-2 bottom-1 h-px origin-left scale-x-0 transition-transform duration-[5000ms] ease-linear starting:scale-x-100'
-              />
             </Button>
           </motion.span>
         )}
@@ -623,6 +628,8 @@ const APPROVING_MS = 700;
 const CONFIRMED_MS = 500;
 
 const UNDO_MS = 5000;
+
+const UNDO_SECONDS = UNDO_MS / 1000;
 
 type EntryPatch = Partial<Omit<ApprovalEntry, 'request'>> & {
   request?: Partial<ApprovalRequest>;

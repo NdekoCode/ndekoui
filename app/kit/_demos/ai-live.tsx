@@ -20,6 +20,7 @@ import { MorphButton, type MorphState } from '@/registry/ndeko/ui/morph-button';
 import { ReplayButton } from '@/registry/ndeko/ui/replay-button';
 import { Segments, type Segment } from '@/registry/ndeko/ui/segments';
 import { Settle, SettleItem } from '@/registry/ndeko/ui/settle';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 const INSTALL_COMMAND =
   'npx shadcn@latest add https://ui.ndekocode.dev/r/run-01.json';
@@ -175,6 +176,29 @@ export function ReplayButtonDemo() {
       <span className='text-muted-foreground tabular-nums'>Round {round}</span>
       <ReplayButton isShown onReplay={replay} />
     </div>
+  );
+}
+
+const RING_SECONDS = 5;
+
+export function TimerRingDemo() {
+  const [round, setRound] = useState(1);
+
+  function restart() {
+    setRound((current) => current + 1);
+  }
+
+  return (
+    <Button variant='outline' onClick={restart}>
+      Start again
+      <TimerRing
+        key={round}
+        share={0}
+        from={1}
+        seconds={RING_SECONDS}
+        className='text-primary'
+      />
+    </Button>
   );
 }
 

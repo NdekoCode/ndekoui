@@ -62,6 +62,28 @@ function movedTemplateRedirects() {
   return redirects;
 }
 
+const MEDIA_FOLDER = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  'public/media'
+);
+
+const FETCHED_SCENES = '/images/scenes/:file(scene-0[12358].svg)';
+
+// Without the files of `scripts/fetch-media.mjs`, the examples keep the drawings of this repository.
+function mediaRewrites() {
+  if (!fs.existsSync(MEDIA_FOLDER)) {
+    return [];
+  }
+  return [
+    { source: '/videos/:file', destination: '/media/videos/:file' },
+    { source: FETCHED_SCENES, destination: '/media/scenes/:file' },
+  ];
+}
+
+const MEDIA_CACHE = [
+  { key: 'Cache-Control', value: 'public, max-age=2592000' },
+];
+
 /*
  * Sent with every response, static files included. Framing stays allowed for the site itself, because
  * block previews and the presentation view load their pages in an iframe of the same origin.
@@ -87,8 +109,15 @@ const nextConfig = {
   async redirects() {
     return movedTemplateRedirects();
   },
+  async rewrites() {
+    return { beforeFiles: mediaRewrites() };
+  },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      { source: '/media/:path*', headers: MEDIA_CACHE },
+      { source: '/videos/:path*', headers: MEDIA_CACHE },
+    ];
   },
 };
 

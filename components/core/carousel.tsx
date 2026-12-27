@@ -21,7 +21,7 @@ import {
   PanInfo,
   Transition,
   useMotionValue,
-  useTransform,
+  useMotionValueEvent,
 } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
@@ -33,6 +33,7 @@ import {
   PauseIcon,
   PlayIcon,
 } from '@/registry/ndeko/lib/icons';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 export type CarouselOrientation = 'horizontal' | 'vertical';
 
@@ -583,12 +584,9 @@ function CarouselIndicator({
   );
 }
 
-export type CarouselProgressType = 'position' | 'autoplay';
-
 export type CarouselProgressProps = {
   className?: string;
   classNameBar?: string;
-  type?: CarouselProgressType;
 };
 
 const PROGRESS_TRACK =
@@ -602,38 +600,8 @@ function positionShiftOf(index: number, lastIndex: number) {
   return (reached - 1) * 100;
 }
 
-function progressShiftOf(progress: number) {
-  return `${(progress - 1) * 100}%`;
-}
-
-function AutoplayProgress({ className, classNameBar }: CarouselProgressProps) {
-  const { autoplayProgress } = useCarousel();
-  const x = useTransform(autoplayProgress, progressShiftOf);
-
-  return (
-    <div aria-hidden className={cn(PROGRESS_TRACK, className)}>
-      <motion.div style={{ x }} className={cn(PROGRESS_BAR, classNameBar)} />
-    </div>
-  );
-}
-
-function CarouselProgress({
-  className,
-  classNameBar,
-  type = 'position',
-}: CarouselProgressProps) {
-  const { index, lastIndex, autoplay } = useCarousel();
-  const isAutoplayType = type === 'autoplay';
-
-  if (isAutoplayType) {
-    if (!autoplay) {
-      return null;
-    }
-    return (
-      <AutoplayProgress className={className} classNameBar={classNameBar} />
-    );
-  }
-
+function CarouselProgress({ className, classNameBar }: CarouselProgressProps) {
+  const { index, lastIndex } = useCarousel();
   const shift = positionShiftOf(index, lastIndex);
 
   return (
@@ -678,7 +646,14 @@ export type CarouselAutoplayToggleProps = {
 };
 
 function CarouselAutoplayToggle({ className }: CarouselAutoplayToggleProps) {
-  const { autoplay, isAutoplayPaused, toggleAutoplay } = useCarousel();
+  const { autoplay, isAutoplayPaused, toggleAutoplay, autoplayProgress } =
+    useCarousel();
+  const arcRef = useRef<SVGCircleElement>(null);
+
+  useMotionValueEvent(autoplayProgress, 'change', (progress) => {
+    const gap = 1 - progress;
+    arcRef.current?.style.setProperty('--ring-gap', String(gap));
+  });
 
   if (!autoplay) {
     return null;
@@ -690,10 +665,11 @@ function CarouselAutoplayToggle({ className }: CarouselAutoplayToggleProps) {
       aria-label={autoplayLabelOf(isAutoplayPaused)}
       onClick={toggleAutoplay}
       className={cn(
-        'bg-card hairline-ring ring-border text-foreground focus-visible:ring-ring focus-visible:ring-offset-background grid size-8 place-items-center rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-transform duration-150 ease-(--ease-out-strong) outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.97]',
+        'bg-card hairline-ring ring-border text-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative grid size-8 place-items-center rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-transform duration-150 ease-(--ease-out-strong) outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.97]',
         className
       )}
     >
+      <TimerRing size='around' share={0} arcRef={arcRef} />
       <AnimatePresence mode='popLayout' initial={false}>
         <motion.span
           key={String(isAutoplayPaused)}
@@ -703,8 +679,8 @@ function CarouselAutoplayToggle({ className }: CarouselAutoplayToggleProps) {
           transition={SWAP_TRANSITION}
           className='grid place-items-center'
         >
-          {isAutoplayPaused && <PlayIcon className='size-4' />}
-          {!isAutoplayPaused && <PauseIcon className='size-4' />}
+          {isAutoplayPaused && <PlayIcon className='size-3.5' />}
+          {!isAutoplayPaused && <PauseIcon className='size-3.5' />}
         </motion.span>
       </AnimatePresence>
     </button>

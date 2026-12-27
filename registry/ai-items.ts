@@ -152,6 +152,12 @@ export const aiItems: RegistryItemDefinition[] = [
     }
   ),
   primitive(
+    'timer-ring',
+    'Timer Ring',
+    'A small ring that fills or empties over a set time, inline or around a button.',
+    { categories: AI }
+  ),
+  primitive(
     'level-bars',
     'Level Bars',
     'Bars that rise and fall with a voice while someone speaks and settle when it goes quiet.',

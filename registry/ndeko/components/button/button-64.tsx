@@ -12,6 +12,7 @@ import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-redu
 import { CheckIcon, TrashIcon } from '@/registry/ndeko/lib/icons';
 import { AnimatedSize } from '@/registry/ndeko/ui/animated-size';
 import { Button } from '@/registry/ndeko/ui/button';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 type RemoveStatus = 'idle' | 'confirming' | 'removed';
 
@@ -20,10 +21,7 @@ const REMOVED_RESET_MS = 2000;
 
 const SWAP_TRANSITION: Transition = { duration: 0.15, ease: [0.2, 0, 0, 1] };
 
-const COUNTDOWN_TRANSITION: Transition = {
-  duration: CONFIRM_WINDOW_MS / 1000,
-  ease: 'linear',
-};
+const CONFIRM_SECONDS = CONFIRM_WINDOW_MS / 1000;
 
 const ICON_VARIANTS: Variants = {
   enter: { opacity: 0, scale: 0.6, filter: 'blur(2px)' },
@@ -169,7 +167,7 @@ export default function Button64() {
           <AnimatePresence mode='popLayout' initial={false}>
             <motion.span
               key={status}
-              className='flex'
+              className='flex items-center gap-2'
               variants={labelVariants}
               initial='enter'
               animate='visible'
@@ -177,18 +175,12 @@ export default function Button64() {
               transition={SWAP_TRANSITION}
             >
               {state.label}
+              {showsCountdown && (
+                <TimerRing share={0} from={1} seconds={CONFIRM_SECONDS} />
+              )}
             </motion.span>
           </AnimatePresence>
         </AnimatedSize>
-        {showsCountdown && (
-          <motion.span
-            aria-hidden='true'
-            className='pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-white/45'
-            initial={{ scaleX: 1 }}
-            animate={{ scaleX: 0 }}
-            transition={COUNTDOWN_TRANSITION}
-          />
-        )}
       </Button>
       <span className='sr-only' role='status'>
         {state.announcement}

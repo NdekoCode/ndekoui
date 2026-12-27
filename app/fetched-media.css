@@ -1,0 +1,545 @@
+/* Photos of the people named in the examples, and covers of their music. The names are invented. The files come from
+   scripts/fetch-media.mjs at build time and are not in this repository. */
+[data-slot='mesh-tile'][data-seed='Harbour Lights Out'] {
+  background-image: url('/media/albums/harbour-lights-out.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Orchard Radio'] {
+  background-image: url('/media/albums/orchard-radio.jpg');
+}
+
+[data-slot='mesh-tile'][data-seed='Static Bloom'] {
+  background-image: url('/media/albums/static-bloom.jpg');
+}
+
+[data-slot='cover-art'][data-seed='harbour'] {
+  background-image: url('/media/albums/harbour-light.jpg');
+}
+
+[data-slot='cover-art'][data-seed='columns'] {
+  background-image: url('/media/albums/seven-chimneys.jpg');
+}
+
+[data-slot='cover-art'][data-seed='orchard'] {
+  background-image: url('/media/albums/orchard-in-march.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amani Kasongo'],
+  [data-seed='Bram Ostrow'],
+  [data-seed='Ilan Brandt'],
+  [data-seed='Jonah Reyes'],
+  [data-seed='Jonah Whitcombe-Ferreira'],
+  [data-seed='Jonas Lindqvist'],
+  [data-seed='Kai Brandt'],
+  [data-seed='Lou Ferrand'],
+  [data-seed='Léo Martin'],
+  [data-seed='Mateo Rossi'],
+  [data-seed='Samir Qureshi'],
+  [data-seed='mateo']
+) {
+  background-image: url('/media/people/amani-kasongo.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ama Owusu'],
+  [data-seed='Amara Okafor'],
+  [data-seed='Ilse Varnhagen'],
+  [data-seed='Ines Calloway'],
+  [data-seed='Lea Fontaine'],
+  [data-seed='Lena Sorokin'],
+  [data-seed='Lotte Verhoeven'],
+  [data-seed='Nadia Cole'],
+  [data-seed='Yuna Castell']
+) {
+  background-image: url('/media/people/amara-okafor.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Anna Novak'],
+  [data-seed='Clara Nyström'],
+  [data-seed='Clarisse Mulumba'],
+  [data-seed='Mireille Tshimanga'],
+  [data-seed='Noor Rahimi'],
+  [data-seed='Odile Brannt'],
+  [data-seed='Priya Venkataraman'],
+  [data-seed='Sarah Chen'],
+  [data-seed='zola.mbeki@halden.example']
+) {
+  background-image: url('/media/people/anna-novak.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amara Dunfield'],
+  [data-seed='Dana Whitfield'],
+  [data-seed='Hana Kobayashi'],
+  [data-seed='Ines Okafor'],
+  [data-seed='Lena Brandt'],
+  [data-seed='Lena Marsh'],
+  [data-seed='Nadia Osei'],
+  [data-seed='Oriane Veldt'],
+  [data-seed='Priya Lindholm'],
+  [data-seed='Yuki Sato']
+) {
+  background-image: url('/media/people/hana-kobayashi.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Alex Morgan'],
+  [data-seed='Chidi Amara'],
+  [data-seed='Daniel Osei'],
+  [data-seed='Ilan Brook'],
+  [data-seed='Jonah Brandt'],
+  [data-seed='Joël Banza'],
+  [data-seed='Kofi Barend'],
+  [data-seed='Omar Farouk'],
+  [data-seed='Paul Smith'],
+  [data-seed='Rahul Varma'],
+  [data-seed='Reuben Kalala'],
+  [data-seed='Théo Laurent']
+) {
+  background-image: url('/media/people/ilan-brook.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ana Vidal'],
+  [data-seed='Hannah Okafor'],
+  [data-seed='Ines Hallorand'],
+  [data-seed='Ines Okoye'],
+  [data-seed='Ines Valcourt'],
+  [data-seed='Mara Delacroix'],
+  [data-seed='Sana Koch'],
+  [data-seed='Sylvie Kasongo'],
+  [data-seed='Tove Amsel']
+) {
+  background-image: url('/media/people/ines-valcourt.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Chantal Kabeya'],
+  [data-seed='Ines Varga'],
+  [data-seed='Joanna Wiśniewska'],
+  [data-seed='Léa Safari'],
+  [data-seed='Mira Solberg'],
+  [data-seed='Nadia Ferrow'],
+  [data-seed='Nora Beck'],
+  [data-seed='Priya Nair'],
+  [data-seed='Rosa Lindgren'],
+  [data-seed='Yara Nasser']
+) {
+  background-image: url('/media/people/ines-varga.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ade Bauer'],
+  [data-seed='Andrés Molina'],
+  [data-seed='Corwin Ashdale'],
+  [data-seed='Daniel Okoye'],
+  [data-seed='Gloire Mavungu'],
+  [data-seed='Jonas Eklind'],
+  [data-seed='Jonas Weber'],
+  [data-seed='Joël Mukendi'],
+  [data-seed='Kofi Mensah'],
+  [data-seed='Owen Prescott'],
+  [data-seed='Samuel Okoye'],
+  [data-seed='Tomas Lindqvist']
+) {
+  background-image: url('/media/people/jonas-weber.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Chris Tompson'],
+  [data-seed='Dieudonné Mbala'],
+  [data-seed='Elio Marchetti'],
+  [data-seed='Emeka Balogun'],
+  [data-seed='Jordan Hayes'],
+  [data-seed='Leo Martin'],
+  [data-seed='Matt'],
+  [data-seed='Peter Otieno'],
+  [data-seed='Rhys Morgan'],
+  [data-seed='Teo Marchetti'],
+  [data-seed='Tomas Achebe'],
+  [data-seed='Tomas Verrill']
+) {
+  background-image: url('/media/people/jordan-hayes.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amani Tshibola'],
+  [data-seed='Bram Okeley'],
+  [data-seed='Héritier Mutombo'],
+  [data-seed='Keith Kennedy'],
+  [data-seed='Kofi Brandt'],
+  [data-seed='Liam O’Connor'],
+  [data-seed='Milo Castell'],
+  [data-seed='Noah Becker'],
+  [data-seed='Sami Rahal'],
+  [data-seed='Samir Kowal'],
+  [data-seed='Tomas Reyes'],
+  [data-seed='Yusuf Demir']
+) {
+  background-image: url('/media/people/keith-kennedy.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ada Brooks'],
+  [data-seed='Camille Ndala'],
+  [data-seed='Chantal Mbuyi'],
+  [data-seed='Ines Carvalho'],
+  [data-seed='Kelly King'],
+  [data-seed='Maren Holt'],
+  [data-seed='Nadia Haddad'],
+  [data-seed='Noor Halabi'],
+  [data-seed='Rosa Lind']
+) {
+  background-image: url('/media/people/kelly-king.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Bram Okonjo'],
+  [data-seed='Idris Okoye'],
+  [data-seed='James Wilson'],
+  [data-seed='Kenji Watanabe'],
+  [data-seed='Kwame Asante'],
+  [data-seed='Oskar Lindqvist'],
+  [data-seed='Patrick Mbuyi'],
+  [data-seed='Per Holm'],
+  [data-seed='Rafael Duarte'],
+  [data-seed='Ravi Castellan'],
+  [data-seed='Trésor Bahati']
+) {
+  background-image: url('/media/people/kenji-watanabe.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ben Kalala'],
+  [data-seed='Hugo Lambert'],
+  [data-seed='Idris Achebe'],
+  [data-seed='Ivo Sandler'],
+  [data-seed='Joël Kabasele'],
+  [data-seed='Kofi Asante'],
+  [data-seed='Marco Bianchi'],
+  [data-seed='Mike Palmer'],
+  [data-seed='Patrick Kabongo'],
+  [data-seed='Pieter Lomax'],
+  [data-seed='Tobias Lind'],
+  [data-seed='Wen Zhao']
+) {
+  background-image: url('/media/people/kofi-asante.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Anouk Verel'],
+  [data-seed='Esther Kasongo'],
+  [data-seed='Ines Rocha'],
+  [data-seed='Lina Haddad'],
+  [data-seed='Malia Fonoti'],
+  [data-seed='Maya Okafor'],
+  [data-seed='Nadine Kalala'],
+  [data-seed='imani.keza@fernhollow.example'],
+  [data-seed='nadia@fernhollow.example']
+) {
+  background-image: url('/media/people/lina-haddad.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Bienvenu Kitenge'],
+  [data-seed='Didier Kalala'],
+  [data-seed='Femi Adeyemi'],
+  [data-seed='Finn Aalto'],
+  [data-seed='Joss Lindqvist'],
+  [data-seed='Jules Okafor'],
+  [data-seed='Lucas Moreau'],
+  [data-seed='Maarten de Vries'],
+  [data-seed='Oskar Lindt'],
+  [data-seed='Tomas Brandt'],
+  [data-seed='Tomas Wrenbury']
+) {
+  background-image: url('/media/people/lucas-moreau.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Arjun Mehta'],
+  [data-seed='Daniel Okafor'],
+  [data-seed='Fiston Lukusa'],
+  [data-seed='Lukas Brenner'],
+  [data-seed='Mateo Bianchi'],
+  [data-seed='Milo Petrov'],
+  [data-seed='Oskar Bellamy'],
+  [data-seed='Rafael Ortega'],
+  [data-seed='Sam Ferreira'],
+  [data-seed='Tobiah Wrenfield'],
+  [data-seed='Tomas Reyle'],
+  [data-seed='joel.banza@fernhollow.example']
+) {
+  background-image: url('/media/people/m1.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amani Mwamba'],
+  [data-seed='Bram Kessel'],
+  [data-seed='Bram de Wit'],
+  [data-seed='Dev Raman'],
+  [data-seed='Idris Vale'],
+  [data-seed='Jean-Pierre Kasongo'],
+  [data-seed='Oskar Lindqvist-Moreau'],
+  [data-seed='Samuel Mukendi'],
+  [data-seed='Theo Marchetti'],
+  [data-seed='Tomas Rehn'],
+  [data-seed='Tomas Rivera'],
+  [data-seed='Tomás Rivera']
+) {
+  background-image: url('/media/people/m3.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Diego Álvarez'],
+  [data-seed='Ethan Brooks'],
+  [data-seed='Joseph Kasongo'],
+  [data-seed='Jun Aldana'],
+  [data-seed='Nils Weber'],
+  [data-seed='Patrick Ilunga'],
+  [data-seed='Piet Lomanck'],
+  [data-seed='Theo Marchand'],
+  [data-seed='Tomasz Wilk'],
+  [data-seed='Tomás Ferreira'],
+  [data-seed='Xavier Guerra'],
+  [data-seed='lucas']
+) {
+  background-image: url('/media/people/m4.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Felix Hartmann'],
+  [data-seed='Frank Morris'],
+  [data-seed='Jonah Weiss'],
+  [data-seed='Kwame Boateng'],
+  [data-seed='Lucas Meyer'],
+  [data-seed='Mateo Silva'],
+  [data-seed='Milo Brandt'],
+  [data-seed='Noah Patel'],
+  [data-seed='Omar Sall'],
+  [data-seed='Ravi Menon'],
+  [data-seed='Theo Marsh'],
+  [data-seed='theo.marchand@halden.example']
+) {
+  background-image: url('/media/people/mateo-silva.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Grace Ilunga'],
+  [data-seed='Ilse Marrow'],
+  [data-seed='Ines Calder'],
+  [data-seed='Ines Marchetti'],
+  [data-seed='June Adeyemi'],
+  [data-seed='Marta Silva'],
+  [data-seed='Mei Lin'],
+  [data-seed='Priya Natarajan'],
+  [data-seed='Saoirse Quinn'],
+  [data-seed='nadia@tarnandash.example']
+) {
+  background-image: url('/media/people/mei-lin.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amara Lindqvist'],
+  [data-seed='Clara Duarte'],
+  [data-seed='Jenny Hamilton'],
+  [data-seed='Lea Fischer'],
+  [data-seed='Mara Lindqvist'],
+  [data-seed='Mika Sorel'],
+  [data-seed='Mira Holm'],
+  [data-seed='Rosa Quintal'],
+  [data-seed='Wren Castile']
+) {
+  background-image: url('/media/people/mira-holm.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Chantal Bahati'],
+  [data-seed='Hana Kim'],
+  [data-seed='Hannah Kowalczyk'],
+  [data-seed='Ines Falk'],
+  [data-seed='Nadia Rahman'],
+  [data-seed='Nadine Kabongo'],
+  [data-seed='Naomi Adler'],
+  [data-seed='Odile Marchetti'],
+  [data-seed='Pia Lund']
+) {
+  background-image: url('/media/people/naomi-adler.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Felix Wagner'],
+  [data-seed='Henrik Aalto'],
+  [data-seed='Jean-Luc Kabeya'],
+  [data-seed='Joel Banza'],
+  [data-seed='Jonas Berg'],
+  [data-seed='Kasongo Tshibola'],
+  [data-seed='Noor Haddad'],
+  [data-seed='Oskar Vell'],
+  [data-seed='Rafael Moreno'],
+  [data-seed='Tobias Lindqvist'],
+  [data-seed='Tomas Lind'],
+  [data-seed='Tunde Bakare']
+) {
+  background-image: url('/media/people/noor-haddad.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Adaeze Fennimore'],
+  [data-seed='Amara Diallo'],
+  [data-seed='Grace Mwangi'],
+  [data-seed='Greta Lindqvist'],
+  [data-seed='Hana Sato'],
+  [data-seed='Maren Solberg'],
+  [data-seed='Naomi Lutumba'],
+  [data-seed='Priya Raman'],
+  [data-seed='Tove Lindahl']
+) {
+  background-image: url('/media/people/priya-raman.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Alphonsine Tshimanga'],
+  [data-seed='Ayesha Siddiqui'],
+  [data-seed='Hana Suzuki'],
+  [data-seed='Lucía Romero'],
+  [data-seed='Ode Marrow'],
+  [data-seed='Priya Sandhill'],
+  [data-seed='Tomasa Reyes'],
+  [data-seed='Yuki Tanabe'],
+  [data-seed='Zola Mbeki']
+) {
+  background-image: url('/media/people/priya-sandhill.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Chloé Mwamba'],
+  [data-seed='Clara Benn'],
+  [data-seed='Imani Sorel'],
+  [data-seed='Odile Brennan'],
+  [data-seed='Sana Iqbal'],
+  [data-seed='Sana Whitlock'],
+  [data-seed='Sofia Marchetti'],
+  [data-seed='Yara Conti'],
+  [data-seed='Zoe Hart']
+) {
+  background-image: url('/media/people/sana-iqbal.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Aline Mwamba'],
+  [data-seed='Ingrid Solberg'],
+  [data-seed='Juno Hask'],
+  [data-seed='Nadine Mbuyi'],
+  [data-seed='Naomi Kabeya'],
+  [data-seed='Ruth Okonkwo'],
+  [data-seed='Tove Lind'],
+  [data-seed='You'],
+  [data-seed='lena.okafor@halden.example'],
+  [data-seed='nadia.osei@postbox.example']
+) {
+  background-image: url('/media/people/w1.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Aiko Tanabe'],
+  [data-seed='Aiko Tanaka'],
+  [data-seed='Anne Kelley'],
+  [data-seed='Greta Holst'],
+  [data-seed='Ines Duarte'],
+  [data-seed='Inès Moreau'],
+  [data-seed='Lena Moss'],
+  [data-seed='Linda Green'],
+  [data-seed='Nerys Calloway']
+) {
+  background-image: url('/media/people/w11.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Ama Mensah'],
+  [data-seed='Chantal Mukendi'],
+  [data-seed='Clara Voss'],
+  [data-seed='Edda Storm'],
+  [data-seed='Elif Kaya'],
+  [data-seed='Elise Moreau'],
+  [data-seed='Grace Mukendi'],
+  [data-seed='Lise Berg'],
+  [data-seed='Luna Wyen']
+) {
+  background-image: url('/media/people/w2.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Amara Nwosu'],
+  [data-seed='Elena Petrova'],
+  [data-seed='Esther Nkulu'],
+  [data-seed='Halima Doru'],
+  [data-seed='Hanna Virtanen'],
+  [data-seed='Ingrid Solheim'],
+  [data-seed='Mira Oduya'],
+  [data-seed='Odalys Pemberwick'],
+  [data-seed='priya']
+) {
+  background-image: url('/media/people/w3.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Aline Kabongo'],
+  [data-seed='Aline Kasongo'],
+  [data-seed='Elif Demir'],
+  [data-seed='Mara Oduya'],
+  [data-seed='Martha Johnson'],
+  [data-seed='Odette Banza'],
+  [data-seed='Rosa Delgado'],
+  [data-seed='Rosa Iglesias'],
+  [data-seed='Wanjiru Kamau'],
+  [data-seed='mireille@fernhollow.example']
+) {
+  background-image: url('/media/people/w4.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Emma Davis'],
+  [data-seed='Esther Mbuyi'],
+  [data-seed='Grace Mbuyi'],
+  [data-seed='Imani Okoro'],
+  [data-seed='Ines Moreau'],
+  [data-seed='Inês Duarte'],
+  [data-seed='Lena Quist'],
+  [data-seed='Pia Nakagawa'],
+  [data-seed='Tamsin Okoro']
+) {
+  background-image: url('/media/people/w5.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Adaeze Nwosu'],
+  [data-seed='Amelia Hart'],
+  [data-seed='Inès Duarte'],
+  [data-seed='Lucia Ferro'],
+  [data-seed='Marie-Louise Tshibangu'],
+  [data-seed='Mireille Kabasele'],
+  [data-seed='Mireille Tabor'],
+  [data-seed='Sofía Paredes'],
+  [data-seed='Suri Okafor'],
+  [data-seed='amara']
+) {
+  background-image: url('/media/people/w6.jpg');
+}
+
+:is([data-slot='avatar'], [data-slot='mesh-tile']):is(
+  [data-seed='Clara Jensen'],
+  [data-seed='Ida Holm'],
+  [data-seed='Imani Keza'],
+  [data-seed='Maren Oduya'],
+  [data-seed='Maren Tolliver'],
+  [data-seed='Mei Tanabe'],
+  [data-seed='Mei Tanaka'],
+  [data-seed='Nia Adeyemi'],
+  [data-seed='Rachel Ngoy'],
+  [data-seed='Sofia Lindqvist']
+) {
+  background-image: url('/media/people/w9.jpg');
+}

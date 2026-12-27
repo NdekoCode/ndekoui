@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'motion/react';
+import { useInView } from 'motion/react';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -9,6 +9,7 @@ import { PauseIcon, PlayIcon } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 import { Segments, type Segment } from '@/registry/ndeko/ui/segments';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 const DEFAULT_HOLD_MS = 2600;
 
@@ -118,24 +119,24 @@ export function StateTile<Value extends string>({
             aria-label={playLabelOf(isPlaying)}
             aria-pressed={!isPinned}
             onClick={togglePlay}
+            className='rounded-full'
           >
-            {isPlaying && <PauseIcon />}
-            {!isPlaying && <PlayIcon />}
+            {isPlaying && (
+              <TimerRing
+                key={index}
+                size='around'
+                share={1}
+                from={0}
+                seconds={holdSeconds}
+                className='text-primary'
+              />
+            )}
+            {!isPlaying && (
+              <TimerRing size='around' share={0} className='text-primary' />
+            )}
+            {isPlaying && <PauseIcon className='size-3' />}
+            {!isPlaying && <PlayIcon className='size-3' />}
           </Button>
-        )}
-      </div>
-      <div
-        aria-hidden='true'
-        className='bg-foreground/[0.06] h-px overflow-hidden'
-      >
-        {isPlaying && (
-          <motion.div
-            key={index}
-            className='bg-primary h-px origin-left'
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: holdSeconds, ease: 'linear' }}
-          />
         )}
       </div>
     </article>

@@ -34,7 +34,7 @@ export const manifest: ComponentManifest = [
     source: 'ndeko',
     title: 'Story quote',
     description:
-      'A quote card that plays like a story, where the segments along the bottom fill one after another before the next quote fades in, a tap on either side steps and Space pauses.',
+      'A quote card that plays like a story, where a ring around Pause fills before the next quote fades in, a tap on either side steps and Space pauses.',
   },
   {
     name: 'card-06',

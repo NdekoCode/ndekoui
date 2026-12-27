@@ -11,6 +11,7 @@ import {
 } from '@/registry/ndeko/lib/icons';
 import { Button } from '@/registry/ndeko/ui/button';
 import { Swap } from '@/registry/ndeko/ui/chat-motion';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import type { Slide } from './data';
 
@@ -25,14 +26,6 @@ function rotationLabelOf(isRotating: boolean) {
   return 'Play the quotes';
 }
 
-/** While the quotes turn, the bar of the current one fills from empty; at rest it is full. */
-function fillTransformOf(isRotating: boolean) {
-  if (isRotating) {
-    return 'scaleX(0)';
-  }
-  return 'scaleX(1)';
-}
-
 function isSlideId(value: unknown, slides: readonly Slide[]) {
   return slides.some((slide) => slide.id === value);
 }
@@ -41,7 +34,7 @@ type CarouselControlsProps = {
   slides: readonly Slide[];
   activeId: string;
   isRotating: boolean;
-  fillRef: RefObject<HTMLSpanElement | null>;
+  fillRef: RefObject<SVGCircleElement | null>;
   tabIdBase: string;
   panelId: string;
   onPick: (slideId: string) => void;
@@ -63,7 +56,6 @@ export function CarouselControls({
   onToggleRotation,
 }: CarouselControlsProps) {
   const count = slides.length;
-  const fillStyle = { transform: fillTransformOf(isRotating) };
 
   function pickTab(value: unknown) {
     if (isSlideId(value, slides)) {
@@ -79,11 +71,17 @@ export function CarouselControls({
         size='icon-sm'
         aria-label={rotationLabelOf(isRotating)}
         onClick={onToggleRotation}
-        className='text-muted-foreground'
+        className='text-muted-foreground rounded-full'
       >
+        <TimerRing
+          size='around'
+          share={0}
+          arcRef={fillRef}
+          className='text-foreground'
+        />
         <Swap swapKey={String(isRotating)}>
-          {isRotating && <PauseIcon />}
-          {!isRotating && <PlayIcon />}
+          {isRotating && <PauseIcon className='size-3' />}
+          {!isRotating && <PlayIcon className='size-3' />}
         </Swap>
       </Button>
       <Button
@@ -102,7 +100,6 @@ export function CarouselControls({
           className='flex items-center px-1'
         >
           {slides.map((slide, index) => {
-            const isActive = slide.id === activeId;
             const position = index + 1;
 
             return (
@@ -112,17 +109,9 @@ export function CarouselControls({
                 id={tabIdOf(tabIdBase, slide.id)}
                 aria-controls={panelId}
                 aria-label={`Quote ${position} of ${count}, ${slide.person.name}`}
-                className='group/dot focus-visible:ring-ring focus-visible:ring-offset-background flex h-8 cursor-pointer items-center rounded-full px-1 outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                className='group/dot focus-visible:ring-ring focus-visible:ring-offset-background flex h-8 cursor-pointer items-center rounded-full px-2 outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
               >
-                <span className='bg-foreground/15 group-hover/dot:bg-foreground/25 group-data-active/dot:bg-foreground/20 relative h-1 w-6 overflow-hidden rounded-full transition-colors duration-150'>
-                  {isActive && (
-                    <span
-                      ref={fillRef}
-                      style={fillStyle}
-                      className='bg-foreground absolute inset-0 origin-left rounded-full'
-                    />
-                  )}
-                </span>
+                <span className='bg-foreground/15 group-hover/dot:bg-foreground/25 group-data-active/dot:bg-foreground size-2 rounded-full transition-colors duration-150' />
               </TabsPrimitive.Tab>
             );
           })}
