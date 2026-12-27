@@ -9,11 +9,14 @@ import {
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 import { LetterTile } from '@/registry/ndeko/ui/letter-tile';
+import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
 import { guestNamesOf, requestLineOf } from './ask';
 import { dayOf, EXAMPLES, timeRangeOf } from './data';
 import type { Slot, Suggestion } from './find';
-import { slotLineOf, type Booking, type Search } from './session';
+import { slotLineOf, UNDO_MS, type Booking, type Search } from './session';
+
+const UNDO_SECONDS = UNDO_MS / 1000;
 
 /**
  * Each time offered arrives a little after the one ranked above it. The wait is on the fade only:
@@ -136,12 +139,12 @@ type BookedProps = {
   onUndo: () => void;
 };
 
-/** The bar under the card empties over the five seconds the undo stays. */
+/** The ring empties over the five seconds the undo stays. */
 function Booked({ booking, onUndo }: BookedProps) {
   const guests = guestNamesOf(booking.attendees);
 
   return (
-    <div className='bg-success/10 relative flex flex-col gap-2.5 overflow-hidden rounded-lg p-3 transition-opacity duration-200 starting:opacity-0'>
+    <div className='bg-success/10 flex flex-col gap-2.5 rounded-lg p-3 transition-opacity duration-200 starting:opacity-0'>
       <div className='flex items-start gap-2'>
         <CircleCheckIcon className='text-success-foreground mt-0.5 size-4 shrink-0' />
         <div className='flex min-w-0 flex-col'>
@@ -159,15 +162,20 @@ function Booked({ booking, onUndo }: BookedProps) {
           data-undo={booking.id}
           onClick={onUndo}
         >
-          <UndoIcon />
+          <span className='relative grid size-5 place-items-center'>
+            <TimerRing
+              size='around'
+              share={0}
+              from={1}
+              seconds={UNDO_SECONDS}
+              className='text-success-foreground motion-reduce:hidden'
+            />
+            <UndoIcon className='size-2.5' />
+          </span>
           Undo
         </Button>
         <span className='text-xs'>for 5 seconds</span>
       </div>
-      <span
-        aria-hidden='true'
-        className='bg-success/60 absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform duration-[5000ms] ease-linear motion-reduce:hidden starting:scale-x-100'
-      />
     </div>
   );
 }
