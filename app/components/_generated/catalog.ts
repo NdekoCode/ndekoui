@@ -2685,7 +2685,7 @@ export const catalog: CatalogCategory[] = [
         source: 'ndeko',
         title: 'Story quote',
         description:
-          'A quote card that plays like a story, where the segments along the bottom fill one after another before the next quote fades in, a tap on either side steps and Space pauses.',
+          'A quote card that plays like a story, where a ring around Pause fills before the next quote fades in, a tap on either side steps and Space pauses.',
         category: 'card',
       },
       {
@@ -4431,7 +4431,7 @@ export const catalog: CatalogCategory[] = [
         source: 'ndeko',
         title: 'Vector search',
         description:
-          'Retrieval told in five chapters on a step bar that fills as it plays, where chunks fly into topic clusters and a question walks the links to its nearest chunks before the ranked sources slide in.',
+          'Retrieval told in five chapters with a ring around Pause that fills as each one plays, where chunks fly into topic clusters and a question walks the links to its nearest chunks before the ranked sources slide in.',
         category: 'illustration',
       },
       {

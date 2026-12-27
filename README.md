@@ -1,12 +1,12 @@
 # ndekoui
 
-Open-source React components that animate every change of state. <!-- count:components -->1177 component variants across 89 families<!-- /count -->, <!-- count:motion -->75<!-- /count --> motion effects, <!-- count:blocks -->185<!-- /count --> blocks, <!-- count:templates -->45<!-- /count --> templates and <!-- count:primitives -->119<!-- /count --> primitives, built on [Base UI](https://base-ui.com), [motion](https://motion.dev) and [Tailwind CSS 4](https://tailwindcss.com), installed with the [shadcn CLI](https://ui.shadcn.com/docs/cli) or through an MCP server.
+Open-source React components that animate every change of state. <!-- count:components -->1177 component variants across 89 families<!-- /count -->, <!-- count:motion -->75<!-- /count --> motion effects, <!-- count:blocks -->185<!-- /count --> blocks, <!-- count:templates -->45<!-- /count --> templates and <!-- count:primitives -->120<!-- /count --> primitives, built on [Base UI](https://base-ui.com), [motion](https://motion.dev) and [Tailwind CSS 4](https://tailwindcss.com), installed with the [shadcn CLI](https://ui.shadcn.com/docs/cli) or through an MCP server.
 
 **Site and catalogue:** [ui.ndekocode.dev](https://ui.ndekocode.dev)
 
 ## What is in it
 
-- **Primitives**: <!-- count:primitives -->119<!-- /count --> accessible building blocks on Base UI (button, field, select, menu, dialog, sheet, tabs, slider, chat input...). Try them at [/kit](https://ui.ndekocode.dev/kit).
+- **Primitives**: <!-- count:primitives -->120<!-- /count --> accessible building blocks on Base UI (button, field, select, menu, dialog, sheet, tabs, slider, chat input...). Try them at [/kit](https://ui.ndekocode.dev/kit).
 - **Components**: <!-- count:components -->1177 component variants across 89 families<!-- /count -->, from inputs and date pickers to charts, text effects, notifications, comments and team lists. Browse them at [/components](https://ui.ndekocode.dev/components).
 - **Blocks**: <!-- count:blocks -->185<!-- /count --> whole sections of a product (app shells, boards, task lists, dashboards, billing, settings, pricing, heroes, testimonials, team sections, blog, docs, help center, error pages, agent chats, agent reviews, agent operations, workflows, maps...). See them at [/blocks](https://ui.ndekocode.dev/blocks).
 - **Templates**: <!-- count:templates -->45<!-- /count --> complete pages in <!-- count:template-kinds -->16<!-- /count --> kinds, from sign in and settings to dashboards, agent workspaces and docs, at [/templates](https://ui.ndekocode.dev/templates).
