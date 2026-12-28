@@ -9,6 +9,8 @@ https://ui.ndekocode.dev is served by Cloudflare Workers, on the free plan.
 - `public/_redirects` holds the old addresses that are already published, and `public/_headers` the headers of the files.
 - `public/.assetsignore` leaves out the client navigation data of the previews, which nothing reads.
 
+The route in `host/wrangler.jsonc` sends `ui.ndekocode.dev` to the Worker. It works only while the `ui` record of the zone exists and is proxied (orange cloud). Nothing reads the target of that record.
+
 The free plan accepts 20,000 files per version and 25 MiB per file. Wrangler refuses to put a larger site online.
 
 The star count of the home page is read when the site is built, so it changes with each release.
