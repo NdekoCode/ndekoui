@@ -19,6 +19,13 @@
 /r/*
   Access-Control-Allow-Origin: *
 
+# Cloudflare leaves the encoding out, and a browser then guesses it.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+
 # The files below have no extension, so their type has to be written out.
 /search-index
   Content-Type: application/json
