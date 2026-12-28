@@ -26,6 +26,8 @@ pnpm build
 pnpm start
 ```
 
+`pnpm start` checks the files once an hour only: watching each of them closely takes more open files than macOS allows. Start it again after a build.
+
 ## Going back
 
 Cloudflare keeps the earlier versions. This puts the previous one back online:
