@@ -1,14 +1,12 @@
-import { isCloudflareAddress } from './cloudflare-addresses';
 import { jsonRpcRefusalOf } from './json-rpc-error';
 
 /*
  * A coding session sends a few calls when it connects, then one per tool call. Forty a minute is well
- * above that and still stops an agent stuck in a loop. It is the same limit as the Vercel firewall rule
- * on /mcp, so a client meets one number whichever layer answers.
+ * above that and still stops an agent stuck in a loop.
  *
  * The count lives in the memory of the running instance, with no database: a loop keeps landing on the
- * same warm instance, which is enough to catch it. The firewall rule stops it earlier, before any
- * function runs; this one is the fallback when that rule is off.
+ * same warm instance, which is enough to catch it. A rate limit rule of the Cloudflare zone stops
+ * bursts earlier, before the Worker runs.
  */
 const WINDOW_MS = 60_000;
 
@@ -25,39 +23,9 @@ type CallWindow = { startedAt: number; count: number };
 
 const windowsByClient = new Map<string, CallWindow>();
 
-/** Vercel overwrites `x-forwarded-for` with the address the request came from, so a client cannot pick its own. */
-function connectingAddressOf(request: Request) {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (!forwarded) {
-    return null;
-  }
-  const [firstAddress] = forwarded.split(',');
-  const address = firstAddress.trim();
-  if (!address) {
-    return null;
-  }
-  return address;
-}
-
-/**
- * Behind Cloudflare the connecting address is Cloudflare's, shared by every visitor it serves, so the
- * visitor is told apart by `cf-connecting-ip`. That header is believed only when the connecting address
- * is a Cloudflare one: sent straight to the deployment, it could be anything.
- */
+/** Cloudflare sets this header itself on every request, so a client cannot pick its own address. */
 function clientKeyOf(request: Request) {
-  const connectingAddress = connectingAddressOf(request);
-  if (connectingAddress === null) {
-    return UNKNOWN_CLIENT;
-  }
-  const cameThroughCloudflare = isCloudflareAddress(connectingAddress);
-  if (!cameThroughCloudflare) {
-    return connectingAddress;
-  }
-  const visitorAddress = request.headers.get('cf-connecting-ip')?.trim();
-  if (!visitorAddress) {
-    return connectingAddress;
-  }
-  return visitorAddress;
+  return request.headers.get('cf-connecting-ip') ?? UNKNOWN_CLIENT;
 }
 
 function isOver(window: CallWindow, now: number) {

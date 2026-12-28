@@ -1,11 +1,12 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-
+import { env } from 'cloudflare:workers';
 import { z } from 'zod';
 
+import designSystem from '@/docs/DESIGN-SYSTEM.md';
+import registry from '@/registry.json';
+
 /*
- * The registry JSON and the design system are read from disk. `public/` is served by the CDN and is not
- * part of a serverless function, so `next.config.mjs` traces these files into the `/mcp` function.
+ * The list of items and the design system are part of the Worker. The source of an item is read from
+ * the files of the site, one item at a time.
  */
 
 const registryFileSchema = z.object({
@@ -37,61 +38,27 @@ export type RegistryFile = z.infer<typeof registryFileSchema>;
 
 export type RegistryItem = z.infer<typeof registryItemSchema>;
 
-const REGISTRY_DIRECTORY = ['public', 'r'];
+/** The binding only looks at the path; the host is there to make a full address. */
+const ASSETS_ORIGIN = 'https://assets.local';
 
-const DESIGN_SYSTEM_PATH = ['docs', 'DESIGN-SYSTEM.md'];
+const REGISTRY_INDEX = registryIndexSchema.parse(registry);
 
-let indexPromise: Promise<RegistryItem[]> | null = null;
-
-let designSystemPromise: Promise<string> | null = null;
-
-function projectPathOf(segments: string[]) {
-  return path.join(/*turbopackIgnore: true*/ process.cwd(), ...segments);
-}
-
-async function readJson(segments: string[]) {
-  const filePath = projectPathOf(segments);
-  const text = await fs.readFile(filePath, 'utf8');
-  const parsed: unknown = JSON.parse(text);
-  return parsed;
-}
-
-async function readIndex() {
-  const segments = [...REGISTRY_DIRECTORY, 'registry.json'];
-  const parsed = await readJson(segments);
-  const index = registryIndexSchema.parse(parsed);
-  return index.items;
-}
-
-/** Every item of the registry, without file contents. A failed read is retried on the next call. */
-export function loadRegistryIndex() {
-  if (!indexPromise) {
-    indexPromise = readIndex().catch((error: unknown) => {
-      indexPromise = null;
-      throw error;
-    });
-  }
-  return indexPromise;
+/** Every item of the registry, without file contents. */
+export async function loadRegistryIndex() {
+  return REGISTRY_INDEX.items;
 }
 
 /** One built item with the source of its files. Callers pass a name taken from the index, never raw input. */
 export async function loadRegistryItem(name: string) {
-  const segments = [...REGISTRY_DIRECTORY, `${name}.json`];
-  const parsed = await readJson(segments);
-  return registryItemSchema.parse(parsed);
-}
-
-async function readDesignSystem() {
-  const filePath = projectPathOf(DESIGN_SYSTEM_PATH);
-  return fs.readFile(filePath, 'utf8');
-}
-
-export function loadDesignSystem() {
-  if (!designSystemPromise) {
-    designSystemPromise = readDesignSystem().catch((error: unknown) => {
-      designSystemPromise = null;
-      throw error;
-    });
+  const address = `${ASSETS_ORIGIN}/r/${name}.json`;
+  const response = await env.ASSETS.fetch(address);
+  if (!response.ok) {
+    throw new Error(`${address} answered ${response.status}`);
   }
-  return designSystemPromise;
+  const built: unknown = await response.json();
+  return registryItemSchema.parse(built);
+}
+
+export async function loadDesignSystem() {
+  return designSystem;
 }

@@ -2,16 +2,13 @@ import { createMcpHandler } from 'mcp-handler';
 
 import packageJson from '@/package.json';
 
-import {
-  boundedRequestOf,
-  payloadTooLargeResponse,
-} from './_server/body-limit';
-import { rateLimitedResponseOf } from './_server/rate-limit';
-import { registerPrompts } from './_server/register-prompts';
-import { registerTools } from './_server/register-tools';
-import { MCP_PAGE_PATH, SERVER_NAME } from './_shared/mcp-config';
+import { MCP_PAGE_PATH, SERVER_NAME } from '@/app/mcp/_shared/mcp-config';
 
-export const dynamic = 'force-dynamic';
+import { boundedRequestOf, payloadTooLargeResponse } from './body-limit';
+import { rateLimitedResponseOf } from './rate-limit';
+import { registerPrompts } from './register-prompts';
+import { registerTools } from './register-tools';
+import { loadSearchIndex } from './search';
 
 const SERVER_INSTRUCTIONS = [
   'ndekoui is an open-source React library (Base UI, motion, Tailwind CSS 4) installed with the shadcn CLI: primitives, components, blocks, templates and motion components that share one theme.',
@@ -29,7 +26,25 @@ const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Max-Age': '86400',
 };
 
+/** `public/_headers` covers the files of the site, not what this server answers. */
+const SECURITY_HEADERS: Record<string, string> = {
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
+};
+
+const ANSWER_HEADERS = { ...CORS_HEADERS, ...SECURITY_HEADERS };
+
 const BROWSER_REDIRECT_STATUS = 307;
+
+const METHOD_NOT_ALLOWED_STATUS = 405;
+
+/*
+ * A call may use 10 ms of processor time on Cloudflare's free plan, and preparing the search takes
+ * longer. Done here, it runs once when the Worker starts, which has its own allowance.
+ */
+await loadSearchIndex();
 
 const mcpHandler = createMcpHandler(
   (server) => {
@@ -44,9 +59,9 @@ const mcpHandler = createMcpHandler(
   }
 );
 
-function withCors(response: Response) {
+function withAnswerHeaders(response: Response) {
   const headers = new Headers(response.headers);
-  for (const [name, value] of Object.entries(CORS_HEADERS)) {
+  for (const [name, value] of Object.entries(ANSWER_HEADERS)) {
     headers.set(name, value);
   }
   return new Response(response.body, {
@@ -62,35 +77,44 @@ function isBrowserVisit(request: Request) {
   return accept.includes('text/html');
 }
 
-async function handle(request: Request) {
+async function answerCall(request: Request) {
   const limited = rateLimitedResponseOf(request);
   if (limited) {
-    return withCors(limited);
+    return withAnswerHeaders(limited);
   }
   const bounded = await boundedRequestOf(request);
   if (!bounded) {
-    return withCors(payloadTooLargeResponse());
+    return withAnswerHeaders(payloadTooLargeResponse());
   }
   const response = await mcpHandler(bounded);
-  return withCors(response);
+  return withAnswerHeaders(response);
 }
 
-export async function GET(request: Request) {
+function answerVisit(request: Request) {
   if (isBrowserVisit(request)) {
     const pageUrl = new URL(MCP_PAGE_PATH, request.url);
-    return Response.redirect(pageUrl, BROWSER_REDIRECT_STATUS);
+    return new Response(null, {
+      status: BROWSER_REDIRECT_STATUS,
+      headers: { ...SECURITY_HEADERS, Location: pageUrl.href },
+    });
   }
-  return handle(request);
+  return answerCall(request);
 }
 
-export function POST(request: Request) {
-  return handle(request);
-}
-
-export function DELETE(request: Request) {
-  return handle(request);
-}
-
-export function OPTIONS() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS });
+export function answerMcp(request: Request) {
+  switch (request.method) {
+    case 'GET':
+    case 'HEAD':
+      return answerVisit(request);
+    case 'POST':
+    case 'DELETE':
+      return answerCall(request);
+    case 'OPTIONS':
+      return new Response(null, { status: 204, headers: ANSWER_HEADERS });
+    default:
+      return new Response(null, {
+        status: METHOD_NOT_ALLOWED_STATUS,
+        headers: SECURITY_HEADERS,
+      });
+  }
 }

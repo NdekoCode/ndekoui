@@ -1,0 +1,16 @@
+{
+  // The site is files, which Cloudflare serves for free without a limit. Only the MCP server, the
+  // recordings and the clips go through worker.ts, and those calls share 100,000 a day with the
+  // other Workers of the account.
+  "name": "ndekoui",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.ts",
+  "workers_dev": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": false }],
+  "assets": {
+    "directory": "../out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/mcp", "/audio/*", "/videos/*", "/media/videos/*"],
+  },
+}
