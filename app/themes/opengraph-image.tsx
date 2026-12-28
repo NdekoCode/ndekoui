@@ -12,6 +12,8 @@ export const size = SHARE_CARD_SIZE;
 
 export const contentType = SHARE_CARD_TYPE;
 
+export const dynamic = 'force-static';
+
 export default function ThemesShareImage() {
   return shareCardOf({
     eyebrow: countLabel(CATALOG_STATS.themes, 'theme', 'themes'),

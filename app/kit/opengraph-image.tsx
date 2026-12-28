@@ -13,6 +13,8 @@ export const size = SHARE_CARD_SIZE;
 
 export const contentType = SHARE_CARD_TYPE;
 
+export const dynamic = 'force-static';
+
 export default function KitShareImage() {
   return shareCardOf({
     eyebrow: countLabel(CATALOG_STATS.primitives, 'primitive', 'primitives'),
