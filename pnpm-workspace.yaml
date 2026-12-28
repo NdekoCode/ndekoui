@@ -7,3 +7,5 @@ verifyDepsBeforeRun: false
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+  # Its script only checks the program that pnpm has already installed.
+  workerd: false
