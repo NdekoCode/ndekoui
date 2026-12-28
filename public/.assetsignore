@@ -1,0 +1,3 @@
+# Previews open in a frame or a new tab, never through client navigation, so the data files Next writes
+# for that are left out. They would take the site past the 20,000 files Cloudflare accepts.
+/view/**/*.txt

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/fetch-media.mjs && next build",
-    "start": "next start",
+    "start": "wrangler dev --config host/wrangler.jsonc",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build:registry": "tsx scripts/registry-build.ts",
