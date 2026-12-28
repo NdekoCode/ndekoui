@@ -19,6 +19,8 @@ function entryOf(pathname: string): MetadataRoute.Sitemap[number] {
   return { url: absoluteUrlOf(pathname) };
 }
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const categoryPaths = catalog.map(
     (category) => `/components/${category.slug}`

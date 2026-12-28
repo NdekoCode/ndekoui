@@ -25,6 +25,8 @@ const ASSISTANT_CRAWLERS = [
 /* Bulk crawlers that copy whole sites for training datasets, with nobody waiting on the answer. */
 const BULK_TRAINING_CRAWLERS = ['GPTBot', 'CCBot', 'Bytespider', 'Amazonbot'];
 
+export const dynamic = 'force-static';
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

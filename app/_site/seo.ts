@@ -147,7 +147,7 @@ export function itemListOf(pagePath: string, entries: ListedEntry[]) {
 
 /*
  * Search engines prove that the site is ours with a code each. The codes are not secret: they are
- * set as environment variables in Vercel, so a new engine needs no code change.
+ * set as variables of the GitHub repository, so a new engine needs no code change.
  */
 const VERIFICATION_TAGS = [
   { env: 'BING_SITE_VERIFICATION', name: 'msvalidate.01' },

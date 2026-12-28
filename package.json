@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/fetch-media.mjs && next build",
-    "start": "next start",
+    "start": "CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=3600000 wrangler dev --config host/wrangler.jsonc",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build:registry": "tsx scripts/registry-build.ts",
@@ -88,6 +88,7 @@
     "shadcn": "^4.23.0",
     "tailwindcss": "^4.3.4",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "4.177.0"
   }
 }

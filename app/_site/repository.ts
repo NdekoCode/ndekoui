@@ -4,12 +4,6 @@ export const SPONSOR_URL = 'https://github.com/sponsors/NdekoCode';
 
 const REPOSITORY_API_URL = 'https://api.github.com/repos/NdekoCode/ndekoui';
 
-/*
- * The home page is rebuilt each time this count expires, and a rebuild renders every showcase on it.
- * Once a day keeps the count close enough without paying for 24 rebuilds.
- */
-const STARS_REFRESH_SECONDS = 86400;
-
 type RepositorySummary = { stargazers_count?: unknown };
 
 function starCountOf(summary: RepositorySummary) {
@@ -21,12 +15,24 @@ function starCountOf(summary: RepositorySummary) {
   return count;
 }
 
-/** The star count GitHub reports, or null when GitHub does not answer (a private repository, a rate limit, no network). */
+/** The shared machines that build the site are refused without a token, and the count then stays empty until the next release. */
+function requestHeaders() {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+  };
+  const token = process.env.GITHUB_TOKEN;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+/** The star count GitHub reports when the site is built, or null when GitHub does not answer (a private repository, a rate limit, no network). */
 export async function fetchStarCount(): Promise<number | null> {
   try {
     const response = await fetch(REPOSITORY_API_URL, {
-      headers: { Accept: 'application/vnd.github+json' },
-      next: { revalidate: STARS_REFRESH_SECONDS },
+      headers: requestHeaders(),
+      cache: 'force-cache',
     });
     if (!response.ok) {
       return null;

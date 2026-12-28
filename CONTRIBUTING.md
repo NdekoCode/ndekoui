@@ -45,6 +45,10 @@ git checkout -b my-new-branch
 npm install
 ```
 
+## Hosting
+
+The site is a static export served by Cloudflare Workers, with a small Worker for the MCP server. Every push to `main` puts it online. `docs/HOSTING.md` says how it works, how to try it on your machine and how to go back to an earlier version.
+
 ## Commit Convention
 
 Before you create a Pull Request, please check whether your commits comply with

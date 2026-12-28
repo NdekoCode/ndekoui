@@ -47,7 +47,7 @@ async function buildSearchIndex(): Promise<SearchIndex> {
   return { records, entriesByName };
 }
 
-function loadSearchIndex() {
+export function loadSearchIndex() {
   if (!searchIndexPromise) {
     searchIndexPromise = buildSearchIndex().catch((error: unknown) => {
       searchIndexPromise = null;
