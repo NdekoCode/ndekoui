@@ -43,7 +43,7 @@ app/kit                    every primitive on one page, light and dark
 
 ### 1. Foundation (this branch)
 
-- Stack: Next 16.4, React 19.3, Tailwind 4.3, Base UI 1.9, motion 14, TypeScript 5.9, ESLint 9 flat config.
+- Stack: Next 16.5, React 19.3, Tailwind 4.3, Base UI 1.9, motion 14, TypeScript 5.9, ESLint 9 flat config.
 - Theme, utilities, icon module, recipes.
 - 33 primitives: button, input, textarea, label, field, badge, chip, card, separator, skeleton, kbd, avatar, checkbox, switch, radio group, spinner, selected mark, status orb, tooltip, popover, dropdown menu, dialog, alert dialog, sheet, select, tabs, accordion, collapsible, toggle, toggle group, slider, progress, scroll area.
 - Registry pipeline and the `/kit` page.
