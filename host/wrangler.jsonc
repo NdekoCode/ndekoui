@@ -5,7 +5,8 @@
   "name": "ndekoui",
   "compatibility_date": "2026-12-01",
   "main": "worker.ts",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "ui.ndekocode.dev/*", "zone_name": "ndekocode.dev" }],
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": false }],
   "assets": {
     "directory": "../out",
