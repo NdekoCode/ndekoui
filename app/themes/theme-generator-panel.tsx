@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 
+import { Tray, TRAY_CORNERS, TrayCell } from '@/app/_site/tray';
 import { CopyField } from '@/app/mcp/_components/copy-field';
 import CodePreview from '@/components/website/code-preview';
 import { cssTextOf } from '@/lib/theme-css';
@@ -114,54 +115,53 @@ export function ThemeGeneratorPanel({
   }
 
   return (
-    <div className='bg-foreground/[0.025] rounded-2xl p-1.5'>
-      <div className='bg-card hairline-ring ring-border flex flex-col gap-6 rounded-[calc(var(--radius-2xl)-0.375rem)] p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:p-5'>
-        <div className='flex flex-col gap-5'>
-          <ControlRow label='Hue' value={`${choice.hue}°`}>
-            <HueSlider hue={choice.hue} onHueChange={changeHue} />
-          </ControlRow>
-          <ControlRow label='Neutral family'>
-            <Segments
-              value={choice.neutral}
-              segments={NEUTRAL_SEGMENTS}
-              onValueChange={changeNeutral}
-              label='Neutral family'
-              className='w-full sm:w-64'
-            />
-          </ControlRow>
-          <ControlRow label='Radius'>
-            <Segments
-              value={choice.radius}
-              segments={RADIUS_SEGMENTS}
-              onValueChange={changeRadius}
-              label='Radius'
-              className='w-full sm:w-80'
-            />
-          </ControlRow>
+    <Tray>
+      <TrayCell className='flex flex-col gap-5 p-5'>
+        <ControlRow label='Hue' value={`${choice.hue}°`}>
+          <HueSlider hue={choice.hue} onHueChange={changeHue} />
+        </ControlRow>
+        <ControlRow label='Neutral family'>
+          <Segments
+            value={choice.neutral}
+            segments={NEUTRAL_SEGMENTS}
+            onValueChange={changeNeutral}
+            label='Neutral family'
+            className='w-full sm:w-64'
+          />
+        </ControlRow>
+        <ControlRow label='Radius'>
+          <Segments
+            value={choice.radius}
+            segments={RADIUS_SEGMENTS}
+            onValueChange={changeRadius}
+            label='Radius'
+            className='w-full sm:w-80'
+          />
+        </ControlRow>
+      </TrayCell>
+      <TrayCell className='flex flex-col gap-4 p-5'>
+        <div className='flex flex-wrap items-start gap-x-4 gap-y-3'>
+          <ThemeMiniature scope={CUSTOM_SCOPE} className='w-32 shrink-0' />
+          <Notes notes={theme.notes} />
         </div>
-        <div className='flex flex-col gap-3'>
-          <div className='flex flex-wrap items-start gap-x-4 gap-y-3'>
-            <ThemeMiniature scope={CUSTOM_SCOPE} className='w-32 shrink-0' />
-            <Notes notes={theme.notes} />
-          </div>
-          <ContrastTable checks={theme.checks} />
-        </div>
-        <div className='flex flex-col gap-5'>
-          <ControlRow label='Stylesheet'>
-            <div className={SHORT_CODE}>
-              <CodePreview code={css}>
-                <CssLines css={css} />
-              </CodePreview>
-            </div>
-            <p className='text-muted-foreground text-xs'>
-              Paste it after the ndekoui theme in your stylesheet.
-            </p>
-          </ControlRow>
-          <ControlRow label='Link to this theme'>
-            <CopyField value={shareUrl} label='Copy the link to this theme' />
-          </ControlRow>
-        </div>
+        <ContrastTable checks={theme.checks} />
+      </TrayCell>
+      <div className='flex flex-wrap items-baseline justify-between gap-x-4 px-5 pt-3 pb-1.5'>
+        <span className='text-[13px] font-medium'>Stylesheet</span>
+        <p className='text-muted-foreground text-xs'>
+          Paste it after the ndekoui theme in your stylesheet.
+        </p>
       </div>
-    </div>
+      <div className={SHORT_CODE}>
+        <CodePreview code={css} className={TRAY_CORNERS}>
+          <CssLines css={css} />
+        </CodePreview>
+      </div>
+      <TrayCell className='p-5'>
+        <ControlRow label='Link to this theme'>
+          <CopyField value={shareUrl} label='Copy the link to this theme' />
+        </ControlRow>
+      </TrayCell>
+    </Tray>
   );
 }

@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 
+import { TRAY, TRAY_CORNERS } from '@/app/_site/tray';
 import { ThemeSwitch } from '@/app/kit/theme-switch';
 import { cn } from '@/registry/ndeko/lib/utils';
 
@@ -25,12 +26,9 @@ function ThemePreviewSurface({ scope, name, className }: ThemePreviewProps) {
   return (
     <section
       aria-labelledby='themes-preview-title'
-      className={cn(
-        'bg-foreground/[0.025] flex flex-col rounded-2xl p-1.5',
-        className
-      )}
+      className={cn(TRAY, 'flex flex-col', className)}
     >
-      <header className='flex items-center gap-3 py-1.5 ps-3 pe-0.5'>
+      <header className='flex items-center gap-3 ps-4 pe-1 pt-1 pb-2'>
         <div className='flex min-w-0 flex-1 flex-col'>
           <h2
             id='themes-preview-title'
@@ -46,7 +44,10 @@ function ThemePreviewSurface({ scope, name, className }: ThemePreviewProps) {
       </header>
       <div
         data-theme={scope}
-        className='bg-background text-foreground hairline-ring ring-border rounded-[calc(var(--radius-2xl)-0.375rem)] p-4 sm:p-5'
+        className={cn(
+          TRAY_CORNERS,
+          'bg-background text-foreground hairline-ring ring-border p-4 sm:p-5'
+        )}
       >
         <div className='@container/scene flex flex-col gap-4'>
           <PreviewComposer />

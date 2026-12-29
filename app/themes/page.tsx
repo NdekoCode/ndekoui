@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 
+import { PageHeading } from '@/app/_site/page-heading';
 import { pageMetadataOf } from '@/app/_site/seo';
-import CodeBlock from '@/components/website/code-block';
+import { TRAY_CORNERS } from '@/app/_site/tray';
+import CodePreview from '@/components/website/code-preview';
+import CodeRenderer from '@/components/website/code-renderer';
 import { CATALOG_STATS } from '@/lib/catalog-stats';
 import { countLabel } from '@/lib/site';
 import { cssTextOf } from '@/lib/theme-css';
@@ -31,28 +34,26 @@ function scopeRulesOf(theme: ThemeDefinition) {
 
 function codeBlockOf(theme: ThemeDefinition): ThemeCodeBlock {
   const css = cssTextOf(theme.light, theme.dark);
-  return { name: theme.name, block: <CodeBlock code={css} lang='css' /> };
+  const block = (
+    <CodePreview code={css} className={TRAY_CORNERS}>
+      <CodeRenderer code={css} lang='css' />
+    </CodePreview>
+  );
+  return { name: theme.name, block };
 }
 
 export default function ThemesPage() {
   const codeBlocks = THEMES.map(codeBlockOf);
   const scopeRules = THEMES.map(scopeRulesOf).join('\n');
-  const count = THEME_COUNT;
 
   return (
     <div className='flex flex-col gap-14'>
       <style>{scopeRules}</style>
-      <header className='flex flex-col gap-1'>
-        <p className='text-primary-ink text-xs font-medium'>{count}</p>
-        <h1 className='text-2xl font-semibold text-balance sm:text-3xl'>
-          Themes
-        </h1>
-        <p className='text-muted-foreground max-w-xl text-[13px] text-balance'>
-          Recolour every ndekoui piece at once. A theme sets the primary colour,
-          brand text, the focus ring and the chart colours for light and dark,
-          and this page measures each pair against WCAG AA.
-        </p>
-      </header>
+      <PageHeading
+        title='Themes'
+        lead={`${THEME_COUNT} that recolour every piece at once.`}
+        description='Each sets the primary colour, brand text, the focus ring and the chart colours, measured against WCAG AA in light and dark.'
+      />
       <ThemesWorkbench codeBlocks={codeBlocks} />
     </div>
   );
