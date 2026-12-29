@@ -20,6 +20,9 @@ import {
   type LibraryCounts,
 } from './navigation';
 
+/** The theme button sits between the menu button and the page edge; the panel runs past it, so its two margins match. */
+const PAGE_EDGE_OFFSET_PX = -32;
+
 const GUIDE_LINK =
   'aria-[current=page]:text-primary-ink data-highlighted:bg-foreground/[0.06] flex h-11 items-center justify-center rounded-lg text-[13px] font-medium outline-none transition-colors';
 
@@ -46,6 +49,7 @@ export function SectionMenu({ pathname, counts }: SectionMenuProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align='end'
+        alignOffset={PAGE_EDGE_OFFSET_PX}
         sideOffset={14}
         className='w-[calc(100vw-2rem)] max-w-md rounded-xl p-1.5'
       >
