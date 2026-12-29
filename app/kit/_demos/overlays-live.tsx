@@ -121,6 +121,9 @@ function CommandEntries({ onRun }: CommandEntriesProps) {
   );
 }
 
+/** The list scrolls its lit row into view as it mounts, which would carry the page down to this demo. */
+const NOTHING_LIT = 'none';
+
 export function CommandDemo() {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
@@ -134,7 +137,10 @@ export function CommandDemo() {
 
   return (
     <div className='flex w-full flex-col items-center gap-4'>
-      <Command className='hairline-ring ring-border w-full max-w-sm shadow-[0_1px_2px_rgb(0_0_0/0.04)]'>
+      <Command
+        defaultValue={NOTHING_LIT}
+        className='hairline-ring ring-border w-full max-w-sm shadow-[0_1px_2px_rgb(0_0_0/0.04)]'
+      >
         <CommandInput placeholder='Search commands' />
         <CommandEntries />
       </Command>
