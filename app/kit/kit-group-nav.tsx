@@ -74,7 +74,7 @@ export function KitGroupNav({ groups }: { groups: readonly KitGroupLink[] }) {
     >
       <div
         ref={rowRef}
-        className='relative flex [scrollbar-width:none] overflow-x-auto p-1'
+        className='relative flex [scrollbar-width:none] overflow-x-auto p-1 motion-safe:scroll-smooth'
       >
         {groups.map((group) => {
           const sectionId = kitGroupIdOf(group.id);

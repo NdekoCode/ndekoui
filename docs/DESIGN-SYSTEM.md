@@ -181,7 +181,7 @@ The home page is the one marketing surface of the site, and it follows the maint
 - **The replay plays like a video.** A Claude Code session in a dark window, the conversation on one side and the project on the other, with chapters under it that fill while they play and jump there on a click. It runs only while it is on screen, pauses on demand, and with reduced motion each chapter shows its last frame. Every tool result, command output and file name is copied from the live server and from a real run of the shadcn CLI; the request, the replies and the edit of the page are written for it.
 - **Its sections are made of the library.** The families scroll runs on Sticky scroll, the giant line on Scroll text marquee, the install step on Terminal, the device frames on Safari and iPhone. Each says so with a link to the component.
 
-The catalogue, the kit and the docs stay still: no entrance, no scroll reveal.
+The catalogue, the kit and the docs stay still: no entrance, no scroll reveal. A link to another part of the same page scrolls there smoothly, and jumps under reduced motion; a new page always opens in place.
 
 ## 13. Nothing that looks machine-made
 
