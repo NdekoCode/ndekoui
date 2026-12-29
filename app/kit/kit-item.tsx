@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 
 import { PreviewStage } from '@/app/_site/preview-stage';
 import { TileHeader } from '@/app/_site/tile-header';
+import { TRAY_CELL } from '@/app/_site/tray';
 import {
   widthClassOf,
   type PreviewWidth,
@@ -29,10 +30,7 @@ export function KitItem({ item, width, Demo }: KitItemProps) {
   return (
     <article
       id={item.name}
-      className={cn(
-        'bg-foreground/[0.025] flex min-w-0 scroll-mt-20 flex-col rounded-2xl p-1.5',
-        widthClassOf(width)
-      )}
+      className={cn('flex min-w-0 scroll-mt-32 flex-col', widthClassOf(width))}
     >
       <TileHeader
         title={item.title}
@@ -42,10 +40,7 @@ export function KitItem({ item, width, Demo }: KitItemProps) {
         fullPageHref={fullPagePath}
       />
       <PreviewStage
-        className={cn(
-          'bg-card hairline-ring ring-border min-h-48 flex-1 rounded-[calc(var(--radius-2xl)-0.375rem)] shadow-[0_1px_2px_rgb(0_0_0/0.04)]',
-          STAGE_CLASSES[width]
-        )}
+        className={cn(TRAY_CELL, 'min-h-48 flex-1', STAGE_CLASSES[width])}
       >
         <Demo />
       </PreviewStage>
