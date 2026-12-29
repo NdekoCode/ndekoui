@@ -4,12 +4,14 @@ import { notFound } from 'next/navigation';
 
 import { JsonLd } from '@/app/_site/json-ld';
 import { breadcrumbOf, itemListOf, pageMetadataOf } from '@/app/_site/seo';
+import { TravellingPill } from '@/app/_site/travelling-pill';
 import { countLabel } from '@/lib/site';
 
 import { Button } from '@/registry/ndeko/ui/button';
 
 import { CatalogRail } from '../_catalog/catalog-rail';
 import { categoryIntroOf } from '../_catalog/category-intros';
+import { CategoryList } from '../_catalog/category-list';
 import { ComponentPreview } from '../_catalog/component-preview';
 import { ComponentTile } from '../_catalog/component-tile';
 import { publishedFamilies } from '../_catalog/families';
@@ -54,7 +56,7 @@ export async function generateMetadata({
 }
 
 const CATEGORY_LINK =
-  'inline-flex h-7 shrink-0 items-center rounded-full px-3 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/25 aria-[current=page]:bg-foreground aria-[current=page]:font-medium aria-[current=page]:text-background';
+  'relative inline-flex h-8 shrink-0 items-center rounded-full px-3 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/25 focus-visible:ring-inset aria-[current=page]:font-medium aria-[current=page]:text-foreground';
 
 function ariaCurrentOf(isCurrent: boolean) {
   if (isCurrent) {
@@ -98,9 +100,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {categoryIntroOf(category.slug)}
           </p>
         </header>
-        <nav
+        <CategoryList
+          name='row'
           aria-label='Categories'
-          className='-mx-2 flex gap-1 overflow-x-auto px-2 pb-1 lg:hidden'
+          className='relative -mx-4 flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 md:-mx-6 md:px-6 lg:hidden'
         >
           {catalog.map((item) => {
             const isCurrent = item.slug === category.slug;
@@ -112,11 +115,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 aria-current={ariaCurrentOf(isCurrent)}
                 className={CATEGORY_LINK}
               >
-                {item.name}
+                {isCurrent && <TravellingPill layoutId='category-row' />}
+                <span className='relative'>{item.name}</span>
               </Link>
             );
           })}
-        </nav>
+        </CategoryList>
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-6'>
           {category.entries.map((entry) => (
             <ComponentTile
