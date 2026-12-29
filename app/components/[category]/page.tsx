@@ -157,7 +157,7 @@ function SuggestComponent({ categoryName }: { categoryName: string }) {
     >
       <div className='flex flex-col gap-1'>
         <h2 className='text-sm font-semibold'>
-          Missing a {categoryName.toLowerCase()} pattern?
+          Missing something in {categoryName}?
         </h2>
         <p className='text-muted-foreground text-[13px]'>
           Describe it in an issue and it joins the list of what comes next.
