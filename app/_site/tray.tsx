@@ -9,13 +9,21 @@ export const TRAY =
 export const TRAY_CELL =
   'bg-card relative min-w-0 rounded-[calc(1.75rem-0.375rem)] shadow-[0_1px_2px_rgb(0_0_0/0.04)]';
 
+/** The corners alone, for a surface that brings its own colours, such as code. */
+export const TRAY_CORNERS = 'rounded-[calc(1.75rem-0.375rem)]';
+
 /** For a cell that is one link: it answers the pointer and the keyboard as a whole. */
 export const TRAY_CELL_LINK =
   'group focus-visible:ring-ring/40 block overflow-hidden outline-none focus-visible:ring-[3px]';
 
 /** The grey surface of a section. It holds white cells, 6px apart. */
 export function Tray({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(TRAY, 'grid gap-1.5', className)} {...props} />;
+  return (
+    <div
+      className={cn(TRAY, 'grid grid-cols-1 gap-1.5', className)}
+      {...props}
+    />
+  );
 }
 
 export function TrayCell({ className, ...props }: ComponentProps<'div'>) {
