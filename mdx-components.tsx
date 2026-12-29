@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import { cn } from '@/lib/utils';
 import {
   Tabs,
@@ -83,15 +84,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <TabsContent className={cn(className)} {...props} />
     ),
     table: ({ className, ...props }: React.ComponentProps<'table'>) => (
-      <div className='not-prose bg-card hairline-ring ring-border relative w-full table-auto overflow-auto rounded-xl text-sm'>
-        <table className={cn('w-full', className)} {...props} />
+      <div className={cn('not-prose w-full text-sm', TRAY)}>
+        <div className={cn(TRAY_CELL, 'overflow-auto')}>
+          <table className={cn('w-full', className)} {...props} />
+        </div>
       </div>
     ),
     thead: ({ className, ...props }: React.ComponentProps<'thead'>) => (
-      <thead
-        className={cn('bg-foreground/[0.03] text-foreground', className)}
-        {...props}
-      />
+      <thead className={cn('text-muted-foreground', className)} {...props} />
     ),
     tbody: ({ className, ...props }: React.ComponentProps<'tbody'>) => (
       <tbody

@@ -1,4 +1,5 @@
 import { CopyButton } from '@/app/_site/copy-button';
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import {
   installCommandOf,
   motionItemNameOf,
@@ -44,18 +45,11 @@ export function InstallationCli({ value, className }: InstallationCliProps) {
   return (
     <Tabs
       defaultValue={commands[0].label}
-      className={cn(
-        'not-prose bg-card hairline-ring ring-border overflow-hidden rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]',
-        className
-      )}
+      className={cn('not-prose', TRAY, className)}
     >
-      <TabsList className='h-10 px-1'>
+      <TabsList className='p-0.5 pb-2'>
         {commands.map((command) => (
-          <TabsTrigger
-            key={command.label}
-            value={command.label}
-            className='gap-1.5 px-3'
-          >
+          <TabsTrigger key={command.label} value={command.label}>
             {command.icon}
             {command.label}
           </TabsTrigger>
@@ -65,7 +59,7 @@ export function InstallationCli({ value, className }: InstallationCliProps) {
         <TabsContent
           key={command.label}
           value={command.label}
-          className='mt-0 rounded-none p-3'
+          className={cn(TRAY_CELL, 'mt-0 p-3')}
         >
           <div className='bg-foreground/[0.04] flex items-center gap-2 rounded-lg py-1 ps-3 pe-1'>
             <code className='text-muted-foreground min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap'>
