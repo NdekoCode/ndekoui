@@ -23,7 +23,7 @@ const CELL_PLACE = 'min-w-0 sm:max-lg:last:odd:col-span-full';
 const CELL = cn(
   TRAY_CELL,
   TRAY_CELL_LINK,
-  'hover:bg-card/70 flex h-full flex-col transition-colors'
+  'hover:bg-card/70 dark:hover:bg-foreground/[0.05] flex h-full flex-col transition-colors'
 );
 
 /** Categories as cells of one tray: what is inside, its name and its count. */
