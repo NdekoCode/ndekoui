@@ -78,7 +78,7 @@ function actionLabelOf(client: ClientSetup) {
   return 'View install guide';
 }
 
-function AppTile({ client }: { client: ClientSetup }) {
+export function AppTile({ client }: { client: ClientSetup }) {
   const { Mark } = client;
 
   return (
@@ -91,7 +91,7 @@ function AppTile({ client }: { client: ClientSetup }) {
   );
 }
 
-const CELL_LINK = cn(
+export const CELL_LINK = cn(
   TRAY_CELL,
   TRAY_CELL_LINK,
   'flex h-full min-h-36 flex-col justify-between gap-8 p-5'
