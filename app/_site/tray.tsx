@@ -44,8 +44,9 @@ export function evenCellSpans(cellCount: number, cellsPerRow: number) {
   for (let rowsLeft = rowCount; rowsLeft > 0; rowsLeft -= 1) {
     const cellsLeft = cellCount - spans.length;
     const rowLength = Math.ceil(cellsLeft / rowsLeft);
-    const rowSpans = new Array<string>(rowLength).fill(CELL_SPANS[rowLength]);
-    spans.push(...rowSpans);
+    for (let cell = 0; cell < rowLength; cell += 1) {
+      spans.push(CELL_SPANS[rowLength]);
+    }
   }
   return spans;
 }
