@@ -1,5 +1,7 @@
 'use client';
 
+import { TRAY } from '@/app/_site/tray';
+import { cn } from '@/registry/ndeko/lib/utils';
 import { AnimatedSize } from '@/registry/ndeko/ui/animated-size';
 import { Tabs, TabsList, TabsTab } from '@/registry/ndeko/ui/tabs';
 
@@ -21,12 +23,15 @@ export function SetupTabs({ children }: { children: React.ReactNode }) {
       value={clientId}
       onValueChange={selectClient}
       orientation='vertical'
-      className='gap-6 data-[orientation=vertical]:flex-col lg:items-start lg:data-[orientation=vertical]:flex-row'
+      className={cn(
+        TRAY,
+        'gap-1.5 data-[orientation=vertical]:flex-col lg:items-start lg:data-[orientation=vertical]:flex-row'
+      )}
     >
       <TabsList
         variant='segmented'
         aria-label='MCP clients'
-        className='grid w-full grid-cols-2 sm:grid-cols-3 lg:flex lg:w-52 lg:shrink-0 lg:flex-col lg:items-stretch'
+        className='grid w-full grid-cols-2 bg-transparent sm:grid-cols-3 lg:flex lg:w-52 lg:shrink-0 lg:flex-col lg:items-stretch'
       >
         {CLIENTS.map((client) => {
           const { Mark } = client;

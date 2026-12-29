@@ -1,5 +1,7 @@
 import { MCP_URL, SERVER_TITLE } from '@/app/mcp/_shared/mcp-config';
+import { TRAY_CELL } from '@/app/_site/tray';
 import { ArrowUpRightIcon } from '@/registry/ndeko/lib/icons';
+import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
 import { sourceLabelOf, type ClientSetup, type SetupStep } from './clients';
@@ -67,7 +69,7 @@ function Steps({ steps }: { steps: SetupStep[] }) {
 export function ClientGuide({ client }: { client: ClientSetup }) {
   const { Mark } = client;
   return (
-    <div className='bg-card hairline-ring ring-border flex flex-col gap-5 rounded-xl p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]'>
+    <div className={cn(TRAY_CELL, 'flex flex-col gap-5 p-5')}>
       <div className='flex flex-wrap items-center gap-x-2.5 gap-y-2'>
         <Mark />
         <h3 className='text-sm font-medium'>{client.name}</h3>

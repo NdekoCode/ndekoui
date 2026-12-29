@@ -1,4 +1,6 @@
 import { CopyButton } from '@/app/_site/copy-button';
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
+import { cn } from '@/registry/ndeko/lib/utils';
 
 const EXAMPLE_PROMPTS = [
   'Use ndekoui to build the pricing page of a time tracking app, with a switch between monthly and yearly billing',
@@ -10,15 +12,13 @@ const EXAMPLE_PROMPTS = [
 
 export function ExamplePrompts() {
   return (
-    <ul className='flex flex-col gap-2'>
+    <ul className={cn(TRAY, 'flex flex-col gap-1.5')}>
       {EXAMPLE_PROMPTS.map((prompt) => (
         <li
           key={prompt}
-          className='bg-foreground/[0.04] flex items-start gap-2 rounded-lg py-1 ps-3.5 pe-1'
+          className={cn(TRAY_CELL, 'flex items-start gap-3 py-3 ps-5 pe-3')}
         >
-          <p className='min-w-0 flex-1 py-1.5 text-[13px] text-pretty'>
-            {prompt}
-          </p>
+          <p className='min-w-0 flex-1 py-1 text-sm text-pretty'>{prompt}</p>
           <CopyButton value={prompt} label='Copy this prompt' />
         </li>
       ))}

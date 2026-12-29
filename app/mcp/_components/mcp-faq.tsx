@@ -1,17 +1,9 @@
 import { SectionHeading } from '@/app/_home/section-heading';
+import { QuestionCards, type Question } from '@/app/_site/question-cards';
+import { TRAY } from '@/app/_site/tray';
 import { MCP_PATH } from '@/app/mcp/_shared/mcp-config';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/registry/ndeko/ui/accordion';
 
-type Question = {
-  id: string;
-  question: string;
-  answer: string;
-};
+import { ASIDE_HEADING, ASIDE_SECTION } from './aside-section';
 
 const QUESTIONS: Question[] = [
   {
@@ -59,27 +51,17 @@ const QUESTIONS: Question[] = [
 
 export function McpFaq() {
   return (
-    <section
-      aria-labelledby='mcp-faq-title'
-      className='grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
-    >
+    <section aria-labelledby='mcp-faq-title' className={ASIDE_SECTION}>
       <SectionHeading
         id='mcp-faq-title'
         title='Before you connect it'
-        description='What people ask about the server, answered short.'
+        lead='What people ask about the server,'
+        description='answered short.'
+        className={ASIDE_HEADING}
       />
-      <Accordion>
-        {QUESTIONS.map((item) => (
-          <AccordionItem key={item.id} value={item.id}>
-            <AccordionTrigger className='text-sm'>
-              {item.question}
-            </AccordionTrigger>
-            <AccordionContent className='text-muted-foreground text-sm leading-relaxed'>
-              {item.answer}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <div className={TRAY}>
+        <QuestionCards questions={QUESTIONS} />
+      </div>
     </section>
   );
 }
