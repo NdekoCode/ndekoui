@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 
 import { CodeDialog } from '@/app/_site/code-dialog';
+import { TRAY, TRAY_CORNERS } from '@/app/_site/tray';
 import { MaximizeIcon, RefreshCwIcon } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
@@ -25,10 +26,11 @@ import {
 
 const DEFAULT_HEIGHT = 560;
 
-const STAGE = [
-  'bg-background hairline-ring ring-border overflow-hidden rounded-[calc(var(--radius-2xl)-0.375rem)]',
-  'shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[width] duration-300 ease-(--ease-out-quint)',
-].join(' ');
+const STAGE = cn(
+  TRAY_CORNERS,
+  'bg-background overflow-hidden shadow-[0_1px_2px_rgb(0_0_0/0.04)]',
+  'transition-[width] duration-300 ease-(--ease-out-quint)'
+);
 
 const TOOL_BUTTON = 'text-muted-foreground';
 
@@ -136,14 +138,14 @@ export function BundleFrame({
   }
 
   return (
-    <div className='bg-foreground/[0.025] flex flex-col gap-1.5 rounded-2xl p-1.5'>
-      <div className='flex flex-col gap-0.5 px-1.5 pt-1.5 pb-1'>
+    <div className={cn(TRAY, 'flex flex-col gap-1.5')}>
+      <div className='flex flex-col gap-0.5 px-3.5 pt-2 pb-1'>
         <h2 className='text-sm font-semibold'>{title}</h2>
         <p className='text-muted-foreground text-xs text-pretty'>
           {description}
         </p>
       </div>
-      <div className='@container/tile-header flex items-center gap-2'>
+      <div className='@container/tile-header flex items-center gap-2 px-1.5'>
         <div className='flex shrink-0 items-center gap-1'>
           <ViewportSwitch
             value={viewport}
