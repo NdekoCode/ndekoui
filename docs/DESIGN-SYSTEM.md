@@ -183,6 +183,8 @@ The home page is the one marketing surface of the site, and it follows the maint
 
 The catalogue, the kit and the docs stay still: no entrance, no scroll reveal. A link to another part of the same page scrolls there smoothly, and jumps under reduced motion; a new page always opens in place.
 
+A title may hold one chip whose content changes: the state on the home page, the editor on the MCP page. A chip whose width changes keeps a line to itself, so the text around it never moves.
+
 ## 13. Nothing that looks machine-made
 
 Every element is chosen, never left there by default. The maintainer's checklist of what makes a site read as generated applies to the site, the blocks and the templates. Its design and copy signs, and what we do instead:

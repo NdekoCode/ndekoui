@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { SECTION_TITLE, TwoTone } from '@/app/_home/section-heading';
 
 type PageHeadingProps = {
-  title: string;
+  title: ReactNode;
   lead: string;
   description: ReactNode;
   action?: ReactNode;

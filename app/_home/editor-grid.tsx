@@ -58,9 +58,12 @@ function gridClients() {
   return shown;
 }
 
+export function tileColourOf(clientId: string) {
+  return TILE_COLOURS[clientId] ?? NEUTRAL_TILE;
+}
+
 function tileStyleOf(clientId: string) {
-  const colour = TILE_COLOURS[clientId] ?? NEUTRAL_TILE;
-  return { '--tile': colour } as CSSProperties;
+  return { '--tile': tileColourOf(clientId) } as CSSProperties;
 }
 
 /** Where a client's link goes: its own install link when it has one, otherwise its steps on the MCP page. */

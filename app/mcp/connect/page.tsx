@@ -11,6 +11,7 @@ import {
 import { ClientChoiceProvider } from '@/app/mcp/_components/client-choice';
 import { ClientGuide } from '@/app/mcp/_components/client-guide';
 import { CLIENTS, SETUP_SECTION_ID } from '@/app/mcp/_components/clients';
+import { EditorChip } from '@/app/mcp/_components/editor-chip';
 import { ExamplePrompts } from '@/app/mcp/_components/example-prompts';
 import { HeroActions } from '@/app/mcp/_components/hero-actions';
 import { McpFaq } from '@/app/mcp/_components/mcp-faq';
@@ -42,7 +43,11 @@ function McpHero() {
   return (
     <section className='flex flex-col gap-10'>
       <PageHeading
-        title='Connect Claude, Cursor and Codex to ndekoui with MCP'
+        title={
+          <>
+            Connect ndekoui through MCP to <EditorChip />
+          </>
+        }
         lead='Give your coding agent the whole catalogue.'
         description='It searches the pieces, reads their source, installs them with the shadcn CLI and writes the code around them by the rules of the design system.'
       />
