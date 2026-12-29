@@ -23,10 +23,6 @@ type Column = {
   pieces: Piece[];
 };
 
-/** The section already is a tray, so a tile brings its header and its white stage, not a second grey surface. */
-const TILE_IN_TRAY =
-  'rounded-none bg-transparent p-0 [&>div:last-child]:rounded-[calc(1.75rem-0.375rem)]';
-
 /** The last tile of a column takes what is left, so the three columns end on the same line. */
 const FILLS_COLUMN = 'flex-1';
 const FILLS_COLUMN_FROM_TABLET = 'hidden flex-1 md:flex';
@@ -96,7 +92,7 @@ function PieceTile({ name, Piece, placement = '' }: Piece) {
           <Piece />
         </Turn>
       }
-      placement={cn(TILE_IN_TRAY, placement)}
+      placement={placement}
       titleAs='h3'
     />
   );
