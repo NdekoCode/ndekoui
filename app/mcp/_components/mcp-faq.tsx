@@ -65,7 +65,6 @@ export function McpFaq() {
     >
       <SectionHeading
         id='mcp-faq-title'
-        eyebrow='Questions'
         title='Before you connect it'
         description='What people ask about the server, answered short.'
       />

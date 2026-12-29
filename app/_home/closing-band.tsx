@@ -6,18 +6,11 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   GithubIcon,
-  StarIcon,
 } from '@/registry/ndeko/lib/icons';
-import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
 import { Reveal } from './reveal';
-import {
-  Eyebrow,
-  SECTION_LEAD,
-  SECTION_TITLE,
-  STAGGER_MS,
-} from './section-heading';
+import { SECTION_TITLE, STAGGER_MS, TwoTone } from './section-heading';
 import { TileField } from './tile-field';
 
 /* The same grain wash as the hero, poured from the bottom centre of the band. */
@@ -44,23 +37,23 @@ export function ClosingBand({ starCount }: { starCount: number | null }) {
       aria-labelledby='closing-title'
       className='relative isolate overflow-hidden px-4 py-20 sm:py-28'
     >
-      <span aria-hidden='true' className={BAND_WASH} />
+      <span
+        aria-hidden='true'
+        className='pointer-events-none absolute inset-0 -z-10 mask-b-from-75%'
+      >
+        <span className={BAND_WASH} />
+      </span>
       <TileField className='top-6 opacity-80' />
       <div className='relative mx-auto flex max-w-2xl flex-col items-center gap-6 text-center'>
         <Reveal>
-          <Eyebrow icon={StarIcon}>Free and MIT licensed</Eyebrow>
-        </Reveal>
-        <Reveal delay={STAGGER_MS}>
           <h2 id='closing-title' className={SECTION_TITLE}>
-            <span className='text-tint'>Start your next screen</span> from
-            pieces that already move
+            Start your next screen from pieces that already move
           </h2>
         </Reveal>
-        <Reveal delay={STAGGER_MS * 2}>
-          <p className={cn(SECTION_LEAD, 'max-w-lg')}>
-            Star the repository to follow new components, blocks and templates
-            as they land, or connect your editor and ask it for the next one.
-          </p>
+        <Reveal delay={STAGGER_MS}>
+          <TwoTone lead='Free and MIT licensed.' className='max-w-lg'>
+            Star the repository to follow what lands next.
+          </TwoTone>
         </Reveal>
         <div className='flex flex-wrap items-center justify-center gap-3'>
           <Button

@@ -1,15 +1,16 @@
 import { Accordion } from '@base-ui/react/accordion';
 import type { ComponentType } from 'react';
 
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import {
   CodeIcon,
   GitPullRequestIcon,
   InfoIcon,
-  MessageCircleIcon,
 } from '@/registry/ndeko/lib/icons';
+import { cn } from '@/registry/ndeko/lib/utils';
 
 import { Reveal } from './reveal';
-import { SectionHeading, STAGGER_MS } from './section-heading';
+import { SectionHeading } from './section-heading';
 
 type Question = {
   id: string;
@@ -100,12 +101,9 @@ function PlusMinus() {
 
 function QuestionCard({ item }: { item: Question }) {
   return (
-    <Accordion.Item
-      value={item.id}
-      className='bg-card hairline-ring ring-border rounded-2xl shadow-[0_1px_2px_rgb(0_0_0/0.04)]'
-    >
+    <Accordion.Item value={item.id} className={TRAY_CELL}>
       <Accordion.Header>
-        <Accordion.Trigger className='group focus-visible:ring-ring/25 data-[panel-open]:text-primary-ink flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base font-medium outline-none focus-visible:ring-[3px]'>
+        <Accordion.Trigger className='group focus-visible:ring-ring/25 data-[panel-open]:text-primary-ink flex w-full items-center justify-between gap-4 rounded-[inherit] px-5 py-4 text-left text-base font-medium outline-none focus-visible:ring-[3px]'>
           {item.question}
           <PlusMinus />
         </Accordion.Trigger>
@@ -126,36 +124,30 @@ export function HomeFaq() {
   return (
     <section
       aria-labelledby='faq-title'
-      className='flex flex-col gap-10 lg:gap-12'
+      className='grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6'
     >
       <SectionHeading
         id='faq-title'
-        icon={MessageCircleIcon}
-        eyebrow='Questions'
-        lead='Everything'
-        title='people ask first'
-        description='The short answers. The repository has the long ones.'
-        align='center'
+        title='What people ask first'
+        lead='The short answers.'
+        description='The repository has the long ones.'
+        className='content-start px-5 lg:pt-5'
       />
-      <div className='mx-auto flex w-full max-w-3xl flex-col gap-8'>
-        {GROUPS.map((group, index) => (
-          <Reveal
-            key={group.name}
-            delay={index * STAGGER_MS}
-            className='flex flex-col gap-3'
-          >
-            <p className='text-muted-foreground flex items-center gap-2 text-sm font-medium'>
+      <Reveal isLarge className={cn(TRAY, 'flex flex-col gap-1.5')}>
+        {GROUPS.map((group) => (
+          <div key={group.name} className='flex flex-col gap-1.5'>
+            <p className='text-muted-foreground flex items-center gap-2 px-5 pt-2.5 pb-1 text-[13px] font-medium'>
               <group.icon className='size-4' />
               {group.name}
             </p>
-            <Accordion.Root className='flex flex-col gap-3'>
+            <Accordion.Root className='flex flex-col gap-1.5'>
               {group.questions.map((item) => (
                 <QuestionCard key={item.id} item={item} />
               ))}
             </Accordion.Root>
-          </Reveal>
+          </div>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

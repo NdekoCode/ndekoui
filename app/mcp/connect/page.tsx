@@ -79,9 +79,9 @@ function SetupSection() {
     >
       <SectionHeading
         id='setup-title'
-        eyebrow='Setup'
         title='Add the server to your client'
-        description='Every client takes the same address. Only the place you paste it changes, and each tab links the official steps it follows.'
+        lead='Every client takes the same address.'
+        description='Only the place you paste it changes, and each tab links the official steps it follows.'
       />
       <SetupTabs>
         {CLIENTS.map((client) => (
@@ -101,8 +101,8 @@ function ToolsSection() {
     <section aria-labelledby='tools-title' className='flex flex-col gap-8'>
       <SectionHeading
         id='tools-title'
-        eyebrow={`${toolCount} and ${promptCount}`}
         title='What your agent can ask for'
+        lead={`${toolCount} and ${promptCount}.`}
         description='Every tool reads and none writes. Your agent gets data and commands back, and you decide what runs.'
       />
       <ToolList />
@@ -118,7 +118,6 @@ function PromptsSection() {
     >
       <SectionHeading
         id='prompts-title'
-        eyebrow='Examples'
         title='Things to ask once it is connected'
         description='Name the library in the request, and the agent reaches for the server on its own.'
       />
