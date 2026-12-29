@@ -1,11 +1,9 @@
 'use client';
 
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
-import { motion } from 'motion/react';
 import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
 
-import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
 import {
   NavigationMenuContent,
   NavigationMenuItem,
@@ -20,16 +18,9 @@ import {
   LIBRARY_SECTIONS,
   type LibraryCounts,
 } from './navigation';
+import { TravellingPill } from './travelling-pill';
 
 const LIBRARY_KEY = 'library';
-
-const HIGHLIGHT_TRAVEL = {
-  type: 'spring',
-  duration: 0.3,
-  bounce: 0,
-} as const;
-
-const NO_TRAVEL = { duration: 0 } as const;
 
 const PANEL_TIMING = {
   '--duration': '0.25s',
@@ -43,13 +34,6 @@ const BAR_LINK =
 const BAR_TRIGGER =
   'relative rounded-full hover:bg-transparent data-popup-open:bg-transparent data-[current=true]:text-foreground';
 
-function travelOf(prefersReducedMotion: boolean | null) {
-  if (prefersReducedMotion) {
-    return NO_TRAVEL;
-  }
-  return HIGHLIGHT_TRAVEL;
-}
-
 function litKeyOf(hoveredKey: string | null, isLibraryOpen: boolean) {
   if (hoveredKey) {
     return hoveredKey;
@@ -61,17 +45,7 @@ function litKeyOf(hoveredKey: string | null, isLibraryOpen: boolean) {
 }
 
 function HoverPill() {
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const travel = travelOf(prefersReducedMotion);
-
-  return (
-    <motion.span
-      layoutId='site-nav-hover'
-      transition={travel}
-      aria-hidden='true'
-      className='bg-foreground/[0.06] absolute inset-0 rounded-full'
-    />
-  );
+  return <TravellingPill layoutId='site-nav-hover' />;
 }
 
 type SectionNavigationProps = {
