@@ -2127,7 +2127,7 @@ export function CategoryThumbnail({ slug }: { slug: string }) {
   return (
     <div
       aria-hidden='true'
-      className='bg-foreground/[0.025] flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg'
+      className='flex h-44 items-center justify-center overflow-hidden'
     >
       {Thumbnail && <Thumbnail />}
     </div>
