@@ -1,5 +1,6 @@
 'use client';
 
+import { Tray } from '@/app/_site/tray';
 import {
   CONTEXT_LIMIT,
   CONTEXT_RESERVE,
@@ -429,7 +430,7 @@ function ignoreChange() {}
 
 export function StateShowcase() {
   return (
-    <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
+    <Tray className='md:grid-cols-2 xl:grid-cols-3'>
       <StateTile
         title='Tool call'
         name='run-01'
@@ -536,6 +537,6 @@ export function StateShowcase() {
           </div>
         )}
       </StateTile>
-    </div>
+    </Tray>
   );
 }

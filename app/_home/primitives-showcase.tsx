@@ -3,8 +3,10 @@
 import { AnimatePresence, motion, type Transition } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
 import { CheckIcon, UserIcon } from '@/registry/ndeko/lib/icons';
+import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 import { Checkbox } from '@/registry/ndeko/ui/checkbox';
 import {
@@ -330,15 +332,15 @@ const CELLS: PrimitiveCell[] = [
 
 export function PrimitivesShowcase() {
   return (
-    <ul className='grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4'>
+    <ul className={cn(TRAY, 'grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4')}>
       {CELLS.map((cell) => (
-        <li key={cell.name} className='flex flex-col gap-3'>
-          <div className='bg-foreground/[0.025] flex h-44 items-center justify-center rounded-2xl px-4'>
-            {cell.demo}
+        <li key={cell.name} className={cn(TRAY_CELL, 'flex flex-col p-5')}>
+          <div className='flex flex-col gap-0.5'>
+            <p className='text-base font-medium'>{cell.name}</p>
+            <p className='text-muted-foreground text-[13px]'>{cell.motion}</p>
           </div>
-          <div className='flex flex-col gap-0.5 px-1'>
-            <p className='text-[13px] font-medium'>{cell.name}</p>
-            <p className='text-muted-foreground text-xs'>{cell.motion}</p>
+          <div className='flex h-36 items-center justify-center'>
+            {cell.demo}
           </div>
         </li>
       ))}

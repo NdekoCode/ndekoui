@@ -1,6 +1,7 @@
 'use client';
 
 import { ClaudeCodeMark } from '@/app/mcp/_components/client-marks';
+import { Tray } from '@/app/_site/tray';
 import { PauseIcon, PlayIcon } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
@@ -73,10 +74,10 @@ export function ProjectReplay({ code }: { code: ReplayCode }) {
   }
 
   return (
-    <div className='flex flex-col gap-8'>
+    <Tray>
       <div
         ref={setStage}
-        className='dark bg-card text-foreground hairline-ring ring-border overflow-hidden rounded-2xl shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]'
+        className='dark bg-card text-foreground overflow-hidden rounded-[calc(1.75rem-0.375rem)]'
       >
         <div className='flex h-11 items-center gap-2.5 ps-4 pe-2'>
           <ClaudeCodeMark className='size-4' />
@@ -102,6 +103,6 @@ export function ProjectReplay({ code }: { code: ReplayCode }) {
         activeIndex={activeIndex}
         onSeek={seekToChapter}
       />
-    </div>
+    </Tray>
   );
 }

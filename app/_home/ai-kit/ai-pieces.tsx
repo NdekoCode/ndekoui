@@ -23,6 +23,10 @@ type Column = {
   pieces: Piece[];
 };
 
+/** The section already is a tray, so a tile brings its header and its white stage, not a second grey surface. */
+const TILE_IN_TRAY =
+  'rounded-none bg-transparent p-0 [&>div:last-child]:rounded-[calc(1.75rem-0.375rem)]';
+
 /** The last tile of a column takes what is left, so the three columns end on the same line. */
 const FILLS_COLUMN = 'flex-1';
 const FILLS_COLUMN_FROM_TABLET = 'hidden flex-1 md:flex';
@@ -92,7 +96,7 @@ function PieceTile({ name, Piece, placement = '' }: Piece) {
           <Piece />
         </Turn>
       }
-      placement={placement}
+      placement={cn(TILE_IN_TRAY, placement)}
       titleAs='h3'
     />
   );
@@ -104,12 +108,12 @@ export function AiPieces() {
     <TurnTaking
       order={TURN_ORDER}
       turnMs={TURN_MS}
-      className='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3'
+      className='grid grid-cols-1 gap-1.5 md:grid-cols-2 xl:grid-cols-3'
     >
       {COLUMNS.map((column) => (
         <div
           key={column.pieces[0].name}
-          className={cn('flex min-w-0 flex-col gap-4', column.className)}
+          className={cn('flex min-w-0 flex-col gap-1.5', column.className)}
         >
           {column.pieces.map((piece) => (
             <PieceTile key={piece.name} {...piece} />
