@@ -30,6 +30,26 @@ export function TrayCell({ className, ...props }: ComponentProps<'div'>) {
   return <div className={cn(TRAY_CELL, className)} {...props} />;
 }
 
+const CELL_SPANS: Record<number, string> = {
+  1: 'lg:col-span-12',
+  2: 'lg:col-span-6',
+  3: 'lg:col-span-4',
+  4: 'lg:col-span-3',
+};
+
+/** For a tray of twelve columns: seven cells by four make rows of 4 and 3, five make 3 and 2, so no row ends on a hole. */
+export function evenCellSpans(cellCount: number, cellsPerRow: number) {
+  const rowCount = Math.ceil(cellCount / cellsPerRow);
+  const spans: string[] = [];
+  for (let rowsLeft = rowCount; rowsLeft > 0; rowsLeft -= 1) {
+    const cellsLeft = cellCount - spans.length;
+    const rowLength = Math.ceil(cellsLeft / rowsLeft);
+    const rowSpans = new Array<string>(rowLength).fill(CELL_SPANS[rowLength]);
+    spans.push(...rowSpans);
+  }
+  return spans;
+}
+
 type Square = {
   row: number;
   column: number;
