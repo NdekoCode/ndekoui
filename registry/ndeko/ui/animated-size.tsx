@@ -35,9 +35,23 @@ function useMeasuredSize(target: HTMLElement | null) {
   return size;
 }
 
+/**
+ * Before the first measure, only the side that never moves. Animating from `auto` makes motion measure
+ * the element and put the page back where it was, which stops a smooth scroll halfway.
+ */
+function restingTargetOf(axis: SizeAxis) {
+  if (axis === 'height') {
+    return { width: 'auto' };
+  }
+  if (axis === 'width') {
+    return { height: 'auto' };
+  }
+  return {};
+}
+
 function targetOf(axis: SizeAxis, size: MeasuredSize | null) {
   if (!size) {
-    return { height: 'auto', width: 'auto' };
+    return restingTargetOf(axis);
   }
   if (axis === 'height') {
     return { height: size.height };

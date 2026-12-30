@@ -1,12 +1,16 @@
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import {
   PROMPTS,
   TOOLS,
   type PromptSummary,
   type ToolSummary,
 } from '@/app/mcp/_shared/tool-catalogue';
+import { cn } from '@/registry/ndeko/lib/utils';
 
-const TILE =
-  'bg-card hairline-ring ring-border flex flex-col gap-3 rounded-xl p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';
+/** An odd last tile takes the whole row, so the tray never ends on a hole. */
+const TILE = cn(TRAY_CELL, 'flex flex-col gap-4 p-5 sm:last:odd:col-span-full');
+
+const TILES = cn(TRAY, 'grid gap-1.5 sm:grid-cols-2');
 
 function ToolTile({ tool }: { tool: ToolSummary }) {
   return (
@@ -49,14 +53,16 @@ function PromptTile({ prompt }: { prompt: PromptSummary }) {
 export function ToolList() {
   return (
     <div className='flex flex-col gap-10'>
-      <ul className='grid gap-3 sm:grid-cols-2'>
+      <ul className={TILES}>
         {TOOLS.map((tool) => (
           <ToolTile key={tool.name} tool={tool} />
         ))}
       </ul>
       <div className='flex flex-col gap-3'>
-        <h3 className='text-sm font-medium'>Prompts that come with it</h3>
-        <ul className='grid gap-3 sm:grid-cols-2'>
+        <h3 className='px-5 text-base font-medium'>
+          Prompts that come with it
+        </h3>
+        <ul className={TILES}>
           {PROMPTS.map((prompt) => (
             <PromptTile key={prompt.name} prompt={prompt} />
           ))}

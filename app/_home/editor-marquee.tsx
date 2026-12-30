@@ -58,7 +58,7 @@ export function EditorMarquee() {
       speed={48}
       bidirectional
       repeat={3}
-      className='py-[0.12em] text-[4.5rem] leading-[1.2] tracking-[-0.03em] sm:text-[8rem] lg:text-[10.5rem]'
+      className='py-[0.24em] text-[4.5rem] leading-[1.2] tracking-[-0.03em] sm:text-[8rem] lg:text-[10.5rem]'
     >
       <Phrase>Search it</Phrase>
       <EditorTile

@@ -28,45 +28,17 @@ type Token =
   | { kind: 'word'; key: string; word: string; tone: Tone }
   | { kind: 'icons'; key: string };
 
-type StatementProps = {
-  componentPhrase: string;
-  blockTotal: number;
-  templateTotal: number;
-};
-
 const SCROLL_OFFSET = ['start 0.85', 'end 0.6'] as const;
 const DIM_OPACITY = 0.14;
 
-function partsOf({
-  componentPhrase,
-  blockTotal,
-  templateTotal,
-}: StatementProps): StatementPart[] {
-  return [
-    { kind: 'text', text: 'ndekoui is', tone: 'soft' },
-    {
-      kind: 'text',
-      text: `a library of ${componentPhrase}, ${blockTotal} blocks and ${templateTotal} templates`,
-      tone: 'strong',
-    },
-    { kind: 'icons' },
-    {
-      kind: 'text',
-      text: 'for React and Tailwind CSS. Developers',
-      tone: 'soft',
-    },
-    { kind: 'text', text: 'copy the full source,', tone: 'strong' },
-    { kind: 'text', text: 'or let', tone: 'soft' },
-    { kind: 'text', text: 'their AI editor pull it in', tone: 'strong' },
-    { kind: 'text', text: 'through MCP. Every piece', tone: 'soft' },
-    { kind: 'text', text: 'moves when its state changes,', tone: 'strong' },
-    {
-      kind: 'text',
-      text: 'so the work left is making it yours.',
-      tone: 'soft',
-    },
-  ];
-}
+const PARTS: StatementPart[] = [
+  { kind: 'text', text: 'One design language', tone: 'strong' },
+  { kind: 'icons' },
+  { kind: 'text', text: 'for React and Tailwind CSS,', tone: 'soft' },
+  { kind: 'text', text: 'yours to copy', tone: 'strong' },
+  { kind: 'text', text: 'or to ask', tone: 'soft' },
+  { kind: 'text', text: 'your editor for.', tone: 'strong' },
+];
 
 function tokensOf(parts: StatementPart[]): Token[] {
   const tokens: Token[] = [];
@@ -144,17 +116,17 @@ function rangeOf(index: number, total: number): [number, number] {
 }
 
 const STATEMENT_TEXT =
-  'mx-auto max-w-4xl text-center text-2xl leading-[1.3] font-medium text-balance sm:text-4xl lg:text-5xl lg:leading-[1.2]';
+  'mx-auto max-w-4xl text-center text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl lg:leading-[1.18]';
 
-/** One paragraph about the library, lit word by word as it scrolls through the screen. */
-export function Statement(props: StatementProps) {
+/** One sentence about the library, lit word by word as it scrolls through the screen. */
+export function Statement() {
   const sectionRef = useRef<HTMLParagraphElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: [...SCROLL_OFFSET],
   });
-  const tokens = tokensOf(partsOf(props));
+  const tokens = tokensOf(PARTS);
   const total = tokens.length;
 
   if (prefersReducedMotion) {

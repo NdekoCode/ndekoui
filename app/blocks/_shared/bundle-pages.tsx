@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 
 import { BundleTileGrid } from '@/app/_site/bundle-tiles';
 import { JsonLd } from '@/app/_site/json-ld';
+import { PageHeading } from '@/app/_site/page-heading';
 import { breadcrumbOf, itemListOf, pageMetadataOf } from '@/app/_site/seo';
 import { countLabel } from '@/lib/site';
+import { Button } from '@/registry/ndeko/ui/button';
 
 import { BundleCard } from './bundle-card';
 import { BUNDLE_COPY as COPY } from './bundle-copy';
@@ -18,22 +20,15 @@ export function BundleIndexPage({ kind }: { kind: BundleKind }) {
   const groups = groupsOf(kind);
   const hasGroups = groups.length > 0;
   const total = bundleTotalOf(kind);
+  const count = countLabel(total, copy.singular, copy.plural);
 
   return (
     <div className='flex flex-col gap-12'>
-      <header className='grid gap-6 md:grid-cols-2 md:items-end'>
-        <div className='flex flex-col gap-2'>
-          <p className='text-primary-ink text-xs font-medium'>
-            {countLabel(total, copy.singular, copy.plural)}
-          </p>
-          <h1 className='text-3xl font-semibold text-balance sm:text-4xl'>
-            {copy.title}
-          </h1>
-        </div>
-        <p className='text-muted-foreground max-w-md text-[13px] text-pretty md:justify-self-end'>
-          {copy.lead}
-        </p>
-      </header>
+      <PageHeading
+        title={copy.title}
+        lead={`${count}.`}
+        description={copy.lead}
+      />
       {!hasGroups && (
         <p className='hairline-border border-foreground/20 text-muted-foreground rounded-xl border-dashed p-6 text-[13px]'>
           The first {copy.plural} are being built. They appear here as soon as
@@ -93,6 +88,7 @@ export function BundleGroupPage({
   if (!group) {
     notFound();
   }
+  const count = countLabel(group.entries.length, copy.singular, copy.plural);
   const groupPath = `/${kind}/${group.slug}`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -109,17 +105,21 @@ export function BundleGroupPage({
   return (
     <div className='flex flex-col gap-12'>
       <JsonLd data={structuredData} />
-      <header className='flex flex-col gap-1'>
-        <Link
-          href={`/${kind}`}
-          className='text-primary-ink w-fit text-xs font-medium hover:underline'
-        >
-          {countLabel(group.entries.length, copy.singular, copy.plural)}
-        </Link>
-        <h1 className='text-2xl font-semibold text-balance sm:text-3xl'>
-          {group.name}
-        </h1>
-      </header>
+      <PageHeading
+        title={group.name}
+        lead={`${count}.`}
+        description='Use each one here, then install it or copy its code.'
+        action={
+          <Button
+            variant='outline'
+            className='rounded-full'
+            nativeButton={false}
+            render={<Link href={`/${kind}`} />}
+          >
+            {`All ${copy.plural}`}
+          </Button>
+        }
+      />
       {group.entries.map((entry) => (
         <BundleCard key={entry.name} kind={kind} entry={entry} />
       ))}

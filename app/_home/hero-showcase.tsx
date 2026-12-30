@@ -8,12 +8,16 @@ import {
   TRACKED_CARD,
 } from '@/registry/ndeko/blocks/boards/boards-01/card-parts';
 import { TASKS } from '@/registry/ndeko/blocks/boards/boards-01/data';
+import { TRAY } from '@/app/_site/tray';
 import Activity05 from '@/registry/ndeko/components/activity/activity-05';
+import AudioPlayer01 from '@/registry/ndeko/components/audio-player/audio-player-01';
 import Button27 from '@/registry/ndeko/components/button/button-27';
 import Button35 from '@/registry/ndeko/components/button/button-35';
 import Button40 from '@/registry/ndeko/components/button/button-40';
 import CalendarDatePicker02 from '@/registry/ndeko/components/calendar-date-picker/calendar-date-picker-02';
+import Card03 from '@/registry/ndeko/components/card/card-03';
 import Comment03 from '@/registry/ndeko/components/comment/comment-03';
+import Crypto02 from '@/registry/ndeko/components/crypto/crypto-02';
 import Notification16 from '@/registry/ndeko/components/notification/notification-16';
 import Notification28 from '@/registry/ndeko/components/notification/notification-28';
 import Slider26 from '@/registry/ndeko/components/slider/slider-26';
@@ -21,6 +25,7 @@ import Subtask01 from '@/registry/ndeko/components/subtask/subtask-01';
 import Switch12 from '@/registry/ndeko/components/switch/switch-12';
 import Teams08 from '@/registry/ndeko/components/teams/teams-08';
 import Tooltip09 from '@/registry/ndeko/components/tooltip/tooltip-09';
+import Voice01 from '@/registry/ndeko/components/voice/voice-01';
 import { cn } from '@/registry/ndeko/lib/utils';
 
 type Swatch = {
@@ -125,10 +130,21 @@ const COLUMNS: Piece[][][] = [
     ],
     [{ name: 'activity-05', Piece: Activity05 }],
   ],
+  [
+    [{ name: 'voice-01', Piece: Voice01 }],
+    [{ name: 'crypto-02', Piece: Crypto02, hasOwnSurface: true }],
+    [{ name: 'audio-player-01', Piece: AudioPlayer01, hasOwnSurface: true }],
+    [{ name: 'card-03', Piece: Card03, hasOwnSurface: true }],
+  ],
 ];
 
 /** A column that would sit below the stage is not rendered, so keyboard focus never lands out of sight. */
-const COLUMN_VISIBILITY = ['flex', 'hidden md:flex', 'hidden xl:flex'];
+const COLUMN_VISIBILITY = [
+  'flex',
+  'hidden md:flex',
+  'hidden xl:flex',
+  'hidden min-[90rem]:flex',
+];
 
 function columnKeyOf(column: Piece[][]) {
   return column.map(groupKeyOf).join('|');
@@ -173,7 +189,7 @@ function SwatchPicker({ activeIndex, onPick }: SwatchPickerProps) {
   return (
     <div
       role='radiogroup'
-      aria-label='Primary colour of the components below'
+      aria-label='Primary colour of the components above'
       className='flex items-center gap-2'
     >
       {SWATCHES.map((swatch, index) => {
@@ -203,8 +219,7 @@ function SwatchPicker({ activeIndex, onPick }: SwatchPickerProps) {
   );
 }
 
-const CARD_SURFACE =
-  'bg-card hairline-ring ring-border p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';
+const CARD_SURFACE = 'bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]';
 
 function hasOwnSurfaceOf(group: Piece[]) {
   return group.some((piece) => piece.hasOwnSurface);
@@ -225,7 +240,7 @@ function PieceCard({ group }: { group: Piece[] }) {
     <div
       className={cn(
         surfaceOf(group),
-        'mb-3 flex flex-wrap items-center justify-center gap-4 rounded-2xl last:mb-0'
+        'mb-1.5 flex flex-wrap items-center justify-center gap-4 rounded-[calc(1.75rem-0.375rem)] last:mb-0'
       )}
     >
       {group.map(({ name, Piece, isStill }) => (
@@ -260,17 +275,12 @@ export function HeroShowcase() {
   const active = SWATCHES[activeIndex];
 
   return (
-    <div className='flex flex-col gap-4 text-left'>
-      <div className='flex flex-wrap items-center justify-between gap-4 px-1'>
-        <p className='text-muted-foreground text-sm'>
-          Live components from the catalogue. Try them, or change their colour.
-        </p>
-        <SwatchPicker activeIndex={activeIndex} onPick={setActiveIndex} />
-      </div>
+    <div className='relative text-left'>
       <div
         style={themeStyleOf(active)}
         className={cn(
-          'bg-foreground/[0.025] relative overflow-clip rounded-3xl p-3',
+          TRAY,
+          'relative overflow-clip',
           STAGE_HEIGHT,
           STAGE_FADE,
           themeClassOf(active)
@@ -280,7 +290,7 @@ export function HeroShowcase() {
           aria-hidden='true'
           className='pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 [mask-image:linear-gradient(to_bottom,transparent,black_75%)] backdrop-blur-[3px]'
         />
-        <div className='grid grid-cols-[minmax(0,1fr)] gap-x-3 md:grid-cols-2 xl:grid-cols-3'>
+        <div className='grid grid-cols-[minmax(0,1fr)] gap-x-1.5 md:grid-cols-2 xl:grid-cols-3 min-[90rem]:grid-cols-4'>
           {COLUMNS.map((column, index) => (
             <div
               key={columnKeyOf(column)}
@@ -292,6 +302,12 @@ export function HeroShowcase() {
             </div>
           ))}
         </div>
+      </div>
+      <div className='surface-raised absolute bottom-6 left-1/2 z-20 flex h-11 -translate-x-1/2 items-center gap-3.5 rounded-full ps-4 pe-3.5'>
+        <span className='text-muted-foreground text-[13px] font-medium whitespace-nowrap'>
+          Change their colour
+        </span>
+        <SwatchPicker activeIndex={activeIndex} onPick={setActiveIndex} />
       </div>
     </div>
   );

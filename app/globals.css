@@ -177,6 +177,12 @@
     scrollbar-width: thin;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   /* fix radix dropdown-menu layout shift */
   html body[data-scroll-locked] {
     margin-right: 0 !important;

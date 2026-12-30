@@ -24,7 +24,7 @@ export function TileHeader({
   fullPageHref,
 }: TileHeaderProps) {
   return (
-    <header className='@container/tile-header flex items-center gap-3 py-1.5 ps-3 pe-0.5'>
+    <header className='@container/tile-header flex items-center gap-3 py-1.5 ps-3.5 pe-0.5'>
       <div className='flex min-w-0 flex-1 flex-col'>
         <Title className='truncate text-[13px] font-medium'>{title}</Title>
         <div className='flex min-w-0 items-center gap-0.5'>

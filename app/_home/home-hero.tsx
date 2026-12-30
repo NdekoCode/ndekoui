@@ -2,41 +2,23 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { PauseOffscreen } from '@/app/_site/pause-offscreen';
-import { REPOSITORY_URL } from '@/app/_site/repository';
+import { CodexMark } from '@/app/_site/brand-marks';
+import { ClaudeMark, CursorMark } from '@/app/_site/open-in/tool-marks';
 import { ShadcnMark } from '@/app/mcp/_components/client-marks';
-import { CLIENTS } from '@/app/mcp/_components/clients';
-import {
-  ArrowRightIcon,
-  GithubIcon,
-  ReactBrandIcon,
-  StarIcon,
-} from '@/registry/ndeko/lib/icons';
+import { MCP_PAGE_PATH } from '@/app/mcp/_shared/mcp-config';
+import { ArrowRightIcon, ReactBrandIcon } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
-import { DISPLAY_TITLE } from './section-heading';
+import { DISPLAY_TITLE, TwoTone } from './section-heading';
+import { StateChip } from './state-chip';
 import { TileField } from './tile-field';
-
-/** The manual setup entry is not a tool of its own. */
-const OTHER_CLIENT_ID = 'other';
 
 /* One grain wash of the primary colour poured from the top centre of the hero. */
 const HERO_WASH =
   'grain-wash absolute inset-x-0 top-0 h-[40rem] [--wash-a:50%_0%] [--wash-b:50%_0%] [--wash-strength:0.5]';
 
 const SETTLE_STEP_MS = 70;
-
-const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
-
-type HomeHeroProps = {
-  componentPhrase: string;
-  starCount: number | null;
-  children: ReactNode;
-};
-
-function markedClients() {
-  return CLIENTS.filter((client) => client.id !== OTHER_CLIENT_ID);
-}
 
 function settleDelayOf(step: number): CSSProperties {
   const delay = step * SETTLE_STEP_MS;
@@ -84,20 +66,6 @@ function Settle({
   );
 }
 
-function StarCount({ starCount }: { starCount: number | null }) {
-  const hasCount = starCount !== null;
-  if (!hasCount) {
-    return null;
-  }
-  const label = NUMBER_FORMAT.format(starCount);
-  return (
-    <span className='bg-foreground/[0.06] text-muted-foreground inline-flex items-center gap-1 rounded-full px-1.5 text-xs tabular-nums'>
-      <StarIcon className='size-3' />
-      {label}
-    </span>
-  );
-}
-
 /** Behind the header and the hero: the brand glow and the tiles. */
 export function HeroBackdrop() {
   return (
@@ -111,84 +79,67 @@ export function HeroBackdrop() {
   );
 }
 
-function BuiltWith() {
+const EDITOR_DISC =
+  'bg-card hairline-ring ring-border flex size-6 items-center justify-center rounded-full [&_svg]:size-3.5';
+
+/** Three of the editors that connect to the library, one over the edge of the next. */
+function EditorDiscs() {
   return (
-    <p className='flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base font-medium'>
-      <span className='flex items-center gap-2'>
-        Built for
-        <ReactBrandIcon className='size-5 text-[#58c4dc]' />
-        React
+    <span aria-hidden='true' className='-ms-1.5 flex -space-x-1.5'>
+      <span className={EDITOR_DISC}>
+        <ClaudeMark />
       </span>
-      <span className='flex items-center gap-2'>
-        Installed with
-        <ShadcnMark className='size-4' />
-        shadcn
+      <span className={EDITOR_DISC}>
+        <CodexMark />
       </span>
-    </p>
+      <span className={EDITOR_DISC}>
+        <CursorMark />
+      </span>
+    </span>
   );
 }
 
-function WorksWith() {
-  const clients = markedClients();
-
+function InstallSentence() {
   return (
-    <div className='flex flex-col items-center gap-5'>
-      <p className='text-muted-foreground text-sm'>
-        Open it in, or connect it to, the tools you already use
-      </p>
-      <ul className='flex max-w-2xl flex-wrap justify-center gap-x-8 gap-y-5 grayscale'>
-        {clients.map((client) => (
-          <li
-            key={client.id}
-            title={client.name}
-            className='text-foreground/70 flex items-center opacity-80'
-          >
-            <client.Mark className='size-7' />
-            <span className='sr-only'>{client.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <TwoTone
+      lead={
+        <>
+          Copy them with the{' '}
+          <ShadcnMark className='mb-0.5 inline size-[0.95em]' /> shadcn CLI, or
+          let your editor install them.
+        </>
+      }
+      className='max-w-2xl'
+    >
+      <span className='sm:block'>Free, open source and yours to change.</span>
+    </TwoTone>
   );
 }
 
 /** The first screen. Its children are the product view, which settles last. */
-export function HomeHero({
-  componentPhrase,
-  starCount,
-  children,
-}: HomeHeroProps) {
+export function HomeHero({ children }: { children: ReactNode }) {
   return (
     <section
       aria-labelledby='home-title'
-      className='flex flex-col items-center px-4 pt-10 text-center sm:pt-14'
+      className='flex flex-col items-center px-2 pt-12 text-center sm:px-4 sm:pt-16'
     >
-      <div className='flex flex-col items-center gap-5'>
-        <Settle step={0}>
-          <p className='bg-card/80 text-primary-ink hairline-ring ring-border rounded-full px-3 py-1 text-xs font-medium shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur-sm'>
-            {componentPhrase}
-            <span className='max-sm:hidden'>, free and open source</span>
-          </p>
-        </Settle>
-        <Settle step={1} isShownAtOnce>
-          <h1 id='home-title' className={cn(DISPLAY_TITLE, 'max-w-4xl')}>
-            <span className='text-tint'>React components</span> that animate
-            every change of state
+      <div className='flex flex-col items-center gap-6 px-2'>
+        <Settle step={0} isShownAtOnce>
+          <h1 id='home-title' className={cn(DISPLAY_TITLE, 'max-w-5xl')}>
+            <ReactBrandIcon
+              aria-hidden
+              className='mb-[0.12em] inline size-[0.82em] text-[#58c4dc]'
+            />{' '}
+            React components that animate every change of{' '}
+            <StateChip>state</StateChip>
           </h1>
         </Settle>
-        <Settle step={2}>
-          <BuiltWith />
-        </Settle>
-        <Settle step={3}>
-          <p className='text-muted-foreground max-w-2xl text-base text-pretty sm:text-lg'>
-            Primitives, components, blocks and templates on one design language.
-            Copy them with one command, or let your editor fetch them through
-            MCP.
-          </p>
+        <Settle step={1}>
+          <InstallSentence />
         </Settle>
       </div>
       <Settle
-        step={4}
+        step={2}
         className='mt-8 flex flex-wrap items-center justify-center gap-3'
       >
         <Button
@@ -205,23 +156,14 @@ export function HomeHero({
           variant='outline'
           nativeButton={false}
           className='rounded-full px-5'
-          role='link'
-          render={<a href={REPOSITORY_URL} />}
+          render={<Link href={MCP_PAGE_PATH} />}
         >
-          <GithubIcon />
-          Star on GitHub
-          <StarCount starCount={starCount} />
+          <EditorDiscs />
+          Connect your editor
         </Button>
       </Settle>
-      <Settle
-        step={5}
-        isLarge
-        className='mt-12 w-full max-w-7xl sm:mt-14 md:px-4'
-      >
+      <Settle step={3} isLarge className='mt-12 w-full max-w-[112rem] sm:mt-14'>
         {children}
-      </Settle>
-      <Settle step={7} className='mt-20 sm:mt-24'>
-        <WorksWith />
       </Settle>
     </section>
   );

@@ -1,4 +1,6 @@
+import { CornerTiles, TRAY, TRAY_CELL } from '@/app/_site/tray';
 import { LockIcon, NetworkIcon, type Icon } from '@/registry/ndeko/lib/icons';
+import { cn } from '@/registry/ndeko/lib/utils';
 
 type ValuePoint = {
   title: string;
@@ -21,24 +23,22 @@ const POINTS: ValuePoint[] = [
 
 export function ValuePoints() {
   return (
-    <ul aria-label='Why connect it' className='grid gap-10 md:grid-cols-2'>
-      {POINTS.map((point) => {
-        const { Glyph } = point;
-        return (
-          <li
-            key={point.title}
-            className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1'
-          >
-            <span className='keycap-3d text-muted-foreground row-span-2 flex size-8 items-center justify-center rounded-lg'>
-              <Glyph />
-            </span>
-            <h2 className='pt-1 text-sm font-medium'>{point.title}</h2>
-            <p className='text-muted-foreground text-[13px] leading-relaxed text-pretty'>
-              {point.body}
-            </p>
-          </li>
-        );
-      })}
+    <ul
+      aria-label='Why connect it'
+      className={cn(TRAY, 'grid gap-1.5 md:grid-cols-2')}
+    >
+      {POINTS.map((point) => (
+        <li
+          key={point.title}
+          className={cn(TRAY_CELL, 'flex flex-col gap-1.5 p-5 pb-36')}
+        >
+          <h2 className='text-base font-medium'>{point.title}</h2>
+          <p className='text-muted-foreground max-w-md text-sm text-pretty'>
+            {point.body}
+          </p>
+          <CornerTiles Icon={point.Glyph} />
+        </li>
+      ))}
     </ul>
   );
 }

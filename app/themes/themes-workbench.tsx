@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 
+import { GroupHeading } from '@/app/_site/page-heading';
 import {
   DEFAULT_CHOICE,
   generateTheme,
@@ -75,10 +76,6 @@ type ThemesWorkbenchProps = {
   codeBlocks: readonly ThemeCodeBlock[];
 };
 
-const SECTION_TITLE = 'text-base font-semibold';
-
-const SECTION_LEAD = 'text-muted-foreground text-[13px]';
-
 /** The gallery, the preview and the generator share one preview: it follows whichever of the two was touched last. */
 export function ThemesWorkbench({ codeBlocks }: ThemesWorkbenchProps) {
   const search = useAddressSearch();
@@ -115,20 +112,16 @@ export function ThemesWorkbench({ codeBlocks }: ThemesWorkbenchProps) {
   return (
     <>
       <style>{customCss}</style>
-      <div className='grid grid-cols-1 gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start'>
+      <div className='grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start'>
         <section
           aria-labelledby='themes-gallery-title'
           className='flex flex-col gap-5 lg:col-start-1 lg:row-start-1'
         >
-          <div className='flex flex-col gap-1'>
-            <h2 id='themes-gallery-title' className={SECTION_TITLE}>
-              Pick a theme
-            </h2>
-            <p className={SECTION_LEAD}>
-              The preview takes its colours. Each one installs with a single
-              command and changes colour only.
-            </p>
-          </div>
+          <GroupHeading
+            id='themes-gallery-title'
+            title='Pick a theme'
+            description='The preview takes its colours. Each one installs with a single command and changes colour only.'
+          />
           <ThemeGallery
             pickedName={galleryValueOf(source, pickedName)}
             onPick={pickTheme}
@@ -150,16 +143,11 @@ export function ThemesWorkbench({ codeBlocks }: ThemesWorkbenchProps) {
           aria-labelledby='themes-generator-title'
           className='flex scroll-mt-20 flex-col gap-5 lg:col-start-1 lg:row-start-3'
         >
-          <div className='flex flex-col gap-1'>
-            <h2 id='themes-generator-title' className={SECTION_TITLE}>
-              Make your own
-            </h2>
-            <p className={SECTION_LEAD}>
-              Choose a hue, a neutral family and a radius. A lightness moves
-              only as far as a pair needs to stay readable, and the result is a
-              stylesheet to paste or a link to share.
-            </p>
-          </div>
+          <GroupHeading
+            id='themes-generator-title'
+            title='Make your own'
+            description='Choose a hue, a neutral family and a radius. A lightness moves only as far as a pair needs to stay readable, and the result is a stylesheet to paste or a link to share.'
+          />
           <ThemeGeneratorPanel
             choice={generated.choice}
             theme={generated}

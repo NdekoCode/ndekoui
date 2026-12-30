@@ -5,26 +5,34 @@ export const metadata = {
   alternates: { canonical: '/docs' },
 };
 
-# ndekoui
+import { CATALOG_STATS } from '@/lib/catalog-stats';
+import { MotionHighlights } from './_intro/motion-highlights';
+import { MotionIndex } from './_intro/motion-index';
 
-Make your website look better with beautifully designed motion components.<br />
-Easy to use. Customizable. Open Source.
-Built for engineers, designers, and founders.
+# Motion components
 
-ndekoui offers a collection of reusable animated components built with Motion and Tailwind CSS. Add smooth, engaging animations to your web projects, making them more interactive and enjoyable.
+**{CATALOG_STATS.motionEffects} components that move text, numbers, images and whole sections.** Each page plays its examples, shows their code and gives the command that installs them.
 
-## Vision
+New here? [Set up the theme once](/docs/installation), then add any of them to your project.
 
-ndekoui provides ready-to-use, customizable animated components for marketing websites and web applications, built on its own primitives, data and design language. Open-source libraries such as [Motion Primitives](https://github.com/ibelick/motion-primitives) gave some of the starting ideas; the credits are in the repository.
+## See them move
 
-### Easy to Use and customize
+<MotionHighlights />
 
-Each component has comprehensive examples and detailed documentation. You can use them directly or easily modify them to align with your custom UI kit, design system, or specific requirements.
+## Every family
 
-### Built around Motion
+<MotionIndex />
 
-All components are built with [Motion](https://motion.dev/) to ensure a solid foundation and showcase the library's capabilities.
+## How they are made
 
-### Open source and community-driven
+### Built on Motion
 
-ndekoui is open-source. Contributions are welcome to expand and improve the collection.
+Every component runs on [Motion](https://motion.dev/) and Tailwind CSS, on the primitives, data and design language of ndekoui.
+
+### Yours to change
+
+The command copies the code into your project. Edit it there like the rest of your own code.
+
+### Open source
+
+ndekoui is open source, and contributions are welcome. Libraries such as [Motion Primitives](https://github.com/ibelick/motion-primitives) gave some of the starting ideas; the credits are in the repository.

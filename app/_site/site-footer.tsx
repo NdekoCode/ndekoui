@@ -14,6 +14,7 @@ import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
 import { REPOSITORY_URL, SPONSOR_URL } from './repository';
+import { Tray, TRAY_CELL, TrayCell } from './tray';
 
 const COLUMN_SIZE = 6;
 
@@ -121,14 +122,14 @@ function Wordmark() {
       aria-hidden='true'
       className='relative mx-auto mt-16 flex w-full max-w-7xl justify-center px-4 select-none md:px-8'
     >
-      <span className='text-foreground/[0.16] mask-b-from-35% mask-b-to-95% text-[clamp(4.5rem,23.5vw,18.5rem)] leading-[0.82] font-semibold'>
+      <span className='text-foreground/[0.12] mask-b-from-35% mask-b-to-95% text-[clamp(4.5rem,23.5vw,18.5rem)] leading-[0.82] font-semibold'>
         ndekoui
       </span>
       {WORDMARK_TILES.map((placement) => (
         <NdekoUILLogo
           key={placement}
           className={cn(
-            'absolute drop-shadow-[0_8px_14px_rgb(0_0_0/0.5)]',
+            'absolute drop-shadow-[0_8px_14px_rgb(0_0_0/0.25)]',
             placement
           )}
         />
@@ -139,67 +140,69 @@ function Wordmark() {
 
 export function SiteFooter() {
   return (
-    <footer className='dark bg-background text-foreground relative isolate overflow-hidden'>
-      <div className='mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 pt-16 md:px-8 md:pt-20'>
-        <div className='flex flex-wrap items-start justify-between gap-6'>
-          <div className='flex max-w-sm flex-col gap-3'>
-            <Link
-              href='/'
-              className='focus-visible:ring-ring/50 flex w-fit items-center gap-2.5 rounded-lg text-[15px] font-semibold outline-none focus-visible:ring-[3px]'
-            >
-              <NdekoUILLogo aria-hidden className='size-7' />
-              ndekoui
-            </Link>
-            <p className='text-muted-foreground text-[13px] text-pretty'>
-              Open-source React components that animate every change of state,
-              installed with the shadcn CLI or through MCP.
-            </p>
-          </div>
-          <div className='flex items-center gap-2'>
-            <Button
-              variant='outline'
-              nativeButton={false}
-              role='link'
-              render={<a href={SPONSOR_URL} />}
-            >
-              <HeartIcon />
-              Sponsor
-            </Button>
-            <Button
-              variant='outline'
-              size='icon'
-              nativeButton={false}
-              aria-label='ndekoui on GitHub'
-              role='link'
-              render={<a href={REPOSITORY_URL} />}
-            >
-              <GithubIcon />
-            </Button>
-          </div>
-        </div>
-        <div className='grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5'>
-          <FooterColumn title='Library' links={LIBRARY_LINKS} />
-          <FooterColumn title='Components' links={largestCategoryLinks()} />
-          <FooterColumn title='Blocks' links={blockGroupLinks()} />
-          <FooterColumn title='Resources' links={RESOURCE_LINKS} />
-          <FooterColumn title='Project' links={PROJECT_LINKS} />
-        </div>
-        <div className='text-muted-foreground flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px]'>
-          <p>{`© ${currentYear()} ndekoui, open source under the MIT licence`}</p>
-          <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
-            <p>
-              {'Built by '}
-              <a
-                href={AUTHOR_URL}
-                className='text-foreground focus-visible:ring-ring/50 inline-flex items-center gap-0.5 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px]'
+    <footer className='relative isolate overflow-hidden pt-4'>
+      <div className='mx-auto w-full max-w-7xl px-4 md:px-8'>
+        <Tray>
+          <TrayCell className='flex flex-wrap items-center justify-between gap-6 p-5'>
+            <div className='flex max-w-md flex-col gap-2.5'>
+              <Link
+                href='/'
+                className='focus-visible:ring-ring/50 flex w-fit items-center gap-2.5 rounded-lg text-[15px] font-semibold outline-none focus-visible:ring-[3px]'
               >
-                {AUTHOR_NAME}
-                <ArrowUpRightIcon className='size-3.5' />
-              </a>
-            </p>
-            <AuthorProfiles />
+                <NdekoUILLogo aria-hidden className='size-7' />
+                ndekoui
+              </Link>
+              <p className='text-muted-foreground text-[13px] text-pretty'>
+                Open-source React components that animate every change of state,
+                installed with the shadcn CLI or through MCP.
+              </p>
+            </div>
+            <div className='flex items-center gap-2'>
+              <Button
+                variant='outline'
+                nativeButton={false}
+                role='link'
+                render={<a href={SPONSOR_URL} />}
+              >
+                <HeartIcon />
+                Sponsor
+              </Button>
+              <Button
+                variant='outline'
+                size='icon'
+                nativeButton={false}
+                aria-label='ndekoui on GitHub'
+                role='link'
+                render={<a href={REPOSITORY_URL} />}
+              >
+                <GithubIcon />
+              </Button>
+            </div>
+          </TrayCell>
+          <div className='grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5'>
+            <FooterColumn title='Library' links={LIBRARY_LINKS} />
+            <FooterColumn title='Components' links={largestCategoryLinks()} />
+            <FooterColumn title='Blocks' links={blockGroupLinks()} />
+            <FooterColumn title='Resources' links={RESOURCE_LINKS} />
+            <FooterColumn title='Project' links={PROJECT_LINKS} />
           </div>
-        </div>
+          <div className='text-muted-foreground flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 text-[13px]'>
+            <p>{`© ${currentYear()} ndekoui, open source under the MIT licence`}</p>
+            <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
+              <p>
+                {'Built by '}
+                <a
+                  href={AUTHOR_URL}
+                  className='text-foreground focus-visible:ring-ring/50 inline-flex items-center gap-0.5 rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-[3px]'
+                >
+                  {AUTHOR_NAME}
+                  <ArrowUpRightIcon className='size-3.5' />
+                </a>
+              </p>
+              <AuthorProfiles />
+            </div>
+          </div>
+        </Tray>
       </div>
       <Wordmark />
     </footer>
@@ -249,7 +252,12 @@ function FooterLinkView({ link }: { link: FooterLink }) {
 
 function FooterColumn({ title, links }: FooterColumnProps) {
   return (
-    <div className='flex flex-col gap-3'>
+    <div
+      className={cn(
+        TRAY_CELL,
+        'flex flex-col gap-3 p-5 max-sm:last:col-span-2'
+      )}
+    >
       <p className='text-foreground text-[13px] font-medium'>{title}</p>
       <ul className='flex flex-col gap-2.5'>
         {links.map((link) => (

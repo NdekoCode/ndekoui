@@ -1,157 +1,21 @@
-'use client';
-import { ScrollArea } from '@/components/website/scroll-area';
-import { cn } from '@/lib/utils';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import React, { useEffect, useRef } from 'react';
-import { TableOfContents } from '@/components/website/table-of-contents';
 import { SiteHeader } from '@/app/_site/site-header';
+import { ScrollArea } from '@/components/website/scroll-area';
+import { TableOfContents } from '@/components/website/table-of-contents';
 import { SYSTEM_FONT_CLASS } from '@/lib/site';
-import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
-import { motion, type Transition } from 'motion/react';
-import { NAVIGATION } from './navigation';
+import { cn } from '@/lib/utils';
 
-const INDICATOR_SPRING: Transition = {
-  type: 'spring',
-  bounce: 0,
-  duration: 0.3,
-};
+import { NavigationDesktop, NavigationMobile } from './docs-navigation';
 
-const INSTANT: Transition = { duration: 0 };
-
-function indicatorTransitionOf(shouldReduceMotion: boolean | null) {
-  if (shouldReduceMotion) {
-    return INSTANT;
-  }
-  return INDICATOR_SPRING;
-}
-
-function activeRefOf(
-  isActive: boolean,
-  activeRef: React.RefObject<HTMLLIElement | null>
-) {
-  if (isActive) {
-    return activeRef;
-  }
-  return null;
-}
-
-function NavigationDesktop() {
-  const pathname = usePathname();
-  const activeRef = useRef<HTMLLIElement | null>(null);
-  const shouldReduceMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (activeRef.current) {
-      activeRef.current.scrollIntoView({
-        behavior: 'auto',
-        block: 'nearest',
-      });
-    }
-  }, [pathname]);
-
-  return (
-    <aside className='sticky top-14 hidden h-[calc(100dvh-(--spacing(16)))] w-[220px] shrink-0 pt-8 md:block lg:pt-12'>
-      <ScrollArea className='h-full w-full'>
-        <nav>
-          <ul
-            role='list'
-            className='h-full pb-9 [&>li:not(:first-child)>div]:pt-6'
-          >
-            {NAVIGATION.map((item, index) => {
-              return (
-                <li key={`${item.name}-${index}`}>
-                  <div className='bg-background text-foreground relative z-10 w-11/12 pb-4 text-sm/6 font-medium'>
-                    {item.name}
-                  </div>
-                  <ul
-                    role='list'
-                    className='hairline-l border-border space-y-3.5'
-                  >
-                    {item.children.map((child) => {
-                      const isActive = pathname === child.href;
-
-                      return (
-                        <li
-                          key={child.href}
-                          ref={activeRefOf(isActive, activeRef)}
-                        >
-                          <Link
-                            className={cn(
-                              'text-muted-foreground hover:text-foreground relative inline-flex items-center pl-4 text-sm font-normal transition-colors',
-                              isActive && 'text-foreground'
-                            )}
-                            href={child.href}
-                          >
-                            {isActive && (
-                              <motion.div
-                                layout
-                                className='bg-foreground absolute top-0 -left-px -z-1 h-full w-0.5 rounded-full'
-                                transition={indicatorTransitionOf(
-                                  shouldReduceMotion
-                                )}
-                                layoutId='underline-sidebar'
-                              />
-                            )}
-                            <span>{child.name}</span>
-                            {child?.isNew && (
-                              <span className='bg-success/10 text-success-foreground ml-2 rounded-sm px-1.5 text-[11px] font-medium whitespace-nowrap'>
-                                New
-                              </span>
-                            )}
-                            {child?.isUpdated && (
-                              <span className='bg-warning/10 text-warning-foreground ml-2 rounded-sm px-1.5 text-[11px] font-medium whitespace-nowrap'>
-                                Updated
-                              </span>
-                            )}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </ScrollArea>
-    </aside>
-  );
-}
-
-function NavigationMobile() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [selectedHref, setSelectedHref] = React.useState(pathname);
-
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const href = e.target.value;
-    setSelectedHref(href);
-    router.push(href);
-  };
-
-  return (
-    <div className='block w-full pt-8 md:hidden'>
-      <select
-        className='bg-card text-foreground hairline-ring ring-border block w-full appearance-none rounded-lg px-4 py-2 text-sm font-medium'
-        value={selectedHref}
-        onChange={handleChange}
-      >
-        {NAVIGATION.map((item) => {
-          return (
-            <optgroup label={item.name} key={item.name}>
-              {item.children.map((child) => (
-                <option key={child.href} value={child.href}>
-                  {child.name}
-                </option>
-              ))}
-            </optgroup>
-          );
-        })}
-      </select>
-    </div>
-  );
-}
+/** The type scale of the site, on text written in Markdown: a page title, then its first sentence as the lead. */
+const PROSE = [
+  'prose prose-zinc dark:prose-invert prose-strong:font-medium',
+  'prose-h1:mb-3 prose-h1:scroll-m-20 prose-h1:text-[1.75rem] prose-h1:leading-[1.12] prose-h1:font-semibold prose-h1:tracking-[-0.03em] sm:prose-h1:text-4xl',
+  '[&>h1+p]:text-muted-foreground [&>h1+p]:mt-0 [&>h1+p]:text-base sm:[&>h1+p]:text-lg sm:[&>h1+p]:leading-[1.5]',
+  'prose-h2:mt-14 prose-h2:scroll-m-20 prose-h2:text-xl prose-h2:font-semibold prose-h2:tracking-[-0.02em] sm:prose-h2:text-2xl',
+  'prose-h3:scroll-m-20 prose-h3:text-base prose-h3:font-medium prose-h4:scroll-m-20 prose-h5:scroll-m-20 prose-h6:scroll-m-20',
+  'prose-code:bg-foreground/[0.06] prose-code:rounded-sm prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none',
+  'prose-table:block prose-table:overflow-y-auto',
+].join(' ');
 
 export default function ComponentLayout({
   children,
@@ -162,22 +26,23 @@ export default function ComponentLayout({
     <div
       className={`${SYSTEM_FONT_CLASS} bg-background text-foreground min-h-screen antialiased`}
     >
-      <SiteHeader />
-      <div className='px-6 lg:px-8'>
-        <div className='mx-auto md:max-w-7xl'>
-          <div className='mx-auto flex w-full flex-col items-start md:flex-row md:space-x-12'>
-            <NavigationDesktop />
-            <NavigationMobile />
-            <main className='prose prose-zinc dark:prose-invert prose-h1:scroll-m-20 prose-h1:text-2xl prose-h1:font-semibold prose-h2:mt-12 prose-h2:scroll-m-20 prose-h2:text-xl prose-h2:font-medium prose-h3:scroll-m-20 prose-h3:text-base prose-h3:font-medium prose-h4:scroll-m-20 prose-h5:scroll-m-20 prose-h6:scroll-m-20 prose-strong:font-medium prose-table:block prose-table:overflow-y-auto mr-0 max-w-full min-w-0 flex-1 pt-8 pb-16 lg:pt-12 xl:mr-12 xl:max-w-2xl'>
-              {children}
-            </main>
-            <aside className='sticky top-14 hidden h-[calc(100dvh-(--spacing(16)))] w-[220px] shrink-0 pt-8 lg:pt-12 xl:block'>
-              <ScrollArea className='h-full w-full'>
-                <TableOfContents />
-              </ScrollArea>
-            </aside>
-          </div>
-        </div>
+      <SiteHeader isWide />
+      <div className='mx-auto flex w-full max-w-7xl flex-col items-start px-4 md:flex-row md:gap-12 md:px-8'>
+        <NavigationDesktop />
+        <NavigationMobile />
+        <main
+          className={cn(
+            PROSE,
+            'max-w-full min-w-0 flex-1 pt-8 pb-16 max-md:w-full lg:pt-12 xl:max-w-2xl'
+          )}
+        >
+          {children}
+        </main>
+        <aside className='sticky top-16 ms-auto hidden h-[calc(100dvh-4rem)] w-[220px] shrink-0 pt-8 lg:pt-12 xl:block'>
+          <ScrollArea className='h-full w-full'>
+            <TableOfContents />
+          </ScrollArea>
+        </aside>
       </div>
     </div>
   );

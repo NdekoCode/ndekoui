@@ -4,6 +4,7 @@ import { useInView } from 'motion/react';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { TRAY_CELL } from '@/app/_site/tray';
 import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
 import { PauseIcon, PlayIcon } from '@/registry/ndeko/lib/icons';
 import { cn } from '@/registry/ndeko/lib/utils';
@@ -81,10 +82,7 @@ export function StateTile<Value extends string>({
   return (
     <article
       ref={ref}
-      className={cn(
-        'bg-foreground/[0.025] flex min-w-0 flex-col gap-3 rounded-2xl p-3',
-        className
-      )}
+      className={cn(TRAY_CELL, 'flex flex-col gap-3 p-3.5', className)}
     >
       <header className='flex items-baseline justify-between gap-3 px-1'>
         <Link

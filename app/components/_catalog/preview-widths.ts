@@ -298,3 +298,26 @@ export function previewWidthOf(entry: CatalogEntry): PreviewWidth {
 export function widthClassOf(width: PreviewWidth) {
   return WIDTH_CLASSES[width];
 }
+
+type Unit = { width: PreviewWidth };
+
+function isCompact(unit: Unit | undefined) {
+  return unit?.width === 'compact';
+}
+
+/** Small previews sit two to a row. One left alone takes the whole row, so no row ends on a hole. */
+export function withoutHoles<Placed extends Unit>(units: Placed[]) {
+  const placed: Placed[] = [];
+  let isRowOpen = false;
+  units.forEach((unit, index) => {
+    const startsRow = isCompact(unit) && !isRowOpen;
+    const hasPartner = isCompact(units[index + 1]);
+    if (startsRow && !hasPartner) {
+      placed.push({ ...unit, width: 'wide' });
+      return;
+    }
+    placed.push(unit);
+    isRowOpen = startsRow;
+  });
+  return placed;
+}

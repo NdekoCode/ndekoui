@@ -1,10 +1,14 @@
 import { SectionHeading } from '@/app/_home/section-heading';
+import { TRAY, TRAY_CELL } from '@/app/_site/tray';
 import {
   REGISTRY_ITEM_TEMPLATE,
   REGISTRY_NAMESPACE,
   SITE_URL,
 } from '@/app/mcp/_shared/mcp-config';
 
+import { cn } from '@/registry/ndeko/lib/utils';
+
+import { ASIDE_HEADING, ASIDE_SECTION } from './aside-section';
 import type { SetupSnippet } from './clients';
 import { InlineCodeText } from './inline-code-text';
 import { SnippetBlock } from './snippet-block';
@@ -55,21 +59,22 @@ const STEPS: RouteStep[] = [
 
 export function ShadcnRoute() {
   return (
-    <section
-      aria-labelledby='shadcn-title'
-      className='grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'
-    >
+    <section aria-labelledby='shadcn-title' className={ASIDE_SECTION}>
       <SectionHeading
         id='shadcn-title'
-        eyebrow='shadcn MCP'
         title="Already use shadcn's MCP server?"
-        description='It installs from every registry declared in components.json. Declare ndekoui once and it browses, searches and installs our items next to the others. Our server adds the design rules, the theme and the catalogue map; you can run both.'
+        lead='It installs from every registry declared in components.json.'
+        className={ASIDE_HEADING}
+        description='Declare ndekoui once and it browses, searches and installs our items next to the others. Our server adds the design rules, the theme and the catalogue map; you can run both.'
       />
-      <ol className='flex flex-col gap-8'>
+      <ol className={cn(TRAY, 'flex flex-col gap-1.5')}>
         {STEPS.map((step, index) => (
           <li
             key={step.title}
-            className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3'
+            className={cn(
+              TRAY_CELL,
+              'grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-4 p-5'
+            )}
           >
             <span className='keycap-3d text-muted-foreground flex size-7 items-center justify-center rounded-md text-xs font-medium tabular-nums'>
               {index + 1}
@@ -80,7 +85,7 @@ export function ShadcnRoute() {
                 <InlineCodeText text={step.detail} />
               </p>
             </div>
-            <div className='col-start-2 min-w-0'>
+            <div className='col-span-full min-w-0'>
               <SnippetBlock snippet={step.snippet} />
             </div>
           </li>

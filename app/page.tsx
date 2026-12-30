@@ -9,7 +9,7 @@ import { SiteFooter } from '@/app/_site/site-footer';
 import { SiteHeader } from '@/app/_site/site-header';
 import { CATALOG_STATS, componentCountPhraseOf } from '@/lib/catalog-stats';
 import { countLabel, SYSTEM_FONT_CLASS } from '@/lib/site';
-import { CpuIcon, LayersIcon, PlayIcon } from '@/registry/ndeko/lib/icons';
+import { ArrowRightIcon } from '@/registry/ndeko/lib/icons';
 import { Button } from '@/registry/ndeko/ui/button';
 import { Toaster } from '@/registry/ndeko/ui/sonner';
 import { TooltipProvider } from '@/registry/ndeko/ui/tooltip';
@@ -23,12 +23,14 @@ import { HomeFaq } from './_home/home-faq';
 import { homeStructuredDataOf } from './_home/home-structured-data';
 import { HeroShowcase } from './_home/hero-showcase';
 import { HeroBackdrop, HomeHero } from './_home/home-hero';
+import { LibraryTray } from './_home/library-tray';
 import { PrimitivesShowcase } from './_home/primitives-showcase';
 import { ReplaySection } from './_home/replay/replay-section';
 import { Reveal } from './_home/reveal';
 import { SectionHeading } from './_home/section-heading';
 import { StatesSection } from './_home/states/states-section';
 import { Statement } from './_home/statement';
+import { ToolsStrip } from './_home/tools-strip';
 
 /* Request-time APIs added later read as empty here instead of turning the page dynamic. */
 export const dynamic = 'force-static';
@@ -49,7 +51,7 @@ export const metadata: Metadata = pageMetadataOf({
 /* One rhythm for the whole page: the same space between sections, the same space under a heading. */
 const PAGE_RHYTHM = 'flex flex-col gap-24 lg:gap-32';
 const SECTION = 'mx-auto w-full max-w-7xl px-4 md:px-8';
-const SECTION_STACK = 'flex flex-col gap-10 lg:gap-12';
+const SECTION_STACK = 'flex flex-col gap-8';
 
 /** Without scripts nothing would ever mark a block as entered, so they all show from the start. */
 const NO_SCRIPT_STYLE =
@@ -64,6 +66,7 @@ function LinkButton({ href, children }: { href: string; children: string }) {
       render={<Link href={href} />}
     >
       {children}
+      <ArrowRightIcon />
     </Button>
   );
 }
@@ -71,8 +74,6 @@ function LinkButton({ href, children }: { href: string; children: string }) {
 export default async function HomePage() {
   const starCount = await fetchStarCount();
   const primitiveTotal = CATALOG_STATS.primitives;
-  const blockTotal = CATALOG_STATS.blocks;
-  const templateTotal = CATALOG_STATS.templates;
 
   return (
     <TooltipProvider>
@@ -84,19 +85,21 @@ export default async function HomePage() {
         </noscript>
         <HeroBackdrop />
         <AnnouncementBar />
-        <SiteHeader isWide />
+        <SiteHeader isWide starCount={starCount} />
         <main className={PAGE_RHYTHM}>
-          <HomeHero componentPhrase={COMPONENT_PHRASE} starCount={starCount}>
+          <HomeHero>
             <PauseOffscreen>
               <HeroShowcase />
             </PauseOffscreen>
           </HomeHero>
-          <div className={SECTION}>
-            <Statement
-              componentPhrase={COMPONENT_PHRASE}
-              blockTotal={blockTotal}
-              templateTotal={templateTotal}
-            />
+          <PauseOffscreen className={SECTION}>
+            <ToolsStrip />
+          </PauseOffscreen>
+          <div className={`${SECTION} flex flex-col gap-12 lg:gap-16`}>
+            <Statement />
+            <Reveal isLarge>
+              <LibraryTray />
+            </Reveal>
           </div>
           <PauseOffscreen>
             <AiKitSection className={`${SECTION} ${SECTION_STACK}`} />
@@ -109,12 +112,11 @@ export default async function HomePage() {
             className={`${SECTION} ${SECTION_STACK}`}
           >
             <SectionHeading
+              className='px-5'
               id='primitives-title'
-              icon={LayersIcon}
-              eyebrow={countLabel(primitiveTotal, 'primitive', 'primitives')}
-              lead='Try the pieces'
-              title='before you install them'
-              description='Every component is built from these primitives on Base UI. Press, slide and open them here: the motion you feel is the motion you install.'
+              title='Try the pieces before you install them'
+              lead={`${countLabel(primitiveTotal, 'primitive', 'primitives')} on Base UI.`}
+              description='The motion you feel here is the motion you install.'
               action={<LinkButton href='/kit'>See every primitive</LinkButton>}
             />
             <Reveal isLarge>
@@ -128,12 +130,11 @@ export default async function HomePage() {
             className={`${SECTION} ${SECTION_STACK}`}
           >
             <SectionHeading
+              className='px-5'
               id='replay-title'
-              icon={PlayIcon}
-              eyebrow='From prompt to page'
-              lead='Ask in your editor'
-              title='and it lands in your project'
-              description='A replay of the whole path in Claude Code: the ndekoui server finds the component, the shadcn CLI installs it, and it shows up on the page. The search results, the command and the files it writes are the real ones.'
+              title='Ask in your editor, and it lands in your project'
+              lead='The whole path in Claude Code, replayed.'
+              description='The results, the command and the files are the real ones.'
             />
             <Reveal isLarge>
               <PauseOffscreen>
@@ -143,19 +144,21 @@ export default async function HomePage() {
           </section>
           <section
             aria-labelledby='editor-title'
-            className='dark bg-background text-foreground flex flex-col gap-12 overflow-hidden py-16 lg:gap-16 lg:py-24'
+            className='flex flex-col gap-10 overflow-hidden lg:gap-14'
           >
             <PauseOffscreen>
               <EditorMarquee />
             </PauseOffscreen>
             <div className={`${SECTION} ${SECTION_STACK}`}>
               <SectionHeading
+                className='px-5'
                 id='editor-title'
-                icon={CpuIcon}
-                eyebrow='MCP server'
-                lead='Connect Claude, Codex and Cursor'
-                title='to ndekoui with MCP'
-                description='The ndekoui server lets your editor search the catalogue, read the full source and install what a screen needs, with the theme and the design rules it follows.'
+                title='Connect Claude, Codex and Cursor'
+                lead='One MCP server, the same address everywhere.'
+                description='Your editor searches, reads and installs what a screen needs.'
+                action={
+                  <LinkButton href='/mcp/connect'>See the setup</LinkButton>
+                }
               />
               <Reveal isLarge>
                 <EditorGrid />

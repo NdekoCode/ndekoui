@@ -34,7 +34,7 @@ export default function RootLayout({
   const isProduction = process.env.NODE_ENV !== 'development';
 
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' data-scroll-behavior='smooth' suppressHydrationWarning>
       <body className='font-sans antialiased'>
         <ThemeProvider attribute='class' disableTransitionOnChange>
           <MotionProvider>

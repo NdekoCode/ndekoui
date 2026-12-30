@@ -2,9 +2,11 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 import { CopyButton } from '@/app/_site/copy-button';
+import { TRAY, TRAY_CELL, TRAY_CELL_LINK } from '@/app/_site/tray';
 import { CLIENTS, type ClientSetup } from '@/app/mcp/_components/clients';
 import { MCP_PAGE_PATH, MCP_URL } from '@/app/mcp/_shared/mcp-config';
 import { ArrowRightIcon } from '@/registry/ndeko/lib/icons';
+import { cn } from '@/registry/ndeko/lib/utils';
 
 /** The editors and assistants shown in the grid, in the order of the MCP page. */
 const GRID_CLIENT_IDS = [
@@ -56,9 +58,12 @@ function gridClients() {
   return shown;
 }
 
+export function tileColourOf(clientId: string) {
+  return TILE_COLOURS[clientId] ?? NEUTRAL_TILE;
+}
+
 function tileStyleOf(clientId: string) {
-  const colour = TILE_COLOURS[clientId] ?? NEUTRAL_TILE;
-  return { '--tile': colour } as CSSProperties;
+  return { '--tile': tileColourOf(clientId) } as CSSProperties;
 }
 
 /** Where a client's link goes: its own install link when it has one, otherwise its steps on the MCP page. */
@@ -76,7 +81,7 @@ function actionLabelOf(client: ClientSetup) {
   return 'View install guide';
 }
 
-function AppTile({ client }: { client: ClientSetup }) {
+export function AppTile({ client }: { client: ClientSetup }) {
   const { Mark } = client;
 
   return (
@@ -89,8 +94,11 @@ function AppTile({ client }: { client: ClientSetup }) {
   );
 }
 
-const CELL_LINK =
-  'group hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex h-full min-h-36 flex-col justify-between gap-8 p-5 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset';
+export const CELL_LINK = cn(
+  TRAY_CELL,
+  TRAY_CELL_LINK,
+  'flex h-full min-h-36 flex-col justify-between gap-8 p-5'
+);
 
 type CellLinkProps = {
   href: string;
@@ -116,7 +124,7 @@ function CellLink({ href, children }: CellLinkProps) {
 
 function ClientCell({ client }: { client: ClientSetup }) {
   return (
-    <li className='bg-background'>
+    <li>
       <CellLink href={clientGuideHrefOf(client)}>
         <AppTile client={client} />
         <span className='flex flex-col gap-0.5'>
@@ -138,30 +146,38 @@ export function EditorGrid() {
   const clients = gridClients();
 
   return (
-    <div className='hairline-ring ring-border overflow-hidden rounded-2xl'>
-      <ul className='bg-border grid grid-cols-2 gap-(--hairline) md:grid-cols-3 lg:grid-cols-4'>
-        {clients.map((client) => (
-          <ClientCell key={client.id} client={client} />
-        ))}
-        <li className='bg-background col-span-full flex flex-wrap items-center justify-between gap-4 p-5'>
-          <p className='text-muted-foreground text-sm text-pretty'>
-            {'Using an app that is not listed? '}
-            <Link
-              href={`${MCP_PAGE_PATH}?client=${OTHER_CLIENT_ID}`}
-              className='text-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]'
-            >
-              Follow the manual setup guide
-            </Link>
-            {' and use this server address.'}
-          </p>
-          <div className='bg-foreground/[0.05] flex max-w-full items-center gap-1 rounded-lg py-1 ps-3 pe-1'>
-            <code className='min-w-0 truncate font-mono text-[13px]'>
-              {MCP_URL}
-            </code>
-            <CopyButton value={MCP_URL} label='Copy the server address' />
-          </div>
-        </li>
-      </ul>
-    </div>
+    <ul
+      className={cn(
+        TRAY,
+        'grid grid-cols-2 gap-1.5 md:grid-cols-3 lg:grid-cols-4'
+      )}
+    >
+      {clients.map((client) => (
+        <ClientCell key={client.id} client={client} />
+      ))}
+      <li
+        className={cn(
+          TRAY_CELL,
+          'col-span-full flex flex-wrap items-center justify-between gap-4 px-5 py-4'
+        )}
+      >
+        <p className='text-muted-foreground text-sm text-pretty'>
+          {'Using an app that is not listed? '}
+          <Link
+            href={`${MCP_PAGE_PATH}?client=${OTHER_CLIENT_ID}`}
+            className='text-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]'
+          >
+            Follow the manual setup guide
+          </Link>
+          {' and use this server address.'}
+        </p>
+        <div className='bg-foreground/[0.05] flex max-w-full items-center gap-1 rounded-lg py-1 ps-3 pe-1'>
+          <code className='min-w-0 truncate font-mono text-[13px]'>
+            {MCP_URL}
+          </code>
+          <CopyButton value={MCP_URL} label='Copy the server address' />
+        </div>
+      </li>
+    </ul>
   );
 }

@@ -104,12 +104,12 @@ export function AiPieces() {
     <TurnTaking
       order={TURN_ORDER}
       turnMs={TURN_MS}
-      className='grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3'
+      className='grid grid-cols-1 gap-1.5 md:grid-cols-2 xl:grid-cols-3'
     >
       {COLUMNS.map((column) => (
         <div
           key={column.pieces[0].name}
-          className={cn('flex min-w-0 flex-col gap-4', column.className)}
+          className={cn('flex min-w-0 flex-col gap-1.5', column.className)}
         >
           {column.pieces.map((piece) => (
             <PieceTile key={piece.name} {...piece} />

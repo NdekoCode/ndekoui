@@ -1,5 +1,9 @@
+import { GroupHeading } from '@/app/_site/page-heading';
+import { Tray } from '@/app/_site/tray';
+import { withoutHoles } from '@/app/components/_catalog/preview-widths';
 import type { RegistryItemDefinition } from '@/registry/items';
 
+import { kitGroupIdOf } from './kit-group-id';
 import { KitItem } from './kit-item';
 import type { KitGroup } from './kit-types';
 
@@ -10,17 +14,21 @@ type KitGroupSectionProps = {
 
 export function KitGroupSection({ group, itemsByName }: KitGroupSectionProps) {
   const headingId = `kit-${group.id}`;
+  const units = withoutHoles(group.units);
 
   return (
-    <section aria-labelledby={headingId} className='flex flex-col gap-5'>
-      <div className='flex flex-col gap-1'>
-        <h2 id={headingId} className='scroll-mt-20 text-base font-semibold'>
-          {group.title}
-        </h2>
-        <p className='text-muted-foreground text-[13px]'>{group.description}</p>
-      </div>
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-6'>
-        {group.units.map((unit) => {
+    <section
+      id={kitGroupIdOf(group.id)}
+      aria-labelledby={headingId}
+      className='flex scroll-mt-36 flex-col gap-6'
+    >
+      <GroupHeading
+        id={headingId}
+        title={group.title}
+        description={group.description}
+      />
+      <Tray className='sm:grid-cols-6'>
+        {units.map((unit) => {
           const item = itemsByName.get(unit.name);
           if (!item) {
             return null;
@@ -34,7 +42,7 @@ export function KitGroupSection({ group, itemsByName }: KitGroupSectionProps) {
             />
           );
         })}
-      </div>
+      </Tray>
     </section>
   );
 }

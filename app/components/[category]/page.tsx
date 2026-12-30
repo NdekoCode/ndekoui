@@ -3,16 +3,23 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { JsonLd } from '@/app/_site/json-ld';
+import { PageHeading } from '@/app/_site/page-heading';
 import { breadcrumbOf, itemListOf, pageMetadataOf } from '@/app/_site/seo';
+import { Tray, TRAY_CELL } from '@/app/_site/tray';
+import { TravellingPill } from '@/app/_site/travelling-pill';
 import { countLabel } from '@/lib/site';
 
+import { cn } from '@/registry/ndeko/lib/utils';
 import { Button } from '@/registry/ndeko/ui/button';
 
 import { CatalogRail } from '../_catalog/catalog-rail';
 import { categoryIntroOf } from '../_catalog/category-intros';
+import { CategoryList } from '../_catalog/category-list';
 import { ComponentPreview } from '../_catalog/component-preview';
 import { ComponentTile } from '../_catalog/component-tile';
 import { publishedFamilies } from '../_catalog/families';
+import { previewWidthOf, withoutHoles } from '../_catalog/preview-widths';
+import type { CatalogEntry } from '../_catalog/types';
 import { catalog } from '../_generated/catalog';
 
 type CategoryPageProps = {
@@ -54,7 +61,11 @@ export async function generateMetadata({
 }
 
 const CATEGORY_LINK =
-  'inline-flex h-7 shrink-0 items-center rounded-full px-3 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/25 aria-[current=page]:bg-foreground aria-[current=page]:font-medium aria-[current=page]:text-background';
+  'relative inline-flex h-8 shrink-0 items-center rounded-full px-3 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/25 focus-visible:ring-inset aria-[current=page]:font-medium aria-[current=page]:text-foreground';
+
+function unitOf(entry: CatalogEntry) {
+  return { entry, width: previewWidthOf(entry) };
+}
 
 function ariaCurrentOf(isCurrent: boolean) {
   if (isCurrent) {
@@ -71,6 +82,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
   const count = countLabel(category.entries.length, 'component', 'components');
   const families = publishedFamilies(catalog);
+  const units = withoutHoles(category.entries.map(unitOf));
   const categoryPath = `/components/${category.slug}`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -89,18 +101,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <JsonLd data={structuredData} />
       <CatalogRail families={families} currentSlug={category.slug} />
       <div className='flex min-w-0 flex-col gap-8'>
-        <header className='flex flex-col gap-1'>
-          <p className='text-primary-ink text-xs font-medium'>{count}</p>
-          <h1 className='text-2xl font-semibold text-balance sm:text-3xl'>
-            {category.name}
-          </h1>
-          <p className='text-muted-foreground max-w-xl text-[13px] text-balance'>
-            {categoryIntroOf(category.slug)}
-          </p>
-        </header>
-        <nav
+        <PageHeading
+          title={category.name}
+          lead={`${count}.`}
+          description={categoryIntroOf(category.slug)}
+        />
+        <CategoryList
+          name='row'
           aria-label='Categories'
-          className='-mx-2 flex gap-1 overflow-x-auto px-2 pb-1 lg:hidden'
+          className='relative -mx-4 flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 md:-mx-6 md:px-6 lg:hidden'
         >
           {catalog.map((item) => {
             const isCurrent = item.slug === category.slug;
@@ -112,23 +121,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 aria-current={ariaCurrentOf(isCurrent)}
                 className={CATEGORY_LINK}
               >
-                {item.name}
+                {isCurrent && <TravellingPill layoutId='category-row' />}
+                <span className='relative'>{item.name}</span>
               </Link>
             );
           })}
-        </nav>
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-6'>
-          {category.entries.map((entry) => (
+        </CategoryList>
+        <Tray className='sm:grid-cols-6'>
+          {units.map(({ entry, width }) => (
             <ComponentTile
               key={entry.name}
               entry={entry}
+              width={width}
               preview={
                 <ComponentPreview category={category.slug} name={entry.name} />
               }
             />
           ))}
-        </div>
-        <SuggestComponent categoryName={category.name} />
+          <SuggestComponent categoryName={category.name} />
+        </Tray>
       </div>
     </div>
   );
@@ -138,10 +149,15 @@ const SUGGEST_URL = 'https://github.com/ndekocode/ndekoui/issues/new';
 
 function SuggestComponent({ categoryName }: { categoryName: string }) {
   return (
-    <aside className='bg-foreground/[0.025] flex flex-col items-start gap-3 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between'>
+    <aside
+      className={cn(
+        TRAY_CELL,
+        'col-span-full flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:justify-between'
+      )}
+    >
       <div className='flex flex-col gap-1'>
         <h2 className='text-sm font-semibold'>
-          Missing a {categoryName.toLowerCase()} pattern?
+          Missing something in {categoryName}?
         </h2>
         <p className='text-muted-foreground text-[13px]'>
           Describe it in an issue and it joins the list of what comes next.
@@ -149,6 +165,7 @@ function SuggestComponent({ categoryName }: { categoryName: string }) {
       </div>
       <Button
         variant='outline'
+        className='rounded-full'
         nativeButton={false}
         render={<a href={SUGGEST_URL} />}
       >

@@ -3,27 +3,8 @@
 import * as React from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 
+import { TravellingPill } from '@/app/_site/travelling-pill';
 import { cn } from '@/lib/utils';
-import { usePrefersReducedMotion } from '@/registry/ndeko/hooks/use-prefers-reduced-motion';
-import { motion, Transition } from 'motion/react';
-
-const INDICATOR_TRANSITION: Transition = {
-  type: 'spring',
-  stiffness: 26.7,
-  damping: 4.1,
-  mass: 0.2,
-};
-
-const INSTANT: Transition = {
-  duration: 0,
-};
-
-function indicatorTransitionOf(prefersReducedMotion: boolean | null) {
-  if (prefersReducedMotion) {
-    return INSTANT;
-  }
-  return INDICATOR_TRANSITION;
-}
 
 const Tabs = TabsPrimitive.Root;
 
@@ -48,7 +29,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'hairline-b border-border text-foreground inline-flex h-10 w-full items-center justify-start bg-transparent',
+      'text-foreground inline-flex w-fit items-center gap-0.5',
       className
     )}
     {...props}
@@ -58,14 +39,11 @@ TabsList.displayName = TabsPrimitive.List.displayName;
 
 const TabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & {
-    classNameIndicator?: string;
-  }
->(({ className, children, classNameIndicator, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
+>(({ className, children, ...props }, ref) => {
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const [isActive, setIsActive] = React.useState(false);
   const tabsId = React.useContext(TabsContext);
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   const setTriggerRef = React.useCallback(
     (element: HTMLButtonElement | null) => {
@@ -100,27 +78,20 @@ const TabsTrigger = React.forwardRef<
     <TabsPrimitive.Trigger
       ref={setTriggerRef}
       className={cn(
-        'ring-offset-background focus-visible:ring-ring group text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative inline-flex h-10 items-center justify-center rounded-none bg-transparent px-4 py-1 pt-2 pb-3 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50',
+        'ring-offset-background focus-visible:ring-ring group text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative inline-flex h-8 items-center justify-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50',
         className
       )}
       {...props}
     >
       {isActive && (
-        <motion.div
-          layout
-          className='absolute bottom-0 flex h-0.5 w-full justify-center'
-          transition={indicatorTransitionOf(prefersReducedMotion)}
-          layoutId={`underline-${tabsId}`}
-        >
-          <div
-            className={cn(
-              'bg-foreground h-0.5 w-4/5 rounded-full',
-              classNameIndicator
-            )}
-          />
-        </motion.div>
+        <TravellingPill
+          layoutId={`tab-${tabsId}`}
+          className='bg-card dark:bg-foreground/[0.09] shadow-[0_1px_2px_rgb(0_0_0/0.08)]'
+        />
       )}
-      {children}
+      <span className='relative inline-flex items-center gap-1.5'>
+        {children}
+      </span>
     </TabsPrimitive.Trigger>
   );
 });

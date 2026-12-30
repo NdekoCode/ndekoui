@@ -71,7 +71,7 @@ export function ContrastTable({ checks }: ContrastTableProps) {
   const { passed, total } = summaryOf(checks);
 
   return (
-    <div className='bg-foreground/[0.04] flex flex-col gap-2 rounded-lg px-3 py-2.5'>
+    <div className='flex flex-col gap-2'>
       <table className='w-full text-[13px]'>
         <caption className='sr-only'>
           Contrast of the colours this theme sets

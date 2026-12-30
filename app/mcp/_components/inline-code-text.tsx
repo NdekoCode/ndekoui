@@ -7,7 +7,7 @@ function isCodePart(index: number) {
 function InlinePart({ part, isCode }: { part: string; isCode: boolean }) {
   if (isCode) {
     return (
-      <code className='bg-foreground/[0.06] rounded-sm px-1 py-0.5 font-mono text-[12px]'>
+      <code className='bg-foreground/[0.06] rounded-sm px-1 py-0.5 font-mono text-[12px] wrap-anywhere'>
         {part}
       </code>
     );

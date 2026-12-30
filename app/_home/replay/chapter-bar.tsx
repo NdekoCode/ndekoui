@@ -1,3 +1,4 @@
+import { TRAY_CELL } from '@/app/_site/tray';
 import { cn } from '@/registry/ndeko/lib/utils';
 import { TimerRing } from '@/registry/ndeko/ui/timer-ring';
 
@@ -42,7 +43,10 @@ function ChapterButton({
         type='button'
         aria-current={currentOf(isActive)}
         onClick={seekToChapter}
-        className='group focus-visible:ring-ring/50 flex w-full rounded-md text-left outline-none focus-visible:ring-[3px]'
+        className={cn(
+          TRAY_CELL,
+          'group focus-visible:ring-ring/50 flex size-full p-5 text-left outline-none focus-visible:ring-[3px] max-sm:p-4'
+        )}
       >
         <span className='flex flex-col gap-1'>
           <span
@@ -77,7 +81,7 @@ export function ChapterBar({ elapsed, activeIndex, onSeek }: ChapterBarProps) {
   return (
     <ol
       aria-label='Chapters of the replay'
-      className='grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4'
+      className='grid grid-cols-2 gap-1.5 md:grid-cols-4'
     >
       {CHAPTERS.map((chapter, index) => (
         <ChapterButton

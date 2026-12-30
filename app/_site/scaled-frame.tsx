@@ -42,7 +42,7 @@ export function ScaledFrame({ src, title }: { src: string; title: string }) {
   return (
     <div
       ref={box}
-      className='bg-background relative aspect-[16/10] overflow-hidden rounded-lg'
+      className='bg-background relative aspect-[16/10] overflow-hidden rounded-[1rem]'
     >
       {isLoaded && (
         <iframe
