@@ -46,7 +46,7 @@ const KIND_TERMS: Record<SearchKind, string> = {
   component: 'component components',
   block: 'block blocks',
   template: 'template templates',
-  motion: 'motion animation',
+  guide: 'docs guide guides',
 };
 
 const EXACT_TITLE_BONUS = 60;
@@ -199,7 +199,7 @@ export function rankRecords(records: SearchRecord[], query: string) {
 }
 
 function emptyBuckets(): KindBuckets {
-  return { primitive: [], component: [], block: [], template: [], motion: [] };
+  return { primitive: [], component: [], block: [], template: [], guide: [] };
 }
 
 export function bucketsOf(ranked: RankedRecord[]) {
@@ -220,7 +220,7 @@ export function countsOfBuckets(buckets: KindBuckets) {
 }
 
 function emptyCounts(): KindCounts {
-  return { primitive: 0, component: 0, block: 0, template: 0, motion: 0 };
+  return { primitive: 0, component: 0, block: 0, template: 0, guide: 0 };
 }
 
 export function countsOfRecords(records: SearchRecord[]) {

@@ -63,10 +63,10 @@ const STARTING_POINTS: StartingPoint[] = [
     glyph: KIND_COPY.template.Icon,
   },
   {
-    title: 'Motion',
-    description: 'Animated components and how to use them',
+    title: 'Docs',
+    description: 'What ndekoui is and where to start',
     href: '/docs',
-    glyph: KIND_COPY.motion.Icon,
+    glyph: KIND_COPY.guide.Icon,
   },
 ];
 

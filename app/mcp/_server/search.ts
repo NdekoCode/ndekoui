@@ -17,10 +17,13 @@ type SearchIndex = {
 
 let searchIndexPromise: Promise<SearchIndex> | null = null;
 
-/** The site's scorer knows five kinds; library items borrow the primitive one, so they rank by their words only. */
+/** The site's scorer has no kind for library items, which borrow the primitive one, nor for motion, which it counts as components. */
 function scorerKindOf(kind: ItemKind): SearchKind {
   if (kind === 'lib') {
     return 'primitive';
+  }
+  if (kind === 'motion') {
+    return 'component';
   }
   return kind;
 }
