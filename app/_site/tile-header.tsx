@@ -85,7 +85,12 @@ export function TileHeader({
         </div>
       </div>
       {pageHref && <ItemPageButton href={pageHref} title={title} />}
-      <CodeDialog title={title} description={description} itemName={name} />
+      <CodeDialog
+        title={title}
+        description={description}
+        itemName={name}
+        pageHref={pageHref}
+      />
     </header>
   );
 }
