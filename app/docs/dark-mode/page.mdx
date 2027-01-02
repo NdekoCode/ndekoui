@@ -1,0 +1,69 @@
+export const metadata = {
+  title: 'Dark mode - ndekoui',
+  description:
+    'Turn on dark mode for ndekoui items with the dark class and next-themes, in Next.js, Vite and other React projects.',
+  alternates: { canonical: '/docs/dark-mode' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import {
+  THEME_PROVIDER,
+  NEXT_LAYOUT,
+  VITE_ENTRY,
+  THEME_TOGGLE,
+} from './code-samples';
+
+# Dark mode
+
+Every item has its dark colours already. They apply as soon as the `html` element has the `dark` class, so your project only has to set that class.
+
+## Tie Tailwind to the class
+
+The `dark:` classes of Tailwind must follow the same switch. `shadcn init` writes this line in your stylesheet. Check that it is there:
+
+<CodeBlock code={`@custom-variant dark (&:is(.dark *));`} lang='css' />
+
+Without it, `dark:` follows the system setting while the colours follow the class, and the two can disagree.
+
+## Add a provider
+
+[next-themes](https://github.com/pacocoursey/next-themes) sets the class, remembers the choice and follows the system by default. Despite its name it works in any React project, Vite included.
+
+<CodeBlock code={`npm install next-themes`} lang='bash' className='h-[52px]' />
+
+Then write the provider once:
+
+<CodeBlock code={THEME_PROVIDER} lang='tsx' />
+
+`disableTransitionOnChange` stops every colour on the page from fading at its own speed during the switch.
+
+### In Next.js
+
+Wrap the content of the root layout, and add `suppressHydrationWarning` to `html`. The class is set before React starts, so the server and the browser differ on that one element.
+
+<CodeBlock code={NEXT_LAYOUT} lang='tsx' />
+
+### In Vite
+
+Wrap the app where it is rendered:
+
+<CodeBlock code={VITE_ENTRY} lang='tsx' />
+
+## Add a switch
+
+`resolvedTheme` is the mode on screen, even when the choice is to follow the system.
+
+<CodeBlock code={THEME_TOGGLE} lang='tsx' />
+
+The label is the same in both modes on purpose: the server does not know the mode, so a label that depends on it would change as the page loads.
+
+## Keep one part dark
+
+Put the `dark` class on any element. Its content takes the dark colours, whatever the rest of the page does:
+
+<CodeBlock
+  code={`<section className='dark bg-background text-foreground'>...</section>`}
+  lang='tsx'
+/>
+
+Menus, dialogs and tooltips open at the end of the page, outside that section, so they keep the mode of the page.
