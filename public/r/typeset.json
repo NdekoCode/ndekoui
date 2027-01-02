@@ -1,0 +1,143 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typeset",
+  "title": "Typeset",
+  "description": "A text style for rendered Markdown and HTML, on the colours, lines and corners of the theme.",
+  "registryDependencies": [
+    "https://ui.ndekocode.dev/r/theme.json"
+  ],
+  "css": {
+    "@layer components": {
+      ".typeset": {
+        "--typeset-size": "1rem",
+        "--typeset-leading": "1.7",
+        "--typeset-space": "1.25em",
+        "font-size": "var(--typeset-size)",
+        "line-height": "var(--typeset-leading)",
+        "color": "var(--foreground)",
+        "overflow-wrap": "break-word"
+      },
+      ".typeset\n    :where(p, ul, ol, dl, blockquote, pre, table, figure, hr):not(\n      :where(.not-typeset, .not-typeset *)\n    )": {
+        "margin-block": "var(--typeset-space)"
+      },
+      ".typeset :where(h1, h2, h3, h4):not(:where(.not-typeset, .not-typeset *))": {
+        "margin-block": "1.8em 0.6em",
+        "font-weight": "600",
+        "line-height": "1.25",
+        "text-wrap": "balance"
+      },
+      ".typeset :where(h1):not(:where(.not-typeset, .not-typeset *))": {
+        "font-size": "1.875em"
+      },
+      ".typeset :where(h2):not(:where(.not-typeset, .not-typeset *))": {
+        "font-size": "1.375em"
+      },
+      ".typeset :where(h3):not(:where(.not-typeset, .not-typeset *))": {
+        "font-size": "1.125em"
+      },
+      ".typeset :where(h4):not(:where(.not-typeset, .not-typeset *))": {
+        "font-size": "1em"
+      },
+      ".typeset :where(strong, b, dt):not(:where(.not-typeset, .not-typeset *))": {
+        "font-weight": "600"
+      },
+      ".typeset :where(a):not(:where(.not-typeset, .not-typeset *))": {
+        "color": "var(--primary-ink)",
+        "text-decoration-line": "underline",
+        "text-decoration-color": "color-mix(\n      in oklab,\n      var(--primary-ink) 35%,\n      transparent\n    )",
+        "text-underline-offset": "0.2em"
+      },
+      ".typeset :where(a:hover):not(:where(.not-typeset, .not-typeset *))": {
+        "text-decoration-color": "currentColor"
+      },
+      ".typeset :where(ul, ol):not(:where(.not-typeset, .not-typeset *))": {
+        "padding-inline-start": "1.5em"
+      },
+      ".typeset :where(ul):not(:where(.not-typeset, .not-typeset *))": {
+        "list-style-type": "disc"
+      },
+      ".typeset :where(ol):not(:where(.not-typeset, .not-typeset *))": {
+        "list-style-type": "decimal"
+      },
+      ".typeset :where(li):not(:where(.not-typeset, .not-typeset *))": {
+        "margin-block": "0.4em"
+      },
+      ".typeset :where(li)::marker": {
+        "color": "var(--muted-foreground)"
+      },
+      ".typeset\n    :where(li > p, li > ul, li > ol):not(:where(.not-typeset, .not-typeset *))": {
+        "margin-block": "0.4em"
+      },
+      ".typeset\n    :where(li:has(> input[type='checkbox'])):not(\n      :where(.not-typeset, .not-typeset *)\n    )": {
+        "list-style-type": "none"
+      },
+      ".typeset :where(blockquote):not(:where(.not-typeset, .not-typeset *))": {
+        "border-inline-start": "2px solid var(--border)",
+        "padding-inline-start": "1em",
+        "color": "var(--muted-foreground)"
+      },
+      ".typeset :where(code, kbd):not(:where(.not-typeset, .not-typeset *))": {
+        "border-radius": "var(--radius-sm)",
+        "background-color": "color-mix(in oklab, var(--foreground) 6%, transparent)",
+        "padding": "0.15em 0.35em",
+        "font-family": "var(--font-mono, ui-monospace, monospace)",
+        "font-size": "0.875em"
+      },
+      ".typeset :where(pre):not(:where(.not-typeset, .not-typeset *))": {
+        "overflow-x": "auto",
+        "border-radius": "var(--radius-lg)",
+        "background-color": "var(--muted)",
+        "padding": "1em",
+        "line-height": "1.6"
+      },
+      ".typeset :where(pre code):not(:where(.not-typeset, .not-typeset *))": {
+        "border-radius": "0",
+        "background-color": "transparent",
+        "padding": "0"
+      },
+      ".typeset :where(table):not(:where(.not-typeset, .not-typeset *))": {
+        "display": "block",
+        "width": "fit-content",
+        "max-width": "100%",
+        "overflow-x": "auto",
+        "border-collapse": "collapse",
+        "font-size": "0.9375em"
+      },
+      ".typeset :where(th, td):not(:where(.not-typeset, .not-typeset *))": {
+        "border-block-end": "1px solid var(--border)",
+        "padding": "0.5em 1em 0.5em 0",
+        "text-align": "start",
+        "vertical-align": "top"
+      },
+      ".typeset :where(th):not(:where(.not-typeset, .not-typeset *))": {
+        "font-weight": "500",
+        "color": "var(--muted-foreground)"
+      },
+      ".typeset :where(img, video):not(:where(.not-typeset, .not-typeset *))": {
+        "max-width": "100%",
+        "height": "auto",
+        "border-radius": "var(--radius-lg)"
+      },
+      ".typeset :where(figcaption):not(:where(.not-typeset, .not-typeset *))": {
+        "margin-block-start": "0.75em",
+        "font-size": "0.875em",
+        "color": "var(--muted-foreground)"
+      },
+      ".typeset :where(hr):not(:where(.not-typeset, .not-typeset *))": {
+        "margin-block": "calc(var(--typeset-space) * 2)",
+        "border": "0",
+        "border-block-start": "1px solid var(--border)"
+      },
+      ".typeset > :where(:first-child)": {
+        "margin-block-start": "0"
+      },
+      ".typeset > :where(:last-child)": {
+        "margin-block-end": "0"
+      }
+    }
+  },
+  "categories": [
+    "foundations"
+  ],
+  "type": "registry:item"
+}
