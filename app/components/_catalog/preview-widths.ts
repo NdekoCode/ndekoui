@@ -21,6 +21,7 @@ const CATEGORY_WIDTHS: Record<string, PreviewWidth> = {
   'image-cropper': 'wide',
   illustration: 'wide',
   loading: 'wide',
+  marquee: 'wide',
   modal: 'full',
   navbar: 'full',
   notification: 'wide',
@@ -28,6 +29,7 @@ const CATEGORY_WIDTHS: Record<string, PreviewWidth> = {
   prompt: 'wide',
   review: 'wide',
   run: 'wide',
+  scroll: 'wide',
   stepper: 'full',
   subtask: 'wide',
   table: 'full',
@@ -274,6 +276,9 @@ const ENTRY_WIDTHS: Record<string, PreviewWidth> = {
   'teams-07': 'compact',
   'timeline-11': 'full',
   'tooltip-09': 'wide',
+  'motion-image-tabs': 'wide',
+  'motion-safari': 'wide',
+  'motion-terminal': 'wide',
   'timeline-12': 'full',
 };
 
@@ -283,7 +288,9 @@ const WIDTH_CLASSES: Record<PreviewWidth, string> = {
   full: 'sm:col-span-6',
 };
 
-export function previewWidthOf(entry: CatalogEntry): PreviewWidth {
+export function previewWidthOf(
+  entry: Pick<CatalogEntry, 'name' | 'category'>
+): PreviewWidth {
   const entryWidth = ENTRY_WIDTHS[entry.name];
   if (entryWidth) {
     return entryWidth;
