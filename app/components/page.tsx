@@ -9,6 +9,7 @@ import { countLabel } from '@/lib/site';
 import { CategoryThumbnail } from './_catalog/category-thumbnail';
 import { familyAnchorOf, publishedFamilies } from './_catalog/families';
 import { componentTotalOf, fullCatalog } from './_catalog/full-catalog';
+import { MotionHighlights } from './_catalog/motion-highlights';
 import type { PublishedCategory } from './_catalog/types';
 
 const COMPONENT_PHRASE = componentCountPhraseOf(CATALOG_STATS);
@@ -73,6 +74,17 @@ export default function ComponentsIndexPage() {
           </section>
         );
       })}
+      <section
+        aria-labelledby='see-them-move-title'
+        className='flex flex-col gap-6'
+      >
+        <GroupHeading
+          id='see-them-move-title'
+          title='See them move'
+          description='Six of the components above, playing in place.'
+        />
+        <MotionHighlights />
+      </section>
     </div>
   );
 }

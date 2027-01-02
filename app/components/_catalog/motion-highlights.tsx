@@ -10,6 +10,8 @@ import { WordRotateTips } from '@/app/docs/word-rotate/word-rotate-tips';
 import { Tray, TrayCell } from '@/app/_site/tray';
 import { ArrowRightIcon } from '@/registry/ndeko/lib/icons';
 
+import { motionPagePathOf } from './motion-categories';
+
 type Highlight = {
   slug: string;
   name: string;
@@ -59,11 +61,11 @@ const HIGHLIGHTS: Highlight[] = [
 /** Six motion components as they install, playing in place, each with the way to its page. */
 export function MotionHighlights() {
   return (
-    <Tray className='not-prose sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2'>
+    <Tray className='sm:grid-cols-2 lg:grid-cols-3'>
       {HIGHLIGHTS.map((highlight) => (
         <TrayCell key={highlight.slug} className='flex flex-col p-5'>
           <Link
-            href={`/docs/${highlight.slug}`}
+            href={motionPagePathOf(highlight.slug)}
             className='group focus-visible:ring-ring/25 flex w-fit items-center gap-1 rounded-md text-base font-medium outline-none focus-visible:ring-[3px]'
           >
             {highlight.name}
