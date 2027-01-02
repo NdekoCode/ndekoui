@@ -13,14 +13,23 @@ import {
 } from './preview-widths';
 import type { CatalogEntry } from './types';
 
+type TileEntry = Pick<
+  CatalogEntry,
+  'name' | 'category' | 'title' | 'description'
+>;
+
 type ComponentTileProps = {
-  entry: CatalogEntry;
+  entry: TileEntry;
   preview: ReactNode;
   width?: PreviewWidth;
   /** Replaces the catalogue's column span, for a tile placed in another grid. */
   placement?: string;
   /** `h3` when the tile sits under a section that has its own `h2`. */
   titleAs?: TitleTag;
+  /** Where the preview opens alone, when that is not the full page of the entry itself. */
+  fullPageHref?: string;
+  /** The page of an entry that has one, with every example and the props. */
+  pageHref?: string;
 };
 
 const STAGE_CLASSES: Record<PreviewWidth, string> = {
@@ -36,9 +45,10 @@ export function ComponentTile({
   width = previewWidthOf(entry),
   placement,
   titleAs = 'h2',
+  fullPageHref = fullPagePathOf(entry.category, entry.name),
+  pageHref,
 }: ComponentTileProps) {
   const placementClass = placement ?? widthClassOf(width);
-  const fullPagePath = fullPagePathOf(entry.category, entry.name);
 
   return (
     <article
@@ -50,7 +60,8 @@ export function ComponentTile({
         titleAs={titleAs}
         name={entry.name}
         description={entry.description}
-        fullPageHref={fullPagePath}
+        fullPageHref={fullPageHref}
+        pageHref={pageHref}
       />
       <PreviewStage
         className={cn(TRAY_CELL, 'min-h-48 flex-1', STAGE_CLASSES[width])}

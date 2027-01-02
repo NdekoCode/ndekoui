@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { JsonLd } from '@/app/_site/json-ld';
+import { DocsExamplePreview } from '@/app/docs/docs-example-preview';
 import { PageHeading } from '@/app/_site/page-heading';
 import { breadcrumbOf, itemListOf, pageMetadataOf } from '@/app/_site/seo';
 import { Tray, TRAY_CELL } from '@/app/_site/tray';
@@ -18,33 +19,41 @@ import { CategoryList } from '../_catalog/category-list';
 import { ComponentPreview } from '../_catalog/component-preview';
 import { ComponentTile } from '../_catalog/component-tile';
 import { publishedFamilies } from '../_catalog/families';
+import {
+  categoryNamed,
+  componentTotalOf,
+  fullCatalog,
+} from '../_catalog/full-catalog';
+import {
+  motionPagePathOf,
+  motionViewPathOf,
+} from '../_catalog/motion-categories';
 import { previewWidthOf, withoutHoles } from '../_catalog/preview-widths';
-import type { CatalogEntry } from '../_catalog/types';
-import { catalog } from '../_generated/catalog';
+import type { CatalogEntry, MotionEntry } from '../_catalog/types';
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
 };
 
-function categoryOf(slug: string) {
-  return catalog.find((category) => category.slug === slug);
-}
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return catalog.map((category) => ({ category: category.slug }));
+  return fullCatalog.map((category) => ({ category: category.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: CategoryPageProps): Promise<Metadata> {
   const { category: slug } = await params;
-  const category = categoryOf(slug);
+  const category = categoryNamed(slug);
   if (!category) {
     return {};
   }
-  const count = countLabel(category.entries.length, 'component', 'components');
+  const count = countLabel(
+    componentTotalOf(category),
+    'component',
+    'components'
+  );
   const subject = category.name.toLowerCase();
   return pageMetadataOf({
     title: `${category.name} components for React and Tailwind CSS - ndekoui`,
@@ -63,8 +72,24 @@ export async function generateMetadata({
 const CATEGORY_LINK =
   'relative inline-flex h-8 shrink-0 items-center rounded-full px-3 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/25 focus-visible:ring-inset aria-[current=page]:font-medium aria-[current=page]:text-foreground';
 
-function unitOf(entry: CatalogEntry) {
-  return { entry, width: previewWidthOf(entry) };
+function componentUnitOf(entry: CatalogEntry) {
+  const preview = (
+    <ComponentPreview category={entry.category} name={entry.name} />
+  );
+  return { entry, preview, width: previewWidthOf(entry) };
+}
+
+function motionUnitOf(entry: MotionEntry) {
+  const preview = (
+    <DocsExamplePreview slug={entry.slug} example={entry.firstExample} />
+  );
+  return {
+    entry,
+    preview,
+    width: previewWidthOf(entry),
+    fullPageHref: motionViewPathOf(entry.slug, entry.firstExample),
+    pageHref: motionPagePathOf(entry.slug),
+  };
 }
 
 function ariaCurrentOf(isCurrent: boolean) {
@@ -76,13 +101,20 @@ function ariaCurrentOf(isCurrent: boolean) {
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category: slug } = await params;
-  const category = categoryOf(slug);
+  const category = categoryNamed(slug);
   if (!category) {
     notFound();
   }
-  const count = countLabel(category.entries.length, 'component', 'components');
-  const families = publishedFamilies(catalog);
-  const units = withoutHoles(category.entries.map(unitOf));
+  const count = countLabel(
+    componentTotalOf(category),
+    'component',
+    'components'
+  );
+  const families = publishedFamilies(fullCatalog);
+  const units = withoutHoles([
+    ...category.entries.map(componentUnitOf),
+    ...category.motion.map(motionUnitOf),
+  ]);
   const categoryPath = `/components/${category.slug}`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -92,7 +124,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         { name: 'Components', path: '/components' },
         { name: category.name, path: categoryPath },
       ]),
-      itemListOf(categoryPath, category.entries),
+      itemListOf(categoryPath, [...category.entries, ...category.motion]),
     ],
   };
 
@@ -111,7 +143,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           aria-label='Categories'
           className='relative -mx-4 flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 md:-mx-6 md:px-6 lg:hidden'
         >
-          {catalog.map((item) => {
+          {fullCatalog.map((item) => {
             const isCurrent = item.slug === category.slug;
             return (
               <Link
@@ -128,15 +160,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           })}
         </CategoryList>
         <Tray className='sm:grid-cols-6'>
-          {units.map(({ entry, width }) => (
-            <ComponentTile
-              key={entry.name}
-              entry={entry}
-              width={width}
-              preview={
-                <ComponentPreview category={category.slug} name={entry.name} />
-              }
-            />
+          {units.map(({ entry, ...tile }) => (
+            <ComponentTile key={entry.name} entry={entry} {...tile} />
           ))}
           <SuggestComponent categoryName={category.name} />
         </Tray>

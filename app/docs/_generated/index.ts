@@ -1645,9 +1645,9 @@ export const docsExamples: DocsExample[] = [
   {
     slug: 'toolbar-expandable',
     example: 'toolbar-expandable',
-    title: 'Toolbar Dynamic',
-    pageTitle: 'Toolbar Dynamic',
-    anchor: 'toolbar-dynamic',
+    title: 'Toolbar Expandable',
+    pageTitle: 'Toolbar Expandable',
+    anchor: 'toolbar-expandable',
     isReplayable: false,
   },
   {

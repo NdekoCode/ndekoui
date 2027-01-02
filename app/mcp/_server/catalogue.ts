@@ -1,5 +1,8 @@
 import { FAMILIES } from '@/app/components/_catalog/families';
-import { NAVIGATION } from '@/app/docs/navigation';
+import {
+  MOTION_SLUGS_BY_CATEGORY,
+  motionPagePathOf,
+} from '@/app/components/_catalog/motion-categories';
 import { SITE_URL } from '@/app/mcp/_shared/mcp-config';
 import { motionItemNameOf } from '@/lib/site';
 
@@ -33,7 +36,7 @@ export type ItemSummary = Pick<
   'name' | 'title' | 'kind' | 'category' | 'description'
 >;
 
-type MotionPage = { groupSlug: string; groupName: string; href: string };
+type MotionPage = { category: string; href: string };
 
 type CategoryCount = { slug: string; name: string; count: number };
 
@@ -59,8 +62,6 @@ const KIND_BY_ROOT_CATEGORY: Record<string, ItemKind> = {
   hooks: 'lib',
 };
 
-const DOCS_PREFIX = '/docs/';
-
 const FALLBACK_CATEGORY = 'other';
 
 let cataloguePromise: Promise<CatalogueEntry[]> | null = null;
@@ -76,19 +77,10 @@ function sentenceNameOf(slug: string) {
 
 function motionPagesByName() {
   const pages = new Map<string, MotionPage>();
-  for (const group of NAVIGATION) {
-    const groupSlug = slugOf(group.name);
-    for (const link of group.children) {
-      if (!link.href.startsWith(DOCS_PREFIX)) {
-        continue;
-      }
-      const docsSlug = link.href.slice(DOCS_PREFIX.length);
-      const itemName = motionItemNameOf(docsSlug);
-      pages.set(itemName, {
-        groupSlug,
-        groupName: group.name,
-        href: link.href,
-      });
+  for (const [category, slugs] of Object.entries(MOTION_SLUGS_BY_CATEGORY)) {
+    for (const slug of slugs) {
+      const itemName = motionItemNameOf(slug);
+      pages.set(itemName, { category, href: motionPagePathOf(slug) });
     }
   }
   return pages;
@@ -112,7 +104,7 @@ function categorySlugOf(
   motionPage: MotionPage | undefined
 ) {
   if (kind === 'motion') {
-    return motionPage?.groupSlug ?? FALLBACK_CATEGORY;
+    return motionPage?.category ?? FALLBACK_CATEGORY;
   }
   if (kind === 'lib') {
     return item.categories?.[0] ?? FALLBACK_CATEGORY;
@@ -122,13 +114,6 @@ function categorySlugOf(
     return second;
   }
   return item.categories?.[0] ?? FALLBACK_CATEGORY;
-}
-
-function categoryNameOf(slug: string, motionPage: MotionPage | undefined) {
-  if (motionPage) {
-    return motionPage.groupName;
-  }
-  return sentenceNameOf(slug);
 }
 
 function previewUrlOf(
@@ -178,7 +163,7 @@ function entryOf(
     title: item.title ?? item.name,
     kind,
     category,
-    categoryName: categoryNameOf(category, motionPage),
+    categoryName: sentenceNameOf(category),
     description: item.description ?? '',
     previewUrl: previewUrlOf(item.name, kind, category, motionPage),
     item,
@@ -232,13 +217,15 @@ function familySlugOf(categorySlug: string) {
   return slugOf(family.name);
 }
 
-/** A component matches its category slug or the slug of its family ("forms", "data-display"). */
+/** A component, motion included, matches its category slug or the slug of its family ("forms", "data-display"). */
 export function matchesCategory(entry: CatalogueEntry, category: string) {
   const wanted = slugOf(category);
   if (entry.category === wanted) {
     return true;
   }
-  if (entry.kind !== 'component') {
+  const isComponent = entry.kind === 'component';
+  const isMotion = entry.kind === 'motion';
+  if (!isComponent && !isMotion) {
     return false;
   }
   const familySlug = familySlugOf(entry.category);

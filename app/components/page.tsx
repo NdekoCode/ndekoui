@@ -8,8 +8,9 @@ import { countLabel } from '@/lib/site';
 
 import { CategoryThumbnail } from './_catalog/category-thumbnail';
 import { familyAnchorOf, publishedFamilies } from './_catalog/families';
-import type { CatalogCategory } from './_catalog/types';
-import { catalog } from './_generated/catalog';
+import { componentTotalOf, fullCatalog } from './_catalog/full-catalog';
+import { MotionHighlights } from './_catalog/motion-highlights';
+import type { PublishedCategory } from './_catalog/types';
 
 const COMPONENT_PHRASE = componentCountPhraseOf(CATALOG_STATS);
 
@@ -25,17 +26,17 @@ export const metadata: Metadata = pageMetadataOf({
   path: '/components',
 });
 
-function cellOf(category: CatalogCategory): CategoryCell {
+function cellOf(category: PublishedCategory): CategoryCell {
   return {
     href: `/components/${category.slug}`,
     name: category.name,
-    count: countLabel(category.entries.length, 'component', 'components'),
+    count: countLabel(componentTotalOf(category), 'component', 'components'),
     picture: <CategoryThumbnail slug={category.slug} />,
   };
 }
 
 export default function ComponentsIndexPage() {
-  const families = publishedFamilies(catalog);
+  const families = publishedFamilies(fullCatalog);
   const hasFamilies = families.length > 0;
 
   return (
@@ -73,6 +74,17 @@ export default function ComponentsIndexPage() {
           </section>
         );
       })}
+      <section
+        aria-labelledby='see-them-move-title'
+        className='flex flex-col gap-6'
+      >
+        <GroupHeading
+          id='see-them-move-title'
+          title='See them move'
+          description='Six of the components above, playing in place.'
+        />
+        <MotionHighlights />
+      </section>
     </div>
   );
 }

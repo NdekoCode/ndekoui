@@ -1,42 +1,13 @@
 import { groupsOf } from '@/app/blocks/_shared/bundles';
 import type { BundleKind } from '@/app/blocks/_shared/types';
-import { catalog } from '@/app/components/_generated/catalog';
+import { fullCatalog } from '@/app/components/_catalog/full-catalog';
+import { motionPagePathOf } from '@/app/components/_catalog/motion-categories';
 import { NAVIGATION } from '@/app/docs/navigation';
 import { KIT_GROUPS } from '@/app/kit/kit-groups';
-import { motionItemNameOf } from '@/lib/site';
-import registry from '@/registry.json';
 import { chatItems } from '@/registry/chat-items';
 import { primitiveItems, type RegistryItemDefinition } from '@/registry/items';
 
 import type { SearchEntry, SearchKind } from './search-types';
-
-type RegistrySummary = { name: string; title?: string; description?: string };
-
-type DocsLink = { name: string; href: string };
-
-type GuidePage = { name: string; description: string };
-
-const REGISTRY_SUMMARIES = registry.items as RegistrySummary[];
-
-const DOCS_PREFIX = '/docs/';
-
-const GUIDE_PAGES = new Map<string, GuidePage>([
-  [
-    '/docs',
-    {
-      name: 'introduction',
-      description:
-        'Reusable animated components built with Motion and Tailwind CSS',
-    },
-  ],
-  [
-    '/docs/installation',
-    {
-      name: 'installation',
-      description: 'How to install ndekoui in your project',
-    },
-  ],
-]);
 
 const BUNDLE_SEARCH_KINDS: Record<BundleKind, SearchKind> = {
   blocks: 'block',
@@ -90,7 +61,7 @@ function primitiveEntries() {
 
 function componentEntries() {
   const entries: SearchEntry[] = [];
-  for (const category of catalog) {
+  for (const category of fullCatalog) {
     const groupHref = `/components/${category.slug}`;
     for (const entry of category.entries) {
       entries.push({
@@ -100,6 +71,17 @@ function componentEntries() {
         group: category.name,
         description: captionOf(entry.description),
         href: `${groupHref}#${entry.name}`,
+        groupHref,
+      });
+    }
+    for (const entry of category.motion) {
+      entries.push({
+        kind: 'component',
+        name: entry.name,
+        title: entry.title,
+        group: category.name,
+        description: captionOf(entry.description),
+        href: motionPagePathOf(entry.slug),
         groupHref,
       });
     }
@@ -127,59 +109,18 @@ function bundleEntries(bundleKind: BundleKind) {
   return entries;
 }
 
-function summariesByNameOf(summaries: RegistrySummary[]) {
-  const byName = new Map<string, RegistrySummary>();
-  for (const summary of summaries) {
-    byName.set(summary.name, summary);
-  }
-  return byName;
-}
-
-function docsSlugOf(href: string) {
-  if (!href.startsWith(DOCS_PREFIX)) {
-    return '';
-  }
-  return href.slice(DOCS_PREFIX.length);
-}
-
-function motionEntryOf(
-  link: DocsLink,
-  groupName: string,
-  summaries: Map<string, RegistrySummary>
-): SearchEntry {
-  const guide = GUIDE_PAGES.get(link.href);
-  if (guide) {
-    return {
-      kind: 'motion',
-      name: guide.name,
-      title: link.name,
-      group: groupName,
-      description: guide.description,
-      href: link.href,
-    };
-  }
-  const slug = docsSlugOf(link.href);
-  const itemName = motionItemNameOf(slug);
-  const summary = summaries.get(itemName);
-  const title = summary?.title ?? link.name;
-  const description = summary?.description ?? '';
-  return {
-    kind: 'motion',
-    name: itemName,
-    title,
-    group: groupName,
-    description: captionOf(description),
-    href: link.href,
-  };
-}
-
-function motionEntries() {
-  const summaries = summariesByNameOf(REGISTRY_SUMMARIES);
+function guideEntries() {
   const entries: SearchEntry[] = [];
   for (const group of NAVIGATION) {
-    for (const link of group.children) {
-      const entry = motionEntryOf(link, group.name, summaries);
-      entries.push(entry);
+    for (const guide of group.children) {
+      entries.push({
+        kind: 'guide',
+        name: guide.name.toLowerCase(),
+        title: guide.name,
+        group: group.name,
+        description: guide.description,
+        href: guide.href,
+      });
     }
   }
   return entries;
@@ -190,6 +131,6 @@ export function buildSearchIndex() {
   const components = componentEntries();
   const blocks = bundleEntries('blocks');
   const templates = bundleEntries('templates');
-  const motion = motionEntries();
-  return [...primitives, ...components, ...blocks, ...templates, ...motion];
+  const guides = guideEntries();
+  return [...primitives, ...components, ...blocks, ...templates, ...guides];
 }

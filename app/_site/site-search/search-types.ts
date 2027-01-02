@@ -3,7 +3,7 @@ export const SEARCH_KINDS = [
   'component',
   'block',
   'template',
-  'motion',
+  'guide',
 ] as const;
 
 export type SearchKind = (typeof SEARCH_KINDS)[number];
@@ -15,7 +15,7 @@ export type SearchEntry = {
   group: string;
   description: string;
   href: string;
-  /** Absent when the group has no page of its own, like the motion docs groups. */
+  /** Absent when the group has no page of its own, like the guides. */
   groupHref?: string;
 };
 

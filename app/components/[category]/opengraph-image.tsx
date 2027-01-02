@@ -5,7 +5,11 @@ import {
 } from '@/app/_site/share-card';
 import { countLabel } from '@/lib/site';
 
-import { catalog } from '../_generated/catalog';
+import {
+  categoryNamed,
+  componentTotalOf,
+  fullCatalog,
+} from '../_catalog/full-catalog';
 
 type CategoryShareImageProps = {
   params: Promise<{ category: string }>;
@@ -21,27 +25,24 @@ export const contentType = SHARE_CARD_TYPE;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return catalog.map((category) => ({ category: category.slug }));
+  return fullCatalog.map((category) => ({ category: category.slug }));
 }
 
 export default async function CategoryShareImage({
   params,
 }: CategoryShareImageProps) {
   const { category: slug } = await params;
-  const category = catalog.find((item) => item.slug === slug);
+  const category = categoryNamed(slug);
   if (!category) {
     return shareCardOf({
       title: 'Components',
       description: 'React components that animate every change of state.',
     });
   }
-  const titles = category.entries.map((entry) => entry.title);
+  const entries = [...category.entries, ...category.motion];
+  const titles = entries.map((entry) => entry.title);
   return shareCardOf({
-    eyebrow: countLabel(
-      category.entries.length,
-      'component variant',
-      'component variants'
-    ),
+    eyebrow: countLabel(componentTotalOf(category), 'component', 'components'),
     title: `${category.name} components`,
     description: titles.join(', '),
   });

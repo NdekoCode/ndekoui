@@ -28,7 +28,6 @@ const CHECK_FLAG = '--check';
 function countTextsOf(stats: CatalogStats) {
   return new Map<string, string>([
     ['components', componentCountPhraseOf(stats)],
-    ['motion', String(stats.motionEffects)],
     ['blocks', String(stats.blocks)],
     ['templates', String(stats.templates)],
     ['template-kinds', String(stats.templateKinds)],

@@ -1,7 +1,10 @@
 import Link from 'next/link';
 
 import { groupsOf } from '@/app/blocks/_shared/bundles';
-import { catalog } from '@/app/components/_generated/catalog';
+import {
+  componentTotalOf,
+  fullCatalog,
+} from '@/app/components/_catalog/full-catalog';
 import { NdekoUILLogo } from '@/components/website/icons/ndekoui-logo';
 import {
   ArrowUpRightIcon,
@@ -53,10 +56,10 @@ const LIBRARY_LINKS: FooterLink[] = [
   { href: '/components', label: 'Components' },
   { href: '/blocks', label: 'Blocks' },
   { href: '/templates', label: 'Templates' },
-  { href: '/docs', label: 'Motion' },
 ];
 
 const RESOURCE_LINKS: FooterLink[] = [
+  { href: '/docs', label: 'Docs' },
   { href: '/docs/installation', label: 'Installation' },
   { href: '/mcp/connect', label: 'MCP server' },
   { href: '/r/registry.json', label: 'Registry index' },
@@ -91,8 +94,8 @@ const WORDMARK_TILES = [
 ];
 
 function largestCategoryLinks(): FooterLink[] {
-  const bySize = [...catalog].sort(
-    (first, second) => second.entries.length - first.entries.length
+  const bySize = [...fullCatalog].sort(
+    (first, second) => componentTotalOf(second) - componentTotalOf(first)
   );
   const largest = bySize.slice(0, COLUMN_SIZE);
   const links = largest.map((category) => ({

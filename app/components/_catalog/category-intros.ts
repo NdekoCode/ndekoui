@@ -104,6 +104,20 @@ const CATEGORY_INTROS: Record<string, string> = {
     'Cards that fan out or lean with the pointer, cursors with a name, a light that runs once around a pill.',
   loading:
     'Skeletons that share one light and hand over to the content without moving the layout.',
+  border:
+    'Light that runs along an edge, or glows behind it, to point at one card.',
+  number:
+    'Figures that roll, count or slide to their new value, and stay readable while they do.',
+  scroll:
+    'Sections that answer the scroll: they stick, stack, appear or show how far you are.',
+  marquee:
+    'Rows of logos, cards or words that keep moving, and pause when a person looks closer.',
+  image: 'Pictures that open, compare, follow the pointer or come closer.',
+  cursor:
+    'Things that answer the pointer: a cursor of your own, a pull, a light, a tilt.',
+  device: 'Frames for a screen capture: two phones, a browser and a terminal.',
+  transition:
+    'Panels, groups and toolbars that change size or content without a jump.',
 };
 
 export function categoryIntroOf(slug: string) {

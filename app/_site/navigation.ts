@@ -53,7 +53,7 @@ export const LIBRARY_SECTIONS: LibrarySection[] = [
 
 export const GUIDE_SECTIONS = [
   { href: '/themes', label: 'Themes' },
-  { href: '/docs', label: 'Motion' },
+  { href: '/docs', label: 'Docs' },
   { href: '/mcp/connect', label: 'MCP' },
 ];
 

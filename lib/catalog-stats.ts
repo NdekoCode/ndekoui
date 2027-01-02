@@ -1,4 +1,5 @@
 import registry from '../registry.json';
+import { MOTION_ONLY_CATEGORIES } from '../app/components/_catalog/motion-categories';
 import { countLabel } from './site';
 
 /*
@@ -15,7 +16,7 @@ type RegistryEntry = {
 export type CatalogStats = {
   /** Numbered variants inside the component families: button-01 to button-66, and so on. */
   componentVariants: number;
-  /** The component categories, such as button, input or chart. Motion is counted apart. */
+  /** The component categories, such as button, input or chart, with those that hold motion components only. */
   componentFamilies: number;
   motionEffects: number;
   blocks: number;
@@ -128,10 +129,11 @@ function subCategoryCountOf(entries: RegistryEntry[], group: string) {
 export function catalogStatsOf(entries: RegistryEntry[]): CatalogStats {
   const variants = entries.filter(isComponentVariant);
   const templates = entries.filter(isTemplate);
+  const numberedFamilies = subCategoryCountOf(variants, COMPONENTS_CATEGORY);
 
   return {
     componentVariants: variants.length,
-    componentFamilies: subCategoryCountOf(variants, COMPONENTS_CATEGORY),
+    componentFamilies: numberedFamilies + MOTION_ONLY_CATEGORIES.length,
     motionEffects: countOf(entries, isMotionEffect),
     blocks: countOf(entries, isBlock),
     templates: templates.length,
@@ -147,29 +149,29 @@ const REGISTRY_ENTRIES: RegistryEntry[] = registry.items;
 
 export const CATALOG_STATS = catalogStatsOf(REGISTRY_ENTRIES);
 
-/** How every page gives the component count: numbered variants (button-01 to button-66) inside families. */
+/** How every page gives the component count: numbered variants (button-01 to button-66) and motion components, inside families. */
 export function componentCountPhraseOf(stats: CatalogStats) {
   const variants = countLabel(
     stats.componentVariants,
     'component variant',
     'component variants'
   );
+  const motion = countLabel(
+    stats.motionEffects,
+    'motion component',
+    'motion components'
+  );
   const families = countLabel(stats.componentFamilies, 'family', 'families');
-  return `${variants} across ${families}`;
+  return `${variants} and ${motion} across ${families}`;
 }
 
 /** The one line for the GitHub "About" field, which takes at most 350 characters. */
 export function aboutTextOf(stats: CatalogStats) {
   const components = componentCountPhraseOf(stats);
-  const motion = countLabel(
-    stats.motionEffects,
-    'motion effect',
-    'motion effects'
-  );
   const blocks = countLabel(stats.blocks, 'block', 'blocks');
   const templates = countLabel(stats.templates, 'template', 'templates');
   const primitives = countLabel(stats.primitives, 'primitive', 'primitives');
   const themes = countLabel(stats.themes, 'theme', 'themes');
-  const contents = `${components}, ${motion}, ${blocks}, ${templates}, ${primitives} and ${themes}`;
+  const contents = `${components}, ${blocks}, ${templates}, ${primitives} and ${themes}`;
   return `Open-source React components that animate every change of state: ${contents}. Built on Base UI, motion and Tailwind CSS 4, installed with the shadcn CLI or through MCP.`;
 }

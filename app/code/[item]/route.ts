@@ -4,6 +4,8 @@ import path from 'node:path';
 import { codeToHtml } from '@/lib/shiki';
 import registry from '@/registry.json';
 
+import { componentApiHtmlOf } from './component-api';
+
 type RegistryFile = { path: string; target?: string };
 
 type RegistryEntry = { name: string; files?: RegistryFile[] };
@@ -54,7 +56,7 @@ async function highlightedFileOf(file: RegistryFile) {
   return { label: labelOf(file), source, html };
 }
 
-/** The highlighted source of one registry item, loaded when its code dialog opens. */
+/** The highlighted source of one registry item and its props, loaded when its code dialog opens. */
 export async function GET(_request: Request, { params }: CodeRouteContext) {
   const { item } = await params;
   const entry = ENTRIES.find((candidate) => candidate.name === item);
@@ -64,5 +66,6 @@ export async function GET(_request: Request, { params }: CodeRouteContext) {
   const files = entry.files ?? [];
   const readableFiles = files.filter((file) => isReadable(file.path));
   const highlighted = await Promise.all(readableFiles.map(highlightedFileOf));
-  return Response.json({ files: highlighted });
+  const componentApiHtml = await componentApiHtmlOf(item);
+  return Response.json({ files: highlighted, componentApiHtml });
 }

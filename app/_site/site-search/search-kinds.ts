@@ -1,10 +1,10 @@
 import {
   BlocksIcon,
+  BookOpenIcon,
   BoxIcon,
   ComponentIcon,
   LayoutGridIcon,
   PanelsTopLeftIcon,
-  MotionIcon,
   type Icon,
 } from '@/registry/ndeko/lib/icons';
 
@@ -44,11 +44,11 @@ export const KIND_COPY: Record<SearchKind, KindCopy> = {
     plural: 'templates',
     Icon: PanelsTopLeftIcon,
   },
-  motion: {
-    label: 'Motion',
-    singular: 'motion page',
-    plural: 'motion pages',
-    Icon: MotionIcon,
+  guide: {
+    label: 'Docs',
+    singular: 'guide',
+    plural: 'guides',
+    Icon: BookOpenIcon,
   },
 };
 
@@ -60,7 +60,7 @@ export const TAB_LABELS: Record<SearchTab, string> = {
   component: KIND_COPY.component.label,
   block: KIND_COPY.block.label,
   template: KIND_COPY.template.label,
-  motion: KIND_COPY.motion.label,
+  guide: KIND_COPY.guide.label,
 };
 
 export const TAB_ICONS: Record<SearchTab, Icon> = {
@@ -69,7 +69,7 @@ export const TAB_ICONS: Record<SearchTab, Icon> = {
   component: KIND_COPY.component.Icon,
   block: KIND_COPY.block.Icon,
   template: KIND_COPY.template.Icon,
-  motion: KIND_COPY.motion.Icon,
+  guide: KIND_COPY.guide.Icon,
 };
 
 export function isSearchTab(value: unknown): value is SearchTab {

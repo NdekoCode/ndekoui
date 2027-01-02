@@ -97,7 +97,7 @@ export const TOOLS: ToolSummary[] = [
     name: 'list_categories',
     title: 'List categories',
     description:
-      'The map of the ndekoui catalogue with counts: primitive groups, component families and their categories, block groups, template groups, motion groups and library items. Use the slugs it returns as the category of list_items.',
+      'The map of the ndekoui catalogue with counts: primitive groups, component families and their categories, block groups, template groups, motion categories and library items. Use the slugs it returns as the category of list_items.',
     summary:
       'Draws the map of the catalogue: families, categories and groups, each with its count.',
     takes: 'nothing',

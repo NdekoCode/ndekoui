@@ -7,3 +7,19 @@ export type CatalogCategory = {
   name: string;
   entries: CatalogEntry[];
 };
+
+/** A motion component: one installable item with a page of its own. */
+export type MotionEntry = {
+  /** The folder of its examples in `app/docs`. */
+  slug: string;
+  /** Its registry name. */
+  name: string;
+  title: string;
+  description: string;
+  category: string;
+  firstExample: string;
+};
+
+export type PublishedCategory = CatalogCategory & {
+  motion: MotionEntry[];
+};

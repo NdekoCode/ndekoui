@@ -1,33 +1,33 @@
 export const metadata = {
   title: 'Introduction - ndekoui',
   description:
-    'What ndekoui is: open-source React components, blocks, templates and motion components built on Base UI, motion and Tailwind CSS, installed with the shadcn CLI.',
+    'What ndekoui is: open-source React components, blocks and templates built on Base UI, motion and Tailwind CSS, installed with the shadcn CLI.',
   alternates: { canonical: '/docs' },
 };
 
-import { CATALOG_STATS } from '@/lib/catalog-stats';
-import { MotionHighlights } from './_intro/motion-highlights';
-import { MotionIndex } from './_intro/motion-index';
+import { CATALOG_STATS, componentCountPhraseOf } from '@/lib/catalog-stats';
+import { Guides } from './_intro/guides';
 
-# Motion components
+# Introduction
 
-**{CATALOG_STATS.motionEffects} components that move text, numbers, images and whole sections.** Each page plays its examples, shows their code and gives the command that installs them.
+**ndekoui is an open-source library of React components that animate every change of state.** You install what you need with the shadcn CLI, and the code becomes part of your project.
 
-New here? [Set up the theme once](/docs/installation), then add any of them to your project.
+## Where to start
 
-## See them move
+<Guides />
 
-<MotionHighlights />
+## What is inside
 
-## Every family
+- **[Components](/components)**: {componentCountPhraseOf(CATALOG_STATS)}, from inputs and charts to text effects and device frames.
+- **[Blocks](/blocks)**: {CATALOG_STATS.blocks} whole sections of a screen.
+- **[Templates](/templates)**: {CATALOG_STATS.templates} complete pages, ready to fill.
+- **[Primitives](/kit)**: the {CATALOG_STATS.primitives} parts everything else is made of.
 
-<MotionIndex />
+## How it is made
 
-## How they are made
+### Built on Base UI and Motion
 
-### Built on Motion
-
-Every component runs on [Motion](https://motion.dev/) and Tailwind CSS, on the primitives, data and design language of ndekoui.
+The primitives stand on [Base UI](https://base-ui.com/), the movement on [Motion](https://motion.dev/), and the styles on Tailwind CSS 4.
 
 ### Yours to change
 
