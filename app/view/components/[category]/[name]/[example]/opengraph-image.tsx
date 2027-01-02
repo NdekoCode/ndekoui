@@ -3,12 +3,15 @@ import {
   SHARE_CARD_TYPE,
   shareCardOf,
 } from '@/app/_site/share-card';
-import { docsExampleOf, docsViewParamsOf } from '@/app/docs/docs-catalog';
+import {
+  motionExampleOf,
+  motionViewParamsOf,
+} from '@/app/components/_catalog/motion-view-params';
 import { registrySummaryOf } from '@/lib/registry-summary';
 import { motionItemNameOf } from '@/lib/site';
 
-type DocsExampleShareImageProps = {
-  params: Promise<{ slug: string; example: string }>;
+type MotionExampleShareImageProps = {
+  params: Promise<{ category: string; name: string; example: string }>;
 };
 
 export const alt =
@@ -21,18 +24,18 @@ export const contentType = SHARE_CARD_TYPE;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return docsViewParamsOf();
+  return motionViewParamsOf();
 }
 
 function missingCard() {
   return new Response(null, { status: 404 });
 }
 
-export default async function DocsExampleShareImage({
+export default async function MotionExampleShareImage({
   params,
-}: DocsExampleShareImageProps) {
-  const { slug, example } = await params;
-  const entry = docsExampleOf(slug, example);
+}: MotionExampleShareImageProps) {
+  const { category, name, example } = await params;
+  const entry = motionExampleOf(category, name, example);
   if (!entry) {
     return missingCard();
   }

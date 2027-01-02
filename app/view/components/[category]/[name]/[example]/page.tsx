@@ -2,28 +2,34 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { previewMetadataOf } from '@/app/_site/seo';
-import { docsExampleOf, docsViewParamsOf } from '@/app/docs/docs-catalog';
+import {
+  motionExampleOf,
+  motionViewParamsOf,
+} from '@/app/components/_catalog/motion-view-params';
+import {
+  motionAnchorPathOf,
+  motionViewPathOf,
+} from '@/app/components/_catalog/motion-categories';
 import { DocsExamplePreview } from '@/app/docs/docs-example-preview';
-import { docsAnchorPathOf } from '@/app/docs/docs-paths';
 import { ItemPresentation } from '@/app/view/_present/item-presentation';
 import { registrySummaryOf } from '@/lib/registry-summary';
 import { motionItemNameOf } from '@/lib/site';
 
-type DocsViewPageProps = {
-  params: Promise<{ slug: string; example: string }>;
+type MotionViewPageProps = {
+  params: Promise<{ category: string; name: string; example: string }>;
 };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return docsViewParamsOf();
+  return motionViewParamsOf();
 }
 
 export async function generateMetadata({
   params,
-}: DocsViewPageProps): Promise<Metadata> {
-  const { slug, example } = await params;
-  const entry = docsExampleOf(slug, example);
+}: MotionViewPageProps): Promise<Metadata> {
+  const { category, name, example } = await params;
+  const entry = motionExampleOf(category, name, example);
   if (!entry) {
     return {};
   }
@@ -34,18 +40,18 @@ export async function generateMetadata({
   return previewMetadataOf({
     title: `${entry.title} - ${entry.pageTitle} - ndekoui`,
     description,
-    path: `/view/docs/${slug}/${example}`,
+    path: motionViewPathOf(entry.slug, example),
   });
 }
 
-export default async function DocsViewPage({ params }: DocsViewPageProps) {
-  const { slug, example } = await params;
-  const entry = docsExampleOf(slug, example);
+export default async function MotionViewPage({ params }: MotionViewPageProps) {
+  const { category, name, example } = await params;
+  const entry = motionExampleOf(category, name, example);
   if (!entry) {
     notFound();
   }
   const itemName = motionItemNameOf(entry.slug);
-  const backHref = docsAnchorPathOf(entry.slug, entry.anchor);
+  const backHref = motionAnchorPathOf(entry.slug, entry.anchor);
 
   return (
     <ItemPresentation
