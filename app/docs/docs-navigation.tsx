@@ -21,7 +21,7 @@ function activeRefOf(
   return null;
 }
 
-/** The families of motion components beside the page, the current one on the pill that travels between them. */
+/** The guides beside the page, the current one on the pill that travels between them. */
 export function NavigationDesktop() {
   const pathname = usePathname();
   const activeRef = useRef<HTMLLIElement | null>(null);
@@ -69,16 +69,6 @@ export function NavigationDesktop() {
                               <TravellingPill layoutId='docs-page' />
                             )}
                             <span className='relative'>{child.name}</span>
-                            {child?.isNew && (
-                              <span className='bg-success/10 text-success-foreground relative ml-2 rounded-full px-1.5 text-[11px] font-medium whitespace-nowrap'>
-                                New
-                              </span>
-                            )}
-                            {child?.isUpdated && (
-                              <span className='bg-warning/10 text-warning-foreground relative ml-2 rounded-full px-1.5 text-[11px] font-medium whitespace-nowrap'>
-                                Updated
-                              </span>
-                            )}
                           </Link>
                         </li>
                       );
@@ -108,7 +98,7 @@ export function NavigationMobile() {
   return (
     <div className='block w-full pt-8 md:hidden'>
       <SelectNative
-        aria-label='Motion pages'
+        aria-label='Docs pages'
         className='h-10 w-full rounded-full ps-4 text-sm font-medium'
         value={selectedHref}
         onChange={handleChange}
