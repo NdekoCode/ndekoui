@@ -1,13 +1,5 @@
 import Link from 'next/link';
 
-import { BookOpenIcon } from '@/registry/ndeko/lib/icons';
-import { Button } from '@/registry/ndeko/ui/button';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/registry/ndeko/ui/tooltip';
-
 import { CodeDialog } from './code-dialog';
 import { FullPageButton } from './full-page-button';
 
@@ -28,34 +20,23 @@ type TileHeaderProps = {
 /** Sits on the line of the item name, where there is room, and leaves that line as tall as it was. */
 const FULL_PAGE_BUTTON = 'text-muted-foreground -my-1 size-6';
 
-type ItemPageButtonProps = {
-  href: string;
+const TITLE_LINK =
+  'focus-visible:ring-ring/25 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px]';
+
+type TitleTextProps = {
   title: string;
+  pageHref?: string;
 };
 
-/** The way to the page of an item. Where the header is short of room it keeps its icon only, named by its tooltip. */
-function ItemPageButton({ href, title }: ItemPageButtonProps) {
+/** The title leads to the page of the item when it has one. */
+function TitleText({ title, pageHref }: TitleTextProps) {
+  if (!pageHref) {
+    return title;
+  }
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            variant='ghost'
-            size='sm'
-            nativeButton={false}
-            render={<Link href={href} />}
-            aria-label={`Examples and props of ${title}`}
-            className='text-muted-foreground hover:text-foreground -me-2 shrink-0'
-          />
-        }
-      >
-        <BookOpenIcon />
-        <span className='hidden @md/tile-header:inline'>
-          Examples and props
-        </span>
-      </TooltipTrigger>
-      <TooltipContent>Examples and props</TooltipContent>
-    </Tooltip>
+    <Link href={pageHref} className={TITLE_LINK}>
+      {title}
+    </Link>
   );
 }
 
@@ -70,7 +51,9 @@ export function TileHeader({
   return (
     <header className='@container/tile-header flex items-center gap-3 py-1.5 ps-3.5 pe-0.5'>
       <div className='flex min-w-0 flex-1 flex-col'>
-        <Title className='truncate text-[13px] font-medium'>{title}</Title>
+        <Title className='truncate text-[13px] font-medium'>
+          <TitleText title={title} pageHref={pageHref} />
+        </Title>
         <div className='flex min-w-0 items-center gap-0.5'>
           <p className='text-muted-foreground truncate font-mono text-[11px]'>
             {name}
@@ -84,7 +67,6 @@ export function TileHeader({
           )}
         </div>
       </div>
-      {pageHref && <ItemPageButton href={pageHref} title={title} />}
       <CodeDialog
         title={title}
         description={description}

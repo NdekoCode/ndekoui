@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { installCommandOf } from '@/lib/site';
-import { ArrowRightIcon, CodeIcon } from '@/registry/ndeko/lib/icons';
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  CodeIcon,
+} from '@/registry/ndeko/lib/icons';
 import { Button } from '@/registry/ndeko/ui/button';
 import {
   Dialog,
@@ -159,6 +163,36 @@ function CodeFiles({ files }: { files: CodeFile[] }) {
   );
 }
 
+/** A tile on a phone has room for two labels and the title, without the icons. */
+const ICON_WHERE_IT_FITS = 'hidden @sm/tile-header:block';
+
+function codeIconClassOf(pageHref: string | undefined) {
+  if (pageHref) {
+    return ICON_WHERE_IT_FITS;
+  }
+  return undefined;
+}
+
+type DocsButtonProps = {
+  href: string;
+  title: string;
+};
+
+function DocsButton({ href, title }: DocsButtonProps) {
+  return (
+    <Button
+      variant='outline'
+      size='sm'
+      nativeButton={false}
+      render={<Link href={href} />}
+      aria-label={`Docs of ${title}`}
+    >
+      <BookOpenIcon className={ICON_WHERE_IT_FITS} />
+      Docs
+    </Button>
+  );
+}
+
 type ComponentApiProps = {
   /** Null while the item loads, and for an item without props. */
   html: string | null;
@@ -225,14 +259,15 @@ export function CodeDialog({
   }
 
   return (
-    <div className='flex shrink-0 items-center gap-0.5'>
+    <div className='flex shrink-0 items-center gap-1'>
       <OpenInMenu title={title} itemName={itemName} />
+      {pageHref && <DocsButton href={pageHref} title={title} />}
       <Dialog onOpenChange={loadOnFirstOpen}>
         <DialogTrigger
           render={<Button variant='outline' size='sm' />}
           aria-label={`Code of ${title}`}
         >
-          <CodeIcon />
+          <CodeIcon className={codeIconClassOf(pageHref)} />
           Code
         </DialogTrigger>
         <DialogContent className='max-w-3xl'>
