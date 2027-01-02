@@ -1,7 +1,10 @@
 import { groupsOf } from '@/app/blocks/_shared/bundles';
 import type { BundleKind } from '@/app/blocks/_shared/types';
-import { catalog } from '@/app/components/_generated/catalog';
-import { NAVIGATION } from '@/app/docs/navigation';
+import {
+  componentTotalOf,
+  fullCatalog,
+} from '@/app/components/_catalog/full-catalog';
+import { motionPagePathOf } from '@/app/components/_catalog/motion-categories';
 import { MCP_PAGE_PATH, MCP_URL } from '@/app/mcp/_shared/mcp-config';
 import { CATALOG_STATS, componentCountPhraseOf } from '@/lib/catalog-stats';
 import {
@@ -20,8 +23,6 @@ import { absoluteUrlOf, AUTHOR_URL, SITE_NAME } from './seo';
  * The llms.txt convention (llmstxt.org): a short Markdown map of the site for language models,
  * and a longer file with every installable item. Both are built from the same data as the pages.
  */
-
-const GETTING_STARTED = 'Getting Started';
 
 function linkLineOf(name: string, path: string, note: string) {
   const url = absoluteUrlOf(path);
@@ -98,9 +99,9 @@ function docsSection() {
 }
 
 function componentsSection() {
-  const lines = catalog.map((category) => {
+  const lines = fullCatalog.map((category) => {
     const count = countLabel(
-      category.entries.length,
+      componentTotalOf(category),
       'component',
       'components'
     );
@@ -117,13 +118,15 @@ function bundleSection(kind: BundleKind, heading: string) {
   return [`## ${heading}`, '', ...lines];
 }
 
+/** A motion component has a page of its own, with its examples and its props. */
 function motionSection() {
-  const motionGroups = NAVIGATION.filter(
-    (group) => group.name !== GETTING_STARTED
-  );
-  const lines = motionGroups.flatMap((group) =>
-    group.children.map((child) =>
-      linkLineOf(child.name, child.href, group.name.toLowerCase())
+  const lines = fullCatalog.flatMap((category) =>
+    category.motion.map((entry) =>
+      linkLineOf(
+        entry.title,
+        motionPagePathOf(entry.slug),
+        category.name.toLowerCase()
+      )
     )
   );
   return ['## Motion components', '', ...lines];
@@ -175,10 +178,11 @@ function entryLineOf(entry: InstallableEntry) {
 }
 
 function fullComponentsSection() {
-  return catalog.flatMap((category) => [
+  return fullCatalog.flatMap((category) => [
     `### ${category.name}`,
     '',
     ...category.entries.map(entryLineOf),
+    ...category.motion.map(entryLineOf),
     '',
   ]);
 }
