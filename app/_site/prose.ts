@@ -5,6 +5,6 @@ export const PROSE = [
   '[&>h1+p]:text-muted-foreground [&>h1+p]:mt-0 [&>h1+p]:text-base sm:[&>h1+p]:text-lg sm:[&>h1+p]:leading-[1.5]',
   'prose-h2:mt-14 prose-h2:scroll-m-20 prose-h2:text-xl prose-h2:font-semibold prose-h2:tracking-[-0.02em] sm:prose-h2:text-2xl',
   'prose-h3:scroll-m-20 prose-h3:text-base prose-h3:font-medium prose-h4:scroll-m-20 prose-h5:scroll-m-20 prose-h6:scroll-m-20',
-  'prose-code:bg-foreground/[0.06] prose-code:rounded-sm prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none',
+  'prose-code:bg-foreground/[0.06] prose-code:rounded-sm prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:wrap-break-word prose-code:before:content-none prose-code:after:content-none',
   'prose-table:block prose-table:overflow-y-auto',
 ].join(' ');

@@ -39,6 +39,12 @@ const STARTING_POINTS: StartingPoint[] = [
     glyph: BookOpenIcon,
   },
   {
+    title: 'Theming',
+    description: 'Change the colours and the corners of every item',
+    href: '/docs/theming',
+    glyph: BookOpenIcon,
+  },
+  {
     title: 'Primitives',
     description: 'Every primitive on one page, in light and dark',
     href: '/kit',

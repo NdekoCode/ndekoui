@@ -1,0 +1,58 @@
+export const metadata = {
+  title: 'Package imports - ndekoui',
+  description:
+    'Install ndekoui items in a project that uses the imports field of package.json instead of a path alias.',
+  alternates: { canonical: '/docs/package-imports' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { IMPORTS, ALIASES } from './code-samples';
+
+# Package imports
+
+Node.js, TypeScript and the bundlers can all read short names for your folders from `package.json`. They start with `#`, and they replace the `@/` alias that is otherwise written twice, once for TypeScript and once for the bundler. ndekoui items install with either.
+
+<Steps>
+
+<Step>Name the folders</Step>
+
+<CodeBlock code={IMPORTS} lang='json' />
+
+<Step>Check TypeScript</Step>
+
+TypeScript reads these names when `moduleResolution` is `bundler`, which is what a new Vite project has. The names above keep the file extension in the import, so `allowImportingTsExtensions` must be on too.
+
+<Step>Set up shadcn</Step>
+
+<CodeBlock code={`npx shadcn@latest init`} lang='bash' className='h-[52px]' />
+
+It finds the names by itself and writes them in `components.json`:
+
+<CodeBlock code={ALIASES} lang='json' />
+
+<Step>Add an item</Step>
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/button-01`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+The installed files import each other through your names:
+
+<CodeBlock
+  code={`import { Button } from '#components/ui/button.tsx';`}
+  lang='tsx'
+/>
+
+</Steps>
+
+## Move an existing project
+
+Add the names, change the aliases in `components.json`, then replace `@/` in the files you have. Until the last one is changed, keep the old alias beside the new names.
+
+## If an import is not found
+
+- The name must start with `#`.
+- The pattern and its target both need their `*`.
+- Restart the TypeScript server of your editor after you edit `package.json`.

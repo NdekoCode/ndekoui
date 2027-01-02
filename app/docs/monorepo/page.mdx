@@ -1,0 +1,63 @@
+export const metadata = {
+  title: 'Monorepo - ndekoui',
+  description:
+    'Share ndekoui primitives between several apps of one repository, with the shadcn monorepo layout.',
+  alternates: { canonical: '/docs/monorepo' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { ALIASES, EXPORTS } from './code-samples';
+
+# Monorepo
+
+In a repository with several apps, the primitives and the theme belong in a shared package, and each app keeps its own screens. The shadcn CLI creates that layout and sends each file to the right side.
+
+<Steps>
+
+<Step>Create the repository</Step>
+
+<CodeBlock
+  code={`npx shadcn@latest init --monorepo`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+It gives an app in `apps/web` and a shared package in `packages/ui`, named `@workspace/ui`. Each has its own `components.json`.
+
+<Step>Share the helpers too</Step>
+
+An ndekoui primitive can use the icons, a helper or a hook of ndekoui. Those must be in the shared package with it. In `apps/web/components.json`, point `lib` and `hooks` to the package:
+
+<CodeBlock code={ALIASES} lang='json' />
+
+The package exposes its helpers as `.ts` files, and the icons are a `.tsx` file. Add their line to `packages/ui/package.json`:
+
+<CodeBlock code={EXPORTS} lang='json' />
+
+<Step>Add items from the app</Step>
+
+Run the command in the folder of the app, not at the root:
+
+<CodeBlock
+  code={`cd apps/web && npx shadcn@latest add @ndeko/notification-28`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+</Steps>
+
+## Where each file goes
+
+| File                        | Folder                               |
+| --------------------------- | ------------------------------------ |
+| The component you asked for | `apps/web/src/components`            |
+| The primitives it uses      | `packages/ui/src/components`         |
+| The icons and helpers       | `packages/ui/src/lib`                |
+| The hooks                   | `packages/ui/src/hooks`              |
+| The theme                   | `packages/ui/src/styles/globals.css` |
+
+The `button` and the `cn` helper that came with the repository are replaced by the ndekoui ones. The CLI asks first.
+
+## If a module is not found
+
+`Cannot find module '@workspace/ui/lib/icons'` means that the icons went to the app instead of the package. Check the `lib` alias of step 2, then add the `icons` item again.

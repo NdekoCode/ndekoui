@@ -1,0 +1,66 @@
+export const metadata = {
+  title: 'MCP server - ndekoui',
+  description:
+    'Connect Claude, Cursor, VS Code, Codex and other editors to the ndekoui catalogue through its MCP server.',
+  alternates: { canonical: '/docs/mcp' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+
+# MCP server
+
+An MCP server lets an AI editor look things up by itself. The one of ndekoui is online, free and without an account. Your agent searches the catalogue, reads the source of an item and gets the command that installs it.
+
+<CodeBlock
+  code={`https://ui.ndekocode.dev/mcp`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+## Connect an editor
+
+Most clients take that address and nothing else. For Claude Code:
+
+<CodeBlock
+  code={`claude mcp add --transport http ndeko-ui https://ui.ndekocode.dev/mcp`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+Or let the `ndekoui` command write the setting in your project, for `claude`, `cursor`, `vscode` or `codex`:
+
+<CodeBlock
+  code={`npx ndekoui mcp init --client cursor`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+The [MCP page](/mcp/connect) has the steps for every client.
+
+## What it can do
+
+| Tool                            | What the agent gets                            |
+| ------------------------------- | ---------------------------------------------- |
+| `search_items`                  | The items that match a few words               |
+| `list_items`, `list_categories` | One part of the catalogue, page by page        |
+| `get_item`                      | The source of an item and what it depends on   |
+| `get_install_command`           | The shadcn command, for npm, pnpm, yarn or bun |
+| `get_theme`                     | The tokens with their values in light and dark |
+| `get_design_guidelines`         | The rules the items follow                     |
+
+Every tool reads and none writes. Your files change only when your agent runs the command, and your editor decides whether it asks you first.
+
+## Ask for something
+
+Name the library in your request, so the agent thinks of the server:
+
+- "With ndekoui, add a pricing section with a yearly and a monthly price."
+- "Find an ndekoui date range field and put it in this filter bar."
+
+## Limits
+
+The server answers 40 calls a minute for each address. A coding session stays far below. Past it, the server asks the client to wait.
+
+## With the server of shadcn
+
+The MCP server of shadcn also installs ndekoui items. Ours adds the design rules and a summary of the theme, and the two can run side by side.

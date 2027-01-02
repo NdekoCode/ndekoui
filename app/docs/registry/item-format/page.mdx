@@ -1,0 +1,39 @@
+export const metadata = {
+  title: 'Item format - ndekoui',
+  description:
+    'The fields of an ndekoui registry item, explained on a real one.',
+  alternates: { canonical: '/docs/registry/item-format' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { BUTTON_ITEM } from './code-samples';
+
+# Item format
+
+Each item is one JSON file at `/r/<name>.json`. It follows the [registry-item schema](https://ui.shadcn.com/schema/registry-item.json) of shadcn, so any tool that reads that format reads ndekoui.
+
+Here is `button-01`, with its code shortened:
+
+<CodeBlock code={BUTTON_ITEM} lang='json' />
+
+## Fields
+
+| Field                  | What it says                                                       |
+| ---------------------- | ------------------------------------------------------------------ |
+| `name`                 | The name you install it by, unique in the registry                 |
+| `title`, `description` | What the catalogue and the search show                             |
+| `type`                 | The kind of item, which decides its folder                         |
+| `dependencies`         | The npm packages to install                                        |
+| `registryDependencies` | The other items it needs, by full address                          |
+| `files`                | The files to copy, each with its content and its type              |
+| `categories`           | Where the catalogue shows it: first the section, then the family   |
+| `cssVars`              | On themes only: the variables for light, for dark and for Tailwind |
+| `css`                  | On `theme` and `typeset`: rules to add to your stylesheet          |
+
+The [registry page](/docs/registry#what-it-holds) lists the types.
+
+## Files
+
+`path` is where the file sits in our repository. Some files also have a `target`, which is where they must go in your project: the sample pictures go to `public/`, and the motion components to `components/core`. Without a target, the type of the file and your aliases decide.
+
+The code imports from our own folders, such as `@/registry/ndeko/ui/button`. The CLI rewrites these imports to your aliases as it copies the file. If you copy by hand, change them yourself.

@@ -1,0 +1,93 @@
+export const metadata = {
+  title: 'Theming - ndekoui',
+  description:
+    'Change the colours and corners of every ndekoui item from CSS variables: presets, tokens, your own colour and your own token.',
+  alternates: { canonical: '/docs/theming' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { CHANGED_COLOUR, NEW_TOKEN } from './code-samples';
+
+# Theming
+
+Every item takes its colours, corners and curves from CSS variables. Change a variable once and all the items follow, in light and dark.
+
+The `theme` item holds these variables, and every other item brings it along. The shadcn CLI writes them in the stylesheet your `components.json` names, under `:root` for light and `.dark` for dark.
+
+## Pick a preset
+
+Nine palettes are ready. Indigo is the one the theme ships with. Try them all on the [themes page](/themes), then add the one you like:
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/theme-ocean`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+The others are `theme-indigo`, `theme-lagoon`, `theme-forest`, `theme-ember`, `theme-rose`, `theme-plum`, `theme-graphite` and `theme-sand`. Adding a second one replaces the first. A preset also replaces the colours you changed by hand, so pick it before you adjust them. Every other item leaves your colours alone.
+
+The same page has a generator: give it a hue, a family of greys and a radius, and it writes the theme to paste in your stylesheet.
+
+## How the tokens pair
+
+A token names a surface, and its `-foreground` twin names what is written on it. Use them together and the text stays readable in both modes.
+
+<CodeBlock
+  code={`<div className="bg-primary text-primary-foreground">Saved</div>`}
+  lang='tsx'
+/>
+
+`primary` is a fill. For brand text on the page, use `text-primary-ink`, which has enough contrast in light and dark.
+
+## Tokens
+
+| Token                                   | What it colours                             |
+| --------------------------------------- | ------------------------------------------- |
+| `background`, `foreground`              | The page and its text                       |
+| `card`, `card-foreground`               | Cards and panels                            |
+| `popover`, `popover-foreground`         | Menus, popovers and tooltips                |
+| `primary`, `primary-foreground`         | The main action and the selected state      |
+| `primary-ink`                           | The main colour when it is text on the page |
+| `secondary`, `secondary-foreground`     | Quieter buttons                             |
+| `muted`, `muted-foreground`             | Soft fills and secondary text               |
+| `accent`, `accent-foreground`           | What the pointer or the keyboard is on      |
+| `destructive`, `destructive-foreground` | Actions that delete                         |
+| `destructive-ink`                       | An error written on the page                |
+| `success`, `warning`, `info`            | States, each with its `-foreground`         |
+| `border`, `input`, `ring`               | Lines, field borders and the focus ring     |
+| `sidebar` and its variants              | The sidebar and its items                   |
+| `chart-1` to `chart-5`                  | Steps of one colour in a chart              |
+| `series-1` to `series-5`                | Lines that must be told apart in a chart    |
+
+## Change a colour
+
+Set the variable in your stylesheet, once for light and once for dark:
+
+<CodeBlock code={CHANGED_COLOUR} lang='css' />
+
+Put your values after the ones the CLI wrote, or edit those directly. The stylesheet is yours.
+
+## Corners
+
+`--radius` sets the corners, and the `rounded` classes of Tailwind follow it.
+
+| Class         | Size                |
+| ------------- | ------------------- |
+| `rounded-sm`  | `--radius` less 4px |
+| `rounded-md`  | `--radius` less 2px |
+| `rounded-lg`  | `--radius`          |
+| `rounded-xl`  | `--radius` plus 4px |
+| `rounded-2xl` | `--radius` plus 8px |
+
+## Add a token
+
+Give it a value for each mode, then name it for Tailwind:
+
+<CodeBlock code={NEW_TOKEN} lang='css' />
+
+`bg-highlight` and `text-highlight` then work in your components.
+
+## Next
+
+- [Dark mode](/docs/dark-mode): switch between the two sets of values.
+- [Typeset](/docs/typeset): the same tokens on rendered Markdown.

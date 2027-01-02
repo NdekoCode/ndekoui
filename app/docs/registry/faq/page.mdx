@@ -1,0 +1,50 @@
+export const metadata = {
+  title: 'Registry questions - ndekoui',
+  description:
+    'Short answers about installing, updating and changing ndekoui items.',
+  alternates: { canonical: '/docs/registry/faq' },
+};
+
+# Registry questions
+
+What people ask before and after they install an item, answered short.
+
+## Why does the CLI ask to replace my button?
+
+The items are built on the ndekoui `button` and on its `cn` helper, and your project has files with the same names. Answer yes in a new project. If you edited yours, keep it and check that the item still looks right.
+
+## Can I keep the shadcn button beside it?
+
+Not under the same name. Rename yours first, for example to `button-base.tsx`, and change the imports that use it. Then install the ndekoui one.
+
+## Do I get updates?
+
+No. The files are yours from the moment they are copied. Run `add` with `--diff` to compare them with the latest version, as the [CLI page](/docs/cli#update-an-item) shows.
+
+## Can I change an item?
+
+Yes, edit it like the rest of your code. To change colours or corners everywhere, [change the theme](/docs/theming) instead.
+
+## Does it work with Radix UI?
+
+The items are built on Base UI, and they bring it along. Both libraries can live in one project, so your Radix components keep working.
+
+## Can I use it without TypeScript?
+
+Yes. Set `tsx` to `false` in [components.json](/docs/components-json), and the CLI writes JavaScript.
+
+## Can I use it without Tailwind?
+
+No. The styles are Tailwind CSS 4 classes.
+
+## Does it need Next.js?
+
+No. No item depends on Next.js. Vite and the other frameworks the shadcn CLI supports work too.
+
+## Why did a page that used Markdown lose its style?
+
+Tailwind removes the default style of headings and lists. Add the [typeset](/docs/typeset) item and its class.
+
+## Something is missing or broken
+
+[Open an issue](https://github.com/NdekoCode/ndekoui/issues/new) with the name of the item, and what `npx shadcn@latest info` prints.

@@ -24,6 +24,7 @@ import { motionItemsOf } from './registry-motion';
 const REGISTRY_URL = 'https://ui.ndekocode.dev/r';
 const ROOT = path.join(__dirname, '..');
 const THEME_CSS = path.join(ROOT, 'registry/ndeko/styles/ndeko.css');
+const TYPESET_CSS = path.join(ROOT, 'registry/ndeko/styles/typeset.css');
 const OUTPUT = path.join(ROOT, 'registry.json');
 const SOURCE_FILE = /\.tsx?$/;
 const THEME_ITEM = 'theme';
@@ -120,6 +121,11 @@ function readTheme() {
   return { cssVars, css };
 }
 
+function readStylesheet(filePath: string) {
+  const source = fs.readFileSync(filePath, 'utf8');
+  return toCssObject(postcss.parse(source));
+}
+
 function itemUrl(name: string) {
   return `${REGISTRY_URL}/${name}.json`;
 }
@@ -192,11 +198,26 @@ async function buildRegistry() {
     css,
     categories: ['foundations'],
   };
+  const typesetItem = {
+    name: 'typeset',
+    type: 'registry:item',
+    title: 'Typeset',
+    description:
+      'A text style for rendered Markdown and HTML, on the colours, lines and corners of the theme.',
+    registryDependencies: [itemUrl(THEME_ITEM)],
+    css: readStylesheet(TYPESET_CSS),
+    categories: ['foundations'],
+  };
   const registry = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'ndekoui',
     homepage: 'https://ui.ndekocode.dev',
-    items: [themeItem, ...themeItems, ...definitions.map(toRegistryItem)],
+    items: [
+      themeItem,
+      ...themeItems,
+      ...definitions.map(toRegistryItem),
+      typesetItem,
+    ],
   };
   const json = JSON.stringify(registry, null, 2);
   fs.writeFileSync(OUTPUT, `${json}\n`);

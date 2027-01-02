@@ -1,0 +1,71 @@
+export const metadata = {
+  title: 'Registry - ndekoui',
+  description:
+    'What the @ndeko registry is, where its files are, what kinds of item it holds and how to pin one.',
+  alternates: { canonical: '/docs/registry' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+
+# Registry
+
+A registry is a list of files that the shadcn CLI can install. ndekoui is one of them, listed in the shadcn directory as `@ndeko`.
+
+## Two ways to name an item
+
+By its short name, which the CLI looks up in its directory:
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/button-01`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+By its address, which works with any version of the CLI:
+
+<CodeBlock
+  code={`npx shadcn@latest add https://ui.ndekocode.dev/r/button-01.json`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+## What it holds
+
+| Type                 | What it is                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| `registry:ui`        | A primitive, such as `button`                                                               |
+| `registry:component` | A ready component, such as `button-01`, or a motion component, such as `motion-text-effect` |
+| `registry:block`     | A section of a screen or a whole page, such as `pricing-01`                                 |
+| `registry:hook`      | A hook the items use, such as `use-prefers-reduced-motion`                                  |
+| `registry:lib`       | A helper, such as `icons`                                                                   |
+| `registry:theme`     | The `theme` and its presets, such as `theme-ocean`                                          |
+| `registry:item`      | Anything else: sample pictures, or the `typeset` text style                                 |
+
+An item names the ones it needs, and the CLI installs them all. A component brings its primitives, its icons and the theme.
+
+## The index
+
+[registry.json](/r/registry.json) lists every item with its title, its description and its files, without their content. The CLI reads it to search, and you can read it to build a tool of your own. [Item format](/docs/registry/item-format) describes the files.
+
+## Keep the version you have
+
+The registry serves the latest version of each item. Your project keeps its own copy, so a change here never reaches you by itself. To install an item as it was on a given day, take the file from the history of the repository, by commit:
+
+<CodeBlock
+  code={`npx shadcn@latest add https://raw.githubusercontent.com/NdekoCode/ndekoui/<commit>/public/r/button-01.json`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+The items it depends on still come from the latest version, because the file names them by their address.
+
+## Publish your own
+
+ndekoui uses the registry format of shadcn as it is, so its documentation is the one to follow:
+
+- [Getting started](https://ui.shadcn.com/docs/registry/getting-started): the files, and how to serve them.
+- [Namespaces](https://ui.shadcn.com/docs/registry/namespace): a short name of your own, such as `@acme`.
+- [Authentication](https://ui.shadcn.com/docs/registry/authentication): a registry for your team only.
+- [GitHub](https://ui.shadcn.com/docs/registry/github): a repository used as a registry.
+
+Your items can depend on ours: give their full address in `registryDependencies`.
