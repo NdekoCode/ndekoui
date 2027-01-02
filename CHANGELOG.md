@@ -1,8 +1,40 @@
 # Changelog
 
-Every release of ndekoui. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The counts of a release are the ones it shipped with; the current counts are in the [README](README.md).
+Every release of ndekoui. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The counts of a release are the ones it shipped with; the current counts are in the [README](https://github.com/NdekoCode/ndekoui/blob/main/README.md).
 
-## [1.0.0] - 2026-11-16
+## Unreleased
+
+What reached the main branch since 1.0.0, last updated on 2027-01-02. The site and the registry serve the main branch, so these items can be installed now.
+
+### New items
+
+- **335 component variants**, with new families for sidebars, user menus, workspace switchers, data grids, kanban boards, colour pickers, command palettes, editors, audio and video players, payments, trading, crypto and an AI studio.
+- **35 blocks**: app shells, sign-in flows, settings, trading, crypto and AI studio.
+- **24 templates**: twenty applications and four complete sign-in flows.
+- **30 primitives**.
+
+### New on the site
+
+- Guides for theming, dark mode, rendered Markdown, the CLI, `components.json`, package imports, monorepos and the registry.
+- `typeset`, a text style for rendered Markdown, installed on its own.
+- A skill for AI editors: `npx skills add NdekoCode/ndekoui`.
+- A new home page, and one layout for every page.
+
+### Changed addresses
+
+- The 75 motion components left `/docs` for their category under `/components`, with the same examples, installation and props. The old `/docs/<name>` addresses are gone. The names of the items did not change, so the install commands are the same.
+
+### Changed props
+
+- `CarouselProgress` of `motion-carousel` no longer takes `type`. The time left before the next slide is now a ring around `CarouselAutoplayToggle`, so remove `type='autoplay'` when you update the file.
+
+### Fixed items
+
+- `animated-size` no longer stops a smooth scroll when it first measures itself.
+- `motion-number` keeps its digits left to right in a right-to-left page.
+- Avatar stacks count the members they hide.
+
+## 1.0.0 - 2026-11-16
 
 The first public release.
 
