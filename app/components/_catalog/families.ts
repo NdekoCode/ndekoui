@@ -172,33 +172,35 @@ export const FAMILIES: CatalogFamily[] = [
   },
 ];
 
-export type PublishedFamily = {
+export type PublishedFamily<Category extends CatalogCategory> = {
   name: string;
   description: string;
-  categories: CatalogCategory[];
+  categories: Category[];
 };
 
-function categoryBySlug(catalog: CatalogCategory[]) {
-  const bySlug = new Map<string, CatalogCategory>();
+function categoryBySlug<Category extends CatalogCategory>(catalog: Category[]) {
+  const bySlug = new Map<string, Category>();
   for (const category of catalog) {
     bySlug.set(category.slug, category);
   }
   return bySlug;
 }
 
-function isPublished(
-  category: CatalogCategory | undefined
-): category is CatalogCategory {
+function isPublished<Category extends CatalogCategory>(
+  category: Category | undefined
+): category is Category {
   return category !== undefined;
 }
 
-export function publishedFamilies(catalog: CatalogCategory[]) {
+export function publishedFamilies<Category extends CatalogCategory>(
+  catalog: Category[]
+) {
   const bySlug = categoryBySlug(catalog);
-  const families: PublishedFamily[] = [];
+  const families: PublishedFamily<Category>[] = [];
   for (const family of FAMILIES) {
     const categories = family.slugs
       .map((slug) => bySlug.get(slug))
-      .filter(isPublished);
+      .filter(isPublished<Category>);
     if (categories.length === 0) {
       continue;
     }

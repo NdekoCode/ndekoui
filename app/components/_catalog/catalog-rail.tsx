@@ -4,9 +4,11 @@ import { TravellingPill } from '@/app/_site/travelling-pill';
 
 import { CategoryList } from './category-list';
 import type { PublishedFamily } from './families';
+import { componentTotalOf } from './full-catalog';
+import type { PublishedCategory } from './types';
 
 type CatalogRailProps = {
-  families: PublishedFamily[];
+  families: PublishedFamily<PublishedCategory>[];
   currentSlug: string;
 };
 
@@ -45,7 +47,7 @@ export function CatalogRail({ families, currentSlug }: CatalogRailProps) {
                 {isCurrent && <TravellingPill layoutId='category-rail' />}
                 <span className='relative truncate'>{category.name}</span>
                 <span className='text-muted-foreground/80 relative ms-auto text-[11px] tabular-nums'>
-                  {category.entries.length}
+                  {componentTotalOf(category)}
                 </span>
               </Link>
             );
