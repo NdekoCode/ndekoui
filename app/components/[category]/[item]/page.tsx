@@ -88,7 +88,11 @@ export default async function MotionPage({ params }: MotionPageProps) {
   return (
     <div className='grid gap-10 lg:grid-cols-[12.5rem_minmax(0,1fr)]'>
       <JsonLd data={structuredData} />
-      <CatalogRail families={families} currentSlug={category.slug} />
+      <CatalogRail
+        families={families}
+        currentSlug={category.slug}
+        currentItem={entry.name}
+      />
       <div className='flex min-w-0 gap-10'>
         <article className={cn(PROSE, 'max-w-full min-w-0 flex-1')}>
           <Link href={categoryPath} className={BACK_LINK}>
