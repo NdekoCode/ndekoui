@@ -1,0 +1,100 @@
+export const metadata = {
+  title: 'CLI - ndekoui',
+  description:
+    'The commands that find, preview, install and update ndekoui items with the shadcn CLI, and the shorter ndekoui command.',
+  alternates: { canonical: '/docs/cli' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+
+# CLI
+
+ndekoui installs with the shadcn CLI, under the name `@ndeko`. These are the commands you need, in the order you need them.
+
+## init
+
+Creates `components.json` and the `cn` helper. Run it once per project.
+
+<CodeBlock code={`npx shadcn@latest init`} lang='bash' className='h-[52px]' />
+
+## search
+
+Lists the items that match a few words, with a line on each. `-l` limits the list and `-t` keeps one type, such as `ui` or `block`.
+
+<CodeBlock
+  code={`npx shadcn@latest search @ndeko -q "date range" -l 10`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+## view
+
+Prints an item with its files, so you can read the code before it enters your project.
+
+<CodeBlock
+  code={`npx shadcn@latest view @ndeko/button-01`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+## add
+
+Copies one or more items, with the items, the packages and the CSS they need.
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/button-01 @ndeko/pricing-01`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+These options help you stay in control:
+
+| Option          | What it does                                                       |
+| --------------- | ------------------------------------------------------------------ |
+| `--dry-run`     | Shows the files, packages and CSS it would add, and writes nothing |
+| `--diff`        | Shows how each file differs from yours, and writes nothing         |
+| `--overwrite`   | Replaces the files you already have, even the ones you changed     |
+| `--path <path>` | Puts the files of the item in another folder                       |
+| `--cwd <path>`  | Runs in another project folder                                     |
+| `--yes`         | Skips the confirmation                                             |
+
+Without `--overwrite`, the CLI asks before it replaces a file that differs.
+
+## Update an item
+
+An item is your code once it is installed, so nothing updates it behind your back. To see what changed since, ask for the difference:
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/button-01 --diff`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+Then take what you want by hand, or run the command again with `--overwrite` if you never edited the files.
+
+## info
+
+Prints what the CLI understood of your project: the framework, the stylesheet, the aliases. Start there when files land in the wrong folder.
+
+<CodeBlock code={`npx shadcn@latest info`} lang='bash' className='h-[52px]' />
+
+## The ndekoui command
+
+The `ndekoui` package does the same with shorter names. In a React project it runs the shadcn CLI for you.
+
+<CodeBlock
+  code={`npx ndekoui add button-01`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+Each command stands for a longer one:
+
+| Command                                | What it runs                                      |
+| -------------------------------------- | ------------------------------------------------- |
+| `npx ndekoui init`                     | Adds the theme: `shadcn add @ndeko/theme`         |
+| `npx ndekoui add <item>`               | `shadcn add @ndeko/<item>`, with the same options |
+| `npx ndekoui list`                     | `shadcn list @ndeko`                              |
+| `npx ndekoui mcp init --client claude` | Connects an editor to the [MCP server](/docs/mcp) |
+
+It takes the nearest project from the current folder up. In a Rust project, the same command installs the Rust edition of ndekoui.
