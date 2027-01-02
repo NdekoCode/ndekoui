@@ -5,6 +5,7 @@ import {
   fullCatalog,
 } from '@/app/components/_catalog/full-catalog';
 import { motionPagePathOf } from '@/app/components/_catalog/motion-categories';
+import { NAVIGATION } from '@/app/docs/navigation';
 import { MCP_PAGE_PATH, MCP_URL } from '@/app/mcp/_shared/mcp-config';
 import { CATALOG_STATS, componentCountPhraseOf } from '@/lib/catalog-stats';
 import {
@@ -75,17 +76,20 @@ function whenToUseSection() {
   ];
 }
 
+function guideLines() {
+  const guides = NAVIGATION.flatMap((group) => group.children);
+  return guides.map((guide) =>
+    linkLineOf(guide.name, guide.href, guide.description)
+  );
+}
+
 function docsSection() {
   return [
     '## Docs',
     '',
+    ...guideLines(),
     linkLineOf(
-      'Installation',
-      '/docs/installation',
-      'set up a project and add the first item'
-    ),
-    linkLineOf(
-      'MCP server',
+      'MCP setup',
       MCP_PAGE_PATH,
       'connect Claude, Cursor, Codex and other MCP clients'
     ),
