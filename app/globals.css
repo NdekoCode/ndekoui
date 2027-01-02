@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../registry/ndeko/styles/ndeko.css';
+@import '../registry/ndeko/styles/typeset.css';
 @import './sample-media.css';
 @import './fetched-media.css';
 @plugin '@tailwindcss/typography';

@@ -1,0 +1,71 @@
+export const metadata = {
+  title: 'Typeset - ndekoui',
+  description:
+    'A text style for rendered Markdown and HTML on the tokens of the ndekoui theme, with its settings and how to leave a part out.',
+  alternates: { canonical: '/docs/typeset' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { MARKDOWN, SMALLER_TEXT, LEFT_OUT } from './code-samples';
+import { TypesetExample } from './typeset-example';
+
+# Typeset
+
+Markdown gives plain tags, and Tailwind removes their default style: a heading looks like a paragraph and a list loses its bullets. `typeset` gives them a style again, on the colours, lines and corners of your theme.
+
+<TypesetExample />
+
+<Steps>
+
+<Step>Add it</Step>
+
+<CodeBlock
+  code={`npx shadcn@latest add @ndeko/typeset`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+It writes its rules in your stylesheet. There is no package and no JavaScript.
+
+<Step>Use the class</Step>
+
+Put it on the element that holds the content, whatever produced it: a Markdown library, a CMS or an AI answer.
+
+<CodeBlock code={MARKDOWN} lang='tsx' />
+
+</Steps>
+
+## Three settings
+
+Everything inside follows them, because the other sizes are relative.
+
+| Variable            | What it sets                 | Value    |
+| ------------------- | ---------------------------- | -------- |
+| `--typeset-size`    | The size of the text         | `1rem`   |
+| `--typeset-leading` | The height of a line         | `1.7`    |
+| `--typeset-space`   | The space between two blocks | `1.25em` |
+
+Set them on the element, for example in a chat where the text is smaller and tighter:
+
+<CodeBlock code={SMALLER_TEXT} lang='tsx' />
+
+## Change one tag
+
+The rules are in the `components` layer, so a utility class on the tag wins:
+
+<CodeBlock code={`<h2 className='text-3xl'>A larger heading</h2>`} lang='tsx' />
+
+To change a tag everywhere, edit its rule in your stylesheet.
+
+## Leave a part out
+
+Add `not-typeset` to an element to keep its content as it is, for example a component placed in the middle of an article:
+
+<CodeBlock code={LEFT_OUT} lang='tsx' />
+
+## Good to know
+
+- Wide tables and code scroll inside themselves, so the page does not.
+- Links use `primary-ink`, which is readable in light and dark.
+- Code is not coloured. Add a highlighter if you need it: its colours stay.
+- shadcn has a stylesheet with a class of the same name. Use one of the two.
