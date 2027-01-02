@@ -232,7 +232,7 @@ export function collectDocsPages() {
   const publicSlugs = slugs.filter((slug) => !slug.startsWith('_'));
   const pages: DocsPage[] = [];
   for (const slug of sortedAlphabetically(publicSlugs)) {
-    const pagePath = path.join(DOCS_DIR, slug, 'page.mdx');
+    const pagePath = path.join(DOCS_DIR, slug, 'content.mdx');
     if (!fs.existsSync(pagePath)) {
       continue;
     }
