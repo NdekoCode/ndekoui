@@ -1,0 +1,54 @@
+export const metadata = {
+  title: 'components.json - ndekoui',
+  description:
+    'What each setting of components.json changes when you install an ndekoui item, and the ones to leave alone.',
+  alternates: { canonical: '/docs/components-json' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+import { COMPONENTS_JSON, REGISTRIES } from './code-samples';
+
+# components.json
+
+This file tells the shadcn CLI where things go in your project. `shadcn init` writes it. You only need it to install with the CLI: nothing reads it when your app runs.
+
+<CodeBlock code={COMPONENTS_JSON} lang='json' />
+
+## What matters for ndekoui
+
+`css`, `cssVariables`, `prefix` and `baseColor` are under `tailwind` in the file.
+
+| Setting              | With an ndekoui item                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| `css`                | The stylesheet that receives the theme. It must be the one your app loads                               |
+| `cssVariables`       | Keep `true`: the items take their colours from variables                                                |
+| `prefix`             | Keep it empty. The items hold their class names in constants, and the CLI does not add the prefix there |
+| `aliases`            | Where the files go, and how they import each other                                                      |
+| `tsx`                | `false` installs the items in JavaScript, as `.jsx` and `.js` files                                     |
+| `rsc`                | Either value works. The items that need the browser start with `'use client'`                           |
+| `style`, `baseColor` | No effect: each ndekoui item exists in one style, on its own theme                                      |
+| `iconLibrary`        | No effect: the icons come from the `icons` item                                                         |
+
+## Where the files go
+
+With the aliases above, in a project whose code is in `src`:
+
+| Kind of item                                   | Folder                            |
+| ---------------------------------------------- | --------------------------------- |
+| Primitive, such as `button`                    | `src/components/ui`               |
+| Component, such as `button-01`                 | `src/components/button`           |
+| Motion component, such as `motion-text-effect` | `src/components/core`             |
+| Block                                          | `src/components/blocks/<name>`    |
+| Template                                       | `src/components/templates/<name>` |
+| Helper, such as `icons`                        | `src/lib`                         |
+| Hook                                           | `src/hooks`                       |
+
+The imports inside each file are rewritten to your aliases, so you can rename a folder in `components.json` before you install.
+
+## registries
+
+There is nothing to declare for `@ndeko`: the CLI finds it in its directory of registries and adds the entry the first time. If your version does not, write it yourself:
+
+<CodeBlock code={REGISTRIES} lang='json' />
+
+The full list of settings is in the [shadcn documentation](https://ui.shadcn.com/docs/components-json).
