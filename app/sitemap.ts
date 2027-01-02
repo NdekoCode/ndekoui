@@ -2,7 +2,11 @@ import type { MetadataRoute } from 'next';
 
 import { absoluteUrlOf } from '@/app/_site/seo';
 import { groupsOf } from '@/app/blocks/_shared/bundles';
-import { catalog } from '@/app/components/_generated/catalog';
+import {
+  fullCatalog,
+  motionEntries,
+} from '@/app/components/_catalog/full-catalog';
+import { motionPagePathOf } from '@/app/components/_catalog/motion-categories';
 import { NAVIGATION } from '@/app/docs/navigation';
 
 const STATIC_PATHS = [
@@ -22,8 +26,11 @@ function entryOf(pathname: string): MetadataRoute.Sitemap[number] {
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const categoryPaths = catalog.map(
+  const categoryPaths = fullCatalog.map(
     (category) => `/components/${category.slug}`
+  );
+  const motionPaths = motionEntries.map((entry) =>
+    motionPagePathOf(entry.slug)
   );
   const blockPaths = groupsOf('blocks').map((group) => `/blocks/${group.slug}`);
   const templatePaths = groupsOf('templates').map(
@@ -35,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...STATIC_PATHS,
     ...categoryPaths,
+    ...motionPaths,
     ...blockPaths,
     ...templatePaths,
     ...docsPaths,
