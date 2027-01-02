@@ -2030,6 +2030,205 @@ function WorkspaceSwitcherThumb() {
   );
 }
 
+function BorderThumb() {
+  return (
+    <div className='relative h-20 w-36 overflow-hidden rounded-xl bg-[conic-gradient(from_210deg,transparent_0_62%,var(--primary)_82%,transparent_94%)] p-0.5 shadow-[0_0_18px_color-mix(in_oklab,var(--primary)_18%,transparent)]'>
+      <div className='bg-card hairline-ring ring-foreground/12 flex size-full flex-col justify-center gap-2 rounded-[10px] px-4'>
+        <StrongLine className='w-14' />
+        <Line className='w-20' />
+        <Line className='w-12' />
+      </div>
+    </div>
+  );
+}
+
+const ROLLING_DIGITS = ['2', '4', '8'];
+
+function NumberThumb() {
+  return (
+    <div className='flex items-center gap-1 font-semibold tabular-nums'>
+      {ROLLING_DIGITS.map((digit, index) => (
+        <span
+          key={digit}
+          className={cn(
+            RAISED,
+            'relative flex h-12 w-9 items-center justify-center overflow-hidden text-2xl'
+          )}
+        >
+          <span className='text-foreground'>{digit}</span>
+          {index === ROLLING_DIGITS.length - 1 && (
+            <span className='text-primary absolute -bottom-4 text-2xl opacity-40'>
+              9
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ScrollThumb() {
+  return (
+    <div className='flex h-28 items-center gap-3'>
+      <div className='relative h-24 w-28'>
+        <span className='bg-card hairline-ring ring-foreground/12 absolute inset-x-4 top-0 block h-10 rounded-lg' />
+        <span className='bg-card hairline-ring ring-foreground/12 absolute inset-x-2 top-3 block h-12 rounded-lg shadow-[0_1px_2px_rgb(0_0_0/0.05)]' />
+        <span
+          className={cn(
+            RAISED,
+            'absolute inset-x-0 top-7 flex h-16 flex-col justify-center gap-2 px-3'
+          )}
+        >
+          <StrongLine className='w-12' />
+          <Line className='w-16' />
+        </span>
+      </div>
+      <span className='bg-foreground/10 relative block h-24 w-1 rounded-full'>
+        <span className='bg-primary absolute inset-x-0 top-0 block h-14 rounded-full' />
+      </span>
+    </div>
+  );
+}
+
+const MARQUEE_ROWS = [
+  ['w-12', 'w-16', 'w-10', 'w-14', 'w-12'],
+  ['w-16', 'w-10', 'w-14', 'w-12', 'w-16'],
+];
+
+function MarqueeThumb() {
+  return (
+    <div className='flex w-full flex-col gap-2 mask-x-from-70% mask-x-to-100% py-1'>
+      {MARQUEE_ROWS.map((widths, row) => (
+        <div
+          key={widths.join(' ')}
+          className={cn(
+            'flex justify-center gap-2',
+            row === 0 && '-translate-x-4',
+            row === 1 && 'translate-x-4'
+          )}
+        >
+          {widths.map((width, index) => (
+            <span
+              key={`${width}-${index}`}
+              className={cn(
+                OUTLINE_PILL,
+                'flex h-7 shrink-0 items-center gap-1.5 px-2',
+                width
+              )}
+            >
+              <span
+                className={cn(
+                  'block size-3 shrink-0 rounded-full',
+                  index === row + 1 && 'bg-primary',
+                  index !== row + 1 && 'bg-foreground/15'
+                )}
+              />
+              <Line className='flex-1' />
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ImageThumb() {
+  return (
+    <div className='hairline-ring ring-foreground/12 relative h-24 w-36 overflow-hidden rounded-xl'>
+      <div className='from-chart-2/25 to-chart-3/35 absolute inset-0 bg-linear-to-b' />
+      <span className='bg-foreground/20 absolute -bottom-9 left-2 block size-20 rotate-45 rounded-lg' />
+      <div className='from-primary/15 to-primary/50 absolute inset-y-0 right-0 w-1/2 overflow-hidden bg-linear-to-b'>
+        <span className='bg-primary absolute right-3 -bottom-8 block size-16 rotate-45 rounded-lg' />
+      </div>
+      <span className='bg-popover absolute inset-y-0 left-1/2 block w-0.5 -translate-x-1/2' />
+      <span className='bg-popover text-muted-foreground hairline-ring ring-foreground/15 absolute top-1/2 left-1/2 flex h-5 w-7 -translate-1/2 items-center justify-center rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.14)] [&_svg]:size-2.5'>
+        <ChevronLeftIcon />
+        <ChevronRightIcon />
+      </span>
+    </div>
+  );
+}
+
+function CursorThumb() {
+  return (
+    <div className='relative h-24 w-36'>
+      <div
+        className={cn(
+          RAISED,
+          'absolute inset-x-3 inset-y-3 flex rotate-3 flex-col justify-center gap-2 bg-[radial-gradient(circle_at_72%_60%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_60%)] px-4'
+        )}
+      >
+        <StrongLine className='w-12' />
+        <Line className='w-16' />
+      </div>
+      <svg
+        viewBox='0 0 24 24'
+        className='text-foreground stroke-popover absolute right-7 bottom-2 size-7 drop-shadow-sm'
+      >
+        <path
+          fill='currentColor'
+          strokeWidth='1.5'
+          strokeLinejoin='round'
+          d='M5 3.5 19 11l-6.1 1.9L10.4 19z'
+        />
+      </svg>
+    </div>
+  );
+}
+
+function DeviceThumb() {
+  return (
+    <div className='relative h-28 w-44'>
+      <div
+        className={cn(
+          RAISED,
+          'absolute top-2 left-0 flex h-22 w-36 flex-col overflow-hidden'
+        )}
+      >
+        <div className='bg-foreground/[0.05] flex h-5 items-center gap-1 px-2'>
+          <span className='bg-foreground/20 block size-1.5 rounded-full' />
+          <span className='bg-foreground/20 block size-1.5 rounded-full' />
+          <span className='bg-foreground/20 block size-1.5 rounded-full' />
+          <Line className='mx-auto w-14' />
+        </div>
+        <div className='flex flex-col gap-2 p-3'>
+          <StrongLine className='w-14' />
+          <Line className='w-20' />
+        </div>
+      </div>
+      <div className='bg-card ring-foreground/70 absolute right-1 bottom-0 flex h-24 w-12 flex-col items-center gap-2 rounded-xl px-1.5 pt-1.5 shadow-[0_4px_12px_rgb(0_0_0/0.12)] ring-2'>
+        <span className='bg-foreground/70 block h-1 w-4 rounded-full' />
+        <span className='bg-primary/80 block h-8 w-full rounded-md' />
+        <Line className='w-7' />
+        <Line className='w-5' />
+      </div>
+    </div>
+  );
+}
+
+function TransitionThumb() {
+  return (
+    <div className='flex items-center gap-2'>
+      <div className={cn(RAISED, 'flex h-9 w-12 items-center gap-1.5 px-2.5')}>
+        <span className='bg-foreground/15 block size-3 shrink-0 rounded-[4px]' />
+        <Line className='flex-1' />
+      </div>
+      <span className='text-muted-foreground [&_svg]:size-3.5'>
+        <ChevronRightIcon />
+      </span>
+      <div className={cn(RAISED, 'flex h-20 w-24 flex-col gap-2 p-2.5')}>
+        <span className='flex items-center gap-1.5'>
+          <span className='bg-primary block size-3 shrink-0 rounded-[4px]' />
+          <StrongLine className='flex-1' />
+        </span>
+        <Line className='w-16' />
+        <Line className='w-12' />
+        <Line className='w-14' />
+      </div>
+    </div>
+  );
+}
+
 const THUMBNAILS: Record<string, () => React.ReactNode> = {
   accordion: AccordionThumb,
   activity: ActivityThumb,
@@ -2120,6 +2319,14 @@ const THUMBNAILS: Record<string, () => React.ReactNode> = {
   'video-player': VideoPlayerThumb,
   voice: VoiceThumb,
   'workspace-switcher': WorkspaceSwitcherThumb,
+  border: BorderThumb,
+  number: NumberThumb,
+  scroll: ScrollThumb,
+  marquee: MarqueeThumb,
+  image: ImageThumb,
+  cursor: CursorThumb,
+  device: DeviceThumb,
+  transition: TransitionThumb,
 };
 
 export function CategoryThumbnail({ slug }: { slug: string }) {

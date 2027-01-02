@@ -155,7 +155,20 @@ export const FAMILIES: CatalogFamily[] = [
     name: 'Motion and effects',
     description:
       'Living scenes, quiet backgrounds and text that moves, for the site around the product.',
-    slugs: ['illustration', 'background', 'text-effect', 'effect'],
+    slugs: [
+      'illustration',
+      'background',
+      'text-effect',
+      'effect',
+      'border',
+      'number',
+      'scroll',
+      'marquee',
+      'image',
+      'cursor',
+      'device',
+      'transition',
+    ],
   },
 ];
 
