@@ -1,0 +1,32 @@
+export const metadata = {
+  title: 'Skill for AI editors - ndekoui',
+  description:
+    'Install the ndekoui skill so that an AI editor knows how to find, install and compose the items.',
+  alternates: { canonical: '/docs/skills' },
+};
+
+import CodeBlock from '@/components/website/code-block';
+
+# Skill for AI editors
+
+A skill is a page of instructions that an AI editor reads when the work calls for it. The one of ndekoui tells it how to find an item, install it and build around it without breaking its look.
+
+<CodeBlock
+  code={`npx skills add NdekoCode/ndekoui`}
+  lang='bash'
+  className='h-[52px]'
+/>
+
+The command asks which editors to install it for, then copies `SKILL.md` into your project. Read it there before you use it, and change it if your project has its own rules.
+
+## What it teaches
+
+- Look at `components.json` and at what is installed before adding anything.
+- Search for a name instead of guessing it.
+- Preview with `--dry-run`, and ask before replacing a file you edited.
+- Compose the primitives with `render`, as Base UI expects.
+- Use the tokens of the theme, and respect reduced motion.
+
+## Skill or MCP server
+
+They do different jobs, and work well together. The skill is a file in your project: it gives the method, even offline. The [MCP server](/docs/mcp) gives the live catalogue: names, sources and commands.
